@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { GetHotelModule, HotelRoomsService, HotelResultsService } from 'rp-hotels-ui';
@@ -21,8 +22,11 @@ export class HotelsResultsComponent implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private datePipe = inject(DatePipe);
+  private sanitizer = inject(DomSanitizer);
   private timeoutId: any;
   private subscriptions = new Subscription();
+  private lastMapQuery = '';
+  private lastMapEmbedUrl?: SafeResourceUrl;
 
   public translate = inject(TranslateService);
   public sharedService = inject(SharedService);
@@ -30,6 +34,11 @@ export class HotelsResultsComponent implements OnInit, OnDestroy {
   public hotelResultsService = inject(HotelResultsService);
   public isSearchVisible = false;
   public isSidebarOpen = false;
+  public summaryCity = '';
+  public summaryDates = '';
+  public summaryNights = 1;
+  public summaryAdults = 0;
+  public summaryRooms = 1;
   public loadMoreDataButton: IMainButton = {
     width: '100%',
     height: '48px',
@@ -67,6 +76,22 @@ export class HotelsResultsComponent implements OnInit, OnDestroy {
 
           let checkIn = this.datePipe.transform(hotelSearchModel.DateFrom, 'MMMM dd, y');
           let checkOut = this.datePipe.transform(hotelSearchModel.DateTo, 'MMMM dd, y');
+          const fromDate = new Date(hotelSearchModel.DateFrom);
+          const toDate = new Date(hotelSearchModel.DateTo);
+          const nightMs = toDate.getTime() - fromDate.getTime();
+          this.summaryNights = Number.isFinite(nightMs) && nightMs > 0
+            ? Math.max(1, Math.round(nightMs / 86400000))
+            : 1;
+          this.summaryCity = decodeURIComponent(hotelSearchModel.CityName || '').replace(/[-_]/g, ' ');
+          this.summaryDates = [
+            this.datePipe.transform(hotelSearchModel.DateFrom, 'EEE d MMM'),
+            this.datePipe.transform(hotelSearchModel.DateTo, 'EEE d MMM'),
+          ].filter(Boolean).join(' – ');
+          this.summaryRooms = Array.isArray(searchRooms) ? searchRooms.length || 1 : 1;
+          this.summaryAdults = Array.isArray(searchRooms)
+            ? searchRooms.reduce((total: number, room: { adult?: number; Adult?: number; adults?: number }) =>
+                total + Number(room?.adult ?? room?.Adult ?? room?.adults ?? 0), 0)
+            : 0;
 
           this.hotelResultsService.searchID = hotelSearchModel.sID;
           this.hotelResultsService.getHotelDataFromUrl(hotelSearchModel, hotelSearchModel.DateFrom, hotelSearchModel.DateTo);
@@ -115,6 +140,51 @@ export class HotelsResultsComponent implements OnInit, OnDestroy {
     this.timeoutId = setTimeout(() => {
         this.sharedService.isSessionTimeoutModalShowed = true;
     }, 1200000);
+  }
+
+  get resultsCity(): string {
+    return this.titleCase(this.hotelResultsService.hotelDataResponse?.HotelResult?.[0]?.City || this.summaryCity);
+  }
+
+  get resultsPlace(): string {
+    const country = this.titleCase(this.hotelResultsService.hotelDataResponse?.HotelResult?.[0]?.Country || '');
+    return [this.resultsCity, country].filter(Boolean).join(', ');
+  }
+
+  get mapQuery(): string {
+    const hotel = this.hotelResultsService.hotelDataResponse?.HotelResult?.[0];
+    return [hotel?.City, hotel?.Country].filter(Boolean).join(', ');
+  }
+
+  get mapEmbedUrl(): SafeResourceUrl | undefined {
+    const query = this.mapQuery;
+    if (!query) {
+      this.lastMapQuery = '';
+      this.lastMapEmbedUrl = undefined;
+      return undefined;
+    }
+    if (query === this.lastMapQuery) {
+      return this.lastMapEmbedUrl;
+    }
+
+    this.lastMapQuery = query;
+    this.lastMapEmbedUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+      `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`
+    );
+    return this.lastMapEmbedUrl;
+  }
+
+  openResultsMap() {
+    if (!this.mapQuery) return;
+    window.open(
+      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(this.mapQuery)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
+  }
+
+  private titleCase(value: string): string {
+    return String(value || '').toLowerCase().replace(/\b\p{L}/gu, (char) => char.toUpperCase());
   }
 
   onResetFiltersFromFilterComponent() {

@@ -2,7 +2,7 @@
   display: block;
   background: #fbfaff;
   color: #1a191e;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
 }
 
 .loader {
@@ -495,15 +495,20 @@ h2 {
   }
 
   .success-hero {
-    background: #221c45;
-    border-bottom-color: #3a3458;
+    background: #f4f2ff;
+    border-bottom-color: #e6e1ff;
+    color: #1a191e;
   }
 
-  .success-hero h1 {
-    color: #f4f2ff;
+  .success-hero h1,
+  .success-hero p {
+    color: #1a191e !important;
   }
 
-  .success-hero__email,
+  .success-hero__email {
+    color: #4e4b66 !important;
+  }
+
   .card__head p,
   .airline__meta,
   .place__city,

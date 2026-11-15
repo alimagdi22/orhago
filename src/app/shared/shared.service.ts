@@ -296,7 +296,6 @@ export class SharedService {
       return;
     }
 
-    this.scrollToTop();
     this.router.navigate(['/flight-checkout'], {
       queryParams: {
         sid: this.flightResultService.searchID + '_' + pcc,
@@ -304,7 +303,7 @@ export class SharedService {
         providerKey: pKey,
         brandFareId: fareId,
       },
-    });
+    }).then(() => this.scrollToTop());
   }
 
   blockCheckoutWithoutBrand(): boolean {

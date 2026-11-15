@@ -1,4 +1,4 @@
-@import '../../../../sass/variables';
+﻿@import '../../../../sass/variables';
 @import '../../../../sass/colors';
 
 /* Media queries for instant CSS-driven responsiveness without JS hydration delay */
@@ -28,7 +28,7 @@
   transition: box-shadow 0.2s;
 
   :host-context(html.dark) & {
-    background: #12111c;
+    background: #0f0d1c;
   }
 }
 
@@ -37,7 +37,7 @@
   align-items: center;
   min-height: 76px;
   padding: 18px 48px;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
   color: #1a191e;
   max-width: none !important;
 
@@ -260,10 +260,10 @@
   color: #1a191e;
   height: 54px;
   padding: 14px 20px;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
 
   :host-context(html.dark) & {
-    background: #12111c;
+    background: #0f0d1c;
     color: #f4f2ff;
   }
 
@@ -401,54 +401,43 @@
 
 .lang-switch {
   display: inline-flex;
-  align-items: stretch;
-  border: 1.5px solid #333;
-  border-radius: 6px;
-  background: transparent;
-  color: #333;
-  overflow: hidden;
+  align-items: center;
+  gap: 2px;
 
   button {
+    position: relative;
+    padding: 6px 8px;
     border: none;
+    border-radius: 8px;
     background: transparent;
-    color: inherit;
-    font-weight: 600;
+    color: #646081;
+    font-family: inherit;
     font-size: 14px;
+    font-weight: 500;
     line-height: 1;
-    padding: 8px 14px;
     cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: color 0.2s ease, background-color 0.2s ease;
 
-    & + button {
-      border-inline-start: 1.5px solid #333;
+    & + button::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: -2px;
+      top: 50%;
+      width: 1px;
+      height: 14px;
+      background: #e0deec;
+      transform: translateY(-50%);
     }
 
     &.active {
-      background: map-get($map: $colors, $key: 'main');
-      color: #ffffff;
+      color: #3f1fd1;
+      font-weight: 700;
+      cursor: default;
     }
 
     &:hover:not(.active) {
-      background-color: #f0f0f0;
-    }
-  }
-
-  &.scroll-button {
-    color: #ffffff;
-    border-color: #ffffff;
-    background: transparent;
-
-    button + button {
-      border-inline-start-color: #ffffff;
-    }
-
-    button.active {
-      background: #ffffff;
-      color: map-get($map: $colors, $key: 'main');
-    }
-
-    button:hover:not(.active) {
-      background-color: rgba(255, 255, 255, 0.15);
+      color: #1a191e;
+      background: #f4f2ff;
     }
   }
 }
@@ -815,21 +804,20 @@
     color: #c9c4e4;
   }
 
-  .lang-switch {
-    border-color: #524a78;
-    color: #f4f2ff;
+  .lang-switch button {
+    color: #9c96be;
 
-    button + button {
-      border-inline-start-color: #524a78;
+    & + button::before {
+      background: #3a3458;
     }
 
-    button.active {
-      background: #6d4ff8;
-      color: #ffffff;
+    &.active {
+      color: #8e7aff;
     }
 
-    button:hover:not(.active) {
-      background: rgba(255, 255, 255, 0.08);
+    &:hover:not(.active) {
+      color: #f4f2ff;
+      background: rgba(255, 255, 255, 0.06);
     }
   }
 

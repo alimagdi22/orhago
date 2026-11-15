@@ -9,9 +9,6 @@ import { HotelCheckoutService } from 'rp-hotels-ui';
   selector: 'app-hotel-checkout-form',
   templateUrl: './hotel-checkout-form.component.html',
   styleUrl: './hotel-checkout-form.component.scss',
-  host: {
-    style: 'background-color: #FAFAFA; border-radius: 12px'
-  }
 })
 export class HotelCheckoutFormComponent {
   private hotelCheckoutService = inject(HotelCheckoutService);

@@ -21,8 +21,8 @@
 
     &:focus {
       outline: none;
-      box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
-      border-color: #80bdff;
+      box-shadow: 0 0 0 2px rgba(80, 41, 244, 0.2);
+      border-color: #5029f4;
     }
   }
 
@@ -34,5 +34,15 @@
     color: #888;
     font-size: 16px;
     pointer-events: none;
+  }
+}
+
+:host-context(html.dark) .search-input {
+  background: #0a0814;
+  border-color: #524a78;
+  color: #f4f2ff;
+
+  &::placeholder {
+    color: #9c96be;
   }
 }

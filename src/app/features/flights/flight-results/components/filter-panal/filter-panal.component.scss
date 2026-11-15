@@ -101,10 +101,10 @@
 }
 
 :host-context(html.dark) {
-  color: #f7f4ff;
+  color: #f4f2ff;
 
   .filter-card {
-    background: #1c1830;
+    background: #17142a;
     border-color: #3a3458;
     box-shadow: none;
   }
@@ -115,15 +115,15 @@
 
   .filter-section__label,
   ::ng-deep .check-row__count {
-    color: #9a97ae;
+    color: #9c96be;
   }
 
   ::ng-deep .mat-mdc-checkbox .mdc-label {
-    color: #f7f4ff;
+    color: #f4f2ff;
   }
 
   .filter-card__clear {
-    color: #b7a6ff;
+    color: #8e7aff;
   }
 
   ::ng-deep .mat-mdc-checkbox {

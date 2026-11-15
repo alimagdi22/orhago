@@ -168,6 +168,15 @@ export class DestInputComponent implements OnInit, OnChanges, OnDestroy {
     );
   }
 
+  get showRecommended(): boolean {
+    return (
+      this.sharedService.screenWidth >= 1200 &&
+      !this.isLoading &&
+      !this.cities.length &&
+      !String(this.flightItem.get(this.destination)?.value || '').trim()
+    );
+  }
+
   hasValue(): boolean {
     return !!(
       this.sharedService.selectedDestions[this.index]?.[this.destination === 'departing' ? 'departingCity' : 'landingCity']?.cityName ||

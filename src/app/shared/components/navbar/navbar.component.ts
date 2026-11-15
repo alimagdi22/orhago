@@ -50,10 +50,6 @@ export class NavbarComponent implements OnInit {
 
   private readonly productNavHiddenOn = [
     'flight-confirmation',
-    'hotels-results',
-    'hotel-results',
-    'hotels-rooms',
-    'hotel-rooms',
     'hotels-checkout',
     'hotel-checkout',
     'hotels-confirmation',
@@ -71,7 +67,7 @@ export class NavbarComponent implements OnInit {
 
   get isHotelsRoute(): boolean {
     const path = this.router.url.split('?')[0];
-    return path === '/hotels';
+    return path === '/hotels' || this.sharedService.isSegmentPresent(['hotels-results', 'hotel-results', 'hotels-rooms', 'hotel-rooms']);
   }
 
   get filteredCurrencies(): currencyModel[] {

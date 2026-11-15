@@ -1,49 +1,93 @@
-<div class="hotel-card row">
-    <img class="hotel-card__image col-md-3 col-12" [src]="hotel.hotelThumb || 'assets/images/hotels/hotel-replacement.webp'" (error)="$any($event.target).src = 'assets/images/hotels/hotel-replacement.webp'" />
-    
-    <div class="hotel-card__content col-md-6 col-12">
-        <div class="hotel-card__content__stars">
-            @for (star of stars; track $index) {
-                <img src="assets/icons/hotel-card/star.svg" />
-            }
-            <!-- <span>Free trade Zone</span> -->
-        </div>
-        
-        <p class="hotel-card__content__name">{{ hotel.hotelName }}</p>
-        
-        <div class="hotel-card__content__location">
-            <img src="assets/icons/hotel-card/location.svg" />
-            
-            <span>{{ hotel.City }}, {{ hotel.Country }} City</span>
-        </div>
-        
-        <!-- <p class="hotel-card__content__airport-dest">15.44 Km from Kuwait International Airport</p> -->
-        
-        <div class="hotel-card__content__advantages">
-            <div class="hotel-card__content__advantages__item">
-                <img src="assets/icons/hotel-card/parking.svg" />
-                <span>{{ 'hotelCard.Parking' | translate }}</span>
-            </div>
+<article class="hotel-card">
+  <div class="hotel-card__media">
+    <img
+      [src]="images[activeImage] || 'assets/images/hotels/hotel-replacement.webp'"
+      (error)="$any($event.target).src = 'assets/images/hotels/hotel-replacement.webp'"
+      [alt]="hotel.hotelName"
+      (click)="onClickViewDeal()"
+    />
+    <button
+      type="button"
+      class="hotel-card__fav"
+      [class.is-on]="isFavourite"
+      [attr.aria-pressed]="isFavourite"
+      aria-label="Save"
+      (click)="isFavourite = !isFavourite"
+    >
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+        <path d="M12 20.5s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.7a4.4 4.4 0 0 1 7.5 2.7c0 5.5-7.5 10.1-7.5 10.1Z" />
+      </svg>
+    </button>
+    @if (images.length > 1) {
+      <div class="hotel-card__dots">
+        @for (image of images | slice: 0 : 5; track $index) {
+          <button
+            type="button"
+            [class.is-on]="activeImage === $index"
+            [attr.aria-label]="'Photo ' + ($index + 1)"
+            (click)="activeImage = $index"
+          ></button>
+        }
+      </div>
+    }
+  </div>
 
-            <div class="hotel-card__content__advantages__item">
-                <img src="assets/icons/hotel-card/swimming-pool.svg" />
-                <span>{{ 'hotelCard.Swimming Pool' | translate }}</span>
-            </div>
-        </div>
-        
-        <div class="hotel-card__content__amenities">
-            @for (amenity of hotel.Amenities | slice: 0 : 5; track $index) {
-                <div class="hotel-card__content__amenities__item">
-                    <img src="assets/icons/hotel-card/check.svg" />
-                    <span>{{ amenity.Amenity }}</span>
-                </div>
-            }
-        </div>
+  <div class="hotel-card__body">
+    <h3>
+      <span class="hotel-card__name">{{ hotel.hotelName }}</span>
+      <span class="hotel-card__stars" [attr.aria-label]="hotel.hotelStars + ' stars'">
+        @for (star of stars; track $index) { ★ }
+      </span>
+    </h3>
+    <p class="hotel-card__meta">
+      @for (part of placeParts; track $index) {
+        @if ($index) { <span class="sep">·</span> }
+        {{ part }}
+      }
+    </p>
+    <div class="hotel-card__chips">
+      @if (neutralChip) {
+        <span class="chip">{{ neutralChip }}</span>
+      }
+      @if (wifiChip) {
+        <span class="chip chip--brand">{{ wifiChip }}</span>
+      }
+      @if (freeChip) {
+        <span class="chip chip--deal">{{ freeChip }}</span>
+      }
     </div>
+  </div>
 
-    <div class="hotel-card__price col-md-3 col-12">
-        <p class="hotel-card__price__total"><span>{{ hotel.sellCurrency | exchange: 'code' | currencyLabel }}</span>  {{ hotel.TotalSellPrice | exchange: 'value' | number: '1.0-2' | arabicNumber }}</p>
-        <p class="hotel-card__price__per">{{ 'hotelCard.Per night' | translate }}</p>
-        <app-main-button [mainButtonInfo]="viewDealButton" [title]="'hotelCard.View Deal' | translate" (clickMainButton)="onClickViewDeal()" />
+  <div class="hotel-card__aside">
+    @if (review; as review) {
+      <div class="review">
+        <div class="review__text">
+          <strong>{{ review.label }}</strong>
+          @if (review.count) {
+            <span>{{ review.count | number | arabicNumber }} reviews</span>
+          }
+        </div>
+        <span class="review__badge">{{ review.score | number: '1.1-1' | arabicNumber }}</span>
+      </div>
+    }
+    <div class="hotel-card__prices">
+      @if (originalPerNight) {
+        <p class="hotel-card__was">
+          {{ hotel.sellCurrency | exchange: 'code' | currencyLabel }}
+          {{ originalPerNight | exchange: 'value' | number: '1.0-0' | arabicNumber }}
+        </p>
+      }
+      <p class="hotel-card__price">
+        {{ hotel.sellCurrency | exchange: 'code' | currencyLabel }}
+        {{ perNight | exchange: 'value' | number: '1.0-0' | arabicNumber }}
+      </p>
+      <p class="hotel-card__note">per night · incl. taxes</p>
+      <p class="hotel-card__note">
+        {{ hotel.sellCurrency | exchange: 'code' | currencyLabel }}
+        {{ hotel.TotalSellPrice | exchange: 'value' | number: '1.0-0' | arabicNumber }}
+        total · {{ nights }} {{ nights === 1 ? 'night' : 'nights' }}
+      </p>
     </div>
-</div>
+    <button type="button" class="hotel-card__cta" (click)="onClickViewDeal()">See availability</button>
+  </div>
+</article>

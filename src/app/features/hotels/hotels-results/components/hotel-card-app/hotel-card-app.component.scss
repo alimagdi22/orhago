@@ -1,6 +1,12 @@
 @import '../../../../../../sass/variables';
 @import '../../../../../../sass/colors';
 
+:host-context(html.dark) .hotel-card {
+  background: #17142a;
+  border-color: #3a3458;
+  color: #f4f2ff;
+}
+
 .hotel-card {
   background-color: #fff;
   border-radius: 16px;

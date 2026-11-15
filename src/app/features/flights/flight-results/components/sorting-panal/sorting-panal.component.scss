@@ -87,20 +87,20 @@
 
 :host-context(html.dark) {
   .sort-foot p {
-    color: #b7b3c9;
+    color: #9c96be;
   }
 
   .sort-menu__list {
-    background: #17151f;
-    border-color: #2e2b3c;
+    background: #17142a;
+    border-color: #3a3458;
 
     button {
-      color: #f7f4ff;
+      color: #f4f2ff;
 
       &:hover,
       &.is-current {
-        background: #241c45;
-        color: #b7a6ff;
+        background: #221566;
+        color: #8e7aff;
       }
     }
   }

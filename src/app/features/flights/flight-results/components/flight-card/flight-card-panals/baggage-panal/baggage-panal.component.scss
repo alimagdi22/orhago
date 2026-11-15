@@ -10,7 +10,7 @@
   border-radius: 8px;
   background: #f7f6fc;
   color: #38364b;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12px;
@@ -37,8 +37,8 @@
 
 @media (max-width: 1000px) {
   :host-context(html.dark) .bag-chip {
-    background: #14121c;
-    border-color: #3a3550;
+    background: #0a0814;
+    border-color: #3a3458;
     color: #f4f2ff;
   }
 }

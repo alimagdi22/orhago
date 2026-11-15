@@ -58,21 +58,21 @@
 
 :host-context(html.dark) {
   .sort-card {
-    background: #1c1830;
+    background: #17142a;
     border-color: #3a3458;
     color: #f4f2ff;
   }
 
   .active {
-    background: #241c45;
+    background: #221566;
     border-color: #8e7aff;
 
     .sort-card__title {
-      color: #b7a6ff;
+      color: #8e7aff;
     }
   }
 
   .sort-card__meta span {
-    color: #b7b3c9;
+    color: #9c96be;
   }
 }

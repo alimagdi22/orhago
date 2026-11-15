@@ -8,7 +8,7 @@
   border-radius: 18px;
   background: #ffffff;
   color: #1a191e;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
 
   &__media {
     height: 148px;
@@ -57,13 +57,13 @@
 }
 
 :host-context(html.dark) .fare-card {
-  background: #17151f;
-  border-color: #2e2b3c;
+  background: #17142a;
+  border-color: #3a3458;
   color: #f4f2ff;
 
   .fare-card__meta,
   .fare-card__price {
-    color: #9a97ae;
+    color: #9c96be;
   }
 
   .fare-card__price strong {

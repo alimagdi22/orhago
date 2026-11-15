@@ -16,7 +16,7 @@
   box-shadow:
     0 1px 3px rgba(21, 17, 63, 0.03),
     0 4px 14px -3px rgba(21, 17, 63, 0.06);
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
   color: #1a191e;
 }
 
@@ -115,16 +115,16 @@ button {
 }
 
 :host-context(html.dark) .fare-card {
-  background: #1a191e;
-  border-color: #2c2a3a;
-  color: #f7f4ff;
+  background: #17142a;
+  border-color: #3a3458;
+  color: #f4f2ff;
 
   .fare-card__rule {
-    background: #2c2a3a;
+    background: #0a0814;
   }
 
   .fare-card__price span,
   .fare-card__lines .is-off {
-    color: #9a97ae;
+    color: #9c96be;
   }
 }

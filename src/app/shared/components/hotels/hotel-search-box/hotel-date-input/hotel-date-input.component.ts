@@ -19,7 +19,7 @@ import { Subscription } from 'rxjs';
 })
 export class HotelDateInputComponent implements OnInit, OnDestroy {
   @ViewChild('dateGroupRef', { static: false }) dateGroupRef!: ElementRef<HTMLDivElement>;
-  @ViewChild(MatMenuTrigger) menuTrigger!: MatMenuTrigger;
+  @ViewChild('dateMenuTrigger') menuTrigger!: MatMenuTrigger;
 
   hotelSearchService = inject(HotelSearchService);
   translate = inject(TranslateService);
@@ -124,6 +124,7 @@ export class HotelDateInputComponent implements OnInit, OnDestroy {
 
   openDatePicker(calendarType: 'checkIn' | 'checkOut', event?: MouseEvent): void {
     if (event) {
+      event.preventDefault();
       event.stopPropagation();
     }
 
@@ -132,17 +133,31 @@ export class HotelDateInputComponent implements OnInit, OnDestroy {
       return;
     }
 
+    this.prepareCalendar(calendarType);
+
+    if (this.menuTrigger && !this.menuTrigger.menuOpen) {
+      this.menuTrigger.openMenu();
+    }
+  }
+
+  switchCalendar(calendarType: 'checkIn' | 'checkOut', event?: Event): void {
+    event?.preventDefault();
+    event?.stopPropagation();
+    this.prepareCalendar(calendarType);
+  }
+
+  private prepareCalendar(calendarType: 'checkIn' | 'checkOut'): void {
     this.currentCalendar = calendarType;
 
-    // Update selected dates from form controls
     if (this.checkInControl.value) {
       this.selectedCheckIn = this.convertToNgbDate(new Date(this.checkInControl.value));
+      this.checkInNgb = this.selectedCheckIn;
     }
     if (this.checkOutControl.value) {
       this.selectedCheckOut = this.convertToNgbDate(new Date(this.checkOutControl.value));
+      this.checkOutNgb = this.selectedCheckOut;
     }
 
-    // Update min checkout date
     if (this.checkInControl.value) {
       const checkInDate = new Date(this.checkInControl.value);
       const nextDay = new Date(checkInDate);
@@ -150,15 +165,10 @@ export class HotelDateInputComponent implements OnInit, OnDestroy {
       this.minCheckoutDate = nextDay;
       this.minCheckoutDateNgb = this.convertToNgbDate(nextDay);
     }
-
-    // Open the menu if not already open
-    if (this.menuTrigger && !this.menuTrigger.menuOpen) {
-      this.menuTrigger.openMenu();
-    }
   }
 
   onMenuClosed(): void {
-    this.currentCalendar = 'checkIn';
+    // Keep the last active calendar so reopening the same field stays correct.
   }
 
   openCalendarDialog(calendarType: 'checkIn' | 'checkOut'): void {
@@ -203,6 +213,7 @@ export class HotelDateInputComponent implements OnInit, OnDestroy {
     if (pickerType === 'checkIn') {
       this.checkInControl.setValue(selectedDate);
       this.checkInNgb = date;
+      this.selectedCheckIn = date;
 
       // Update min checkout date
       const nextDay = new Date(selectedDate);
@@ -220,8 +231,19 @@ export class HotelDateInputComponent implements OnInit, OnDestroy {
       // Switch to check-out calendar
       this.currentCalendar = 'checkOut';
     } else {
-      this.checkOutControl.setValue(selectedDate);
-      this.checkOutNgb = date;
+      // Never move check-in when only checkout changes.
+      if (this.checkInControl.value && selectedDate <= new Date(this.checkInControl.value)) {
+        const checkInDate = new Date(this.checkInControl.value);
+        const nextDay = new Date(checkInDate);
+        nextDay.setDate(checkInDate.getDate() + 1);
+        this.checkOutControl.setValue(nextDay);
+        this.checkOutNgb = this.convertToNgbDate(nextDay);
+        this.selectedCheckOut = this.checkOutNgb;
+      } else {
+        this.checkOutControl.setValue(selectedDate);
+        this.checkOutNgb = date;
+        this.selectedCheckOut = date;
+      }
 
       // Close the menu after selection
       setTimeout(() => this.menuTrigger?.closeMenu(), 300);

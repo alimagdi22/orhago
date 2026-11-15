@@ -22,6 +22,8 @@ export class HotelsRoomsComponent implements OnInit, OnDestroy {
   private sanitizer = inject(DomSanitizer);
 
   public isSearchVisible = false;
+  public showMap = false;
+  public showDetails = false;
   public currency = "";
   public nightsNum = 0;
   public location?: SafeResourceUrl;

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, Input, OnInit, output } from '@angular/core';
+import { Component, inject, Input, OnInit, output } from '@angular/core';
 import { HotelRoomsService, HotelSearchService, packages, room, amenties } from 'rp-hotels-ui';
 import { IMainButton } from '../../../../../shared/models/flights/mainButton.model';
 import { MatDialog } from '@angular/material/dialog';
@@ -12,11 +12,7 @@ import { SharedService } from '../../../../../shared/shared.service';
   selector: 'app-rooms',
   templateUrl: './rooms.component.html',
   styleUrl: './rooms.component.scss',
-  host: {
-    class: "row",
-    style: 'background-color: white; border: 1px solid #DFDFDF; border-radius: 6px; margin-bottom: 10px'
-  },
-  changeDetection: ChangeDetectionStrategy.OnPush
+  host: {},
 })
 export class RoomsComponent implements OnInit {
   @Input({ required: true }) package!: packages;
@@ -117,5 +113,35 @@ export class RoomsComponent implements OnInit {
 
   get amenities() {
     return this.hotelRoomsService.roomsData.Amenities;
+  }
+
+  mealLabel(meal: string): string {
+    const value = (meal || '').toLowerCase();
+    if (value.includes('breakfast') || value === 'breakfast') return 'Breakfast included';
+    if (value.includes('half')) return 'Half board';
+    if (value.includes('room')) return 'Room only';
+    return meal;
+  }
+
+  freeUntil(targetRoom: room): string {
+    const rules = this.getCancellationRules(targetRoom) || [];
+    const free = rules.find((rule) => Number(rule?.Price ?? rule?.Cost) === 0 && rule?.ToDate);
+    if (!free?.ToDate) return '';
+    const date = new Date(free.ToDate);
+    return Number.isNaN(date.getTime())
+      ? String(free.ToDate)
+      : date.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+  }
+
+  titleCase(value?: string): string {
+    const text = String(value || '');
+    return text === text.toUpperCase()
+      ? text.toLowerCase().replace(/\b\p{L}/gu, (char) => char.toUpperCase())
+      : text;
+  }
+
+  get perNight(): number {
+    const total = Number(this.package?.TotalSellPrice) || 0;
+    return this.nightsNumber > 1 ? total / this.nightsNumber : total;
   }
 }

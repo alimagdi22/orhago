@@ -1,6 +1,6 @@
 :host {
   display: block;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
 }
 
 .price-panal {
@@ -87,6 +87,10 @@
   }
 
   :host-context(html.dark) .price-panal__fare {
-    color: #9a97ae;
+    color: #9c96be;
+  }
+
+  :host-context(html.dark) .select-btn {
+    background: #6d4ff8;
   }
 }

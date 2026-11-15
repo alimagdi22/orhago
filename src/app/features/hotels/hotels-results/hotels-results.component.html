@@ -1,5 +1,22 @@
 
 @if (!hotelResultsService.hotelResultsLoader && hotelResultsService.hotelDataResponse?.HotelResult?.length) {
+  <div class="results-bar">
+    <div class="container content results-bar__inner">
+      <div>
+        <h1>{{ resultsPlace }}</h1>
+        <p>
+          {{ summaryDates }}
+          <span class="sep">·</span> {{ summaryNights }} {{ summaryNights === 1 ? 'night' : 'nights' }}
+          <span class="sep">·</span>
+          @if (summaryAdults) {
+            {{ summaryAdults }} {{ summaryAdults === 1 ? 'adult' : 'adults' }},
+          }
+          {{ summaryRooms }} {{ summaryRooms === 1 ? 'room' : 'rooms' }}
+        </p>
+      </div>
+      <button type="button" class="modify-search" (click)="toggleSearch()">Modify search</button>
+    </div>
+  </div>
   @if (isSearchVisible) {
     <div class="search-box">
       <div class="container">
@@ -61,10 +78,39 @@
         </aside>
 
         <aside class="col-lg-3 desktop-filter">
+            <div
+              class="map-card"
+              [class.map-card--empty]="!mapEmbedUrl"
+              (click)="openResultsMap()"
+              (keydown.enter)="openResultsMap()"
+              (keydown.space)="$event.preventDefault(); openResultsMap()"
+              [attr.role]="mapQuery ? 'link' : null"
+              [attr.tabindex]="mapQuery ? 0 : -1"
+              [attr.aria-label]="resultsCity ? 'View ' + resultsCity + ' on map' : 'View on map'"
+            >
+              @if (mapEmbedUrl) {
+                <iframe
+                  class="map-card__frame"
+                  [src]="mapEmbedUrl"
+                  [title]="resultsCity + ' map'"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  tabindex="-1"
+                ></iframe>
+              } @else {
+                <i class="map-card__pin" aria-hidden="true"></i>
+              }
+              <span>View on map</span>
+            </div>
             <app-hotels-filter (resetClicked)="onResetFiltersFromFilterComponent()"/>
         </aside>
 
         <section class="col-lg-9 col-12">
+          <div class="results-toolbar">
+            <p>
+              {{ hotelResultsService.filteredHotels.length }} properties in {{ resultsCity }}
+              <span class="sep">·</span> prices for {{ summaryNights }} {{ summaryNights === 1 ? 'night' : 'nights' }}@if (summaryAdults) {, {{ summaryAdults }} {{ summaryAdults === 1 ? 'adult' : 'adults' }}}
+            </p>
           <!-- @if (sharedService.screenWidth > 1000) {
             <p class="available-flights">
               Showing {{ hotelResultsService.filteredHotels.length }} hotels in {{hotelResultsService.hotelDataResponse?.HotelResult?.[0]?.City}} city
@@ -76,6 +122,7 @@
           }@else {
             <app-hotels-sort />
           }
+          </div>
 
           <app-hotels-tags />
 

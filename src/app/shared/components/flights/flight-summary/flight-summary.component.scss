@@ -6,7 +6,7 @@
 .trip-bar {
   background: #f4f2ff;
   border-bottom: 1px solid #e0deec;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
   color: #1a191e;
 }
 
@@ -80,17 +80,17 @@
 }
 
 :host-context(html.dark) .trip-bar {
-  background: #1c1830;
-  color: #f7f4ff;
+  background: #17142a;
+  color: #f4f2ff;
 
   .trip-bar__meta {
-    color: #b7b3c9;
+    color: #c9c4e4;
   }
 
   .trip-bar__modify {
-    background: #14121c;
-    border-color: #3a3550;
-    color: #f7f4ff;
+    background: #0a0814;
+    border-color: #524a78;
+    color: #f4f2ff;
   }
 }
 
@@ -147,14 +147,14 @@
 
 :host-context(html.dark) .trip-bar__inner {
   @media (max-width: 1000px) {
-    background: #1c1830;
+    background: #17142a;
   }
 }
 
 :host-context(html.dark) .trip-bar__back {
-  color: #f7f4ff;
+  color: #f4f2ff;
 }
 
 :host-context(html.dark) .trip-bar__edit {
-  color: #b7a6ff;
+  color: #8e7aff;
 }

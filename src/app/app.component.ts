@@ -333,7 +333,7 @@ export class AppComponent implements OnInit {
 
 
     this.environment.envConfiguration(envOrhas);
-    this.hotelEnvironmentService.envConfiguration(envOrhas);
+    this.hotelEnvironmentService.envConfiguration(envRP);
 
     if (!this.sharedService.isSegmentPresent(['checkout'])) {
       this.homeService.setSelectedCurrency(defaultCurrency);

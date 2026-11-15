@@ -135,7 +135,9 @@
     min-width: 148px;
     padding: 0 28px !important;
     border-radius: 12px !important;
-    font-family: 'Onest', sans-serif !important;
+    background-color: #5029f4 !important;
+    color: #ffffff !important;
+    font-family: 'Satoshi', 'Onest', sans-serif !important;
     font-size: 15px !important;
     font-weight: 600 !important;
     line-height: 1.2 !important;
@@ -149,7 +151,7 @@
     height: auto !important;
     min-width: 0;
     padding: 0 !important;
-    font-family: 'Onest', sans-serif !important;
+    font-family: 'Satoshi', 'Onest', sans-serif !important;
     font-size: 15px !important;
     font-weight: 600 !important;
     line-height: 1.2 !important;
@@ -261,9 +263,14 @@ app-dest-input.is-invalid {
   .calander__to,
   .cabin,
   .dest__devider {
-    background: #1a191e;
-    border-color: #2c2a3a;
-    color: #ffffff;
+    background: #0a0814;
+    border-color: #524a78;
+    color: #f4f2ff;
+  }
+
+  .button ::ng-deep .gradient-button {
+    background-color: #6d4ff8 !important;
+    color: #ffffff !important;
   }
 }
 

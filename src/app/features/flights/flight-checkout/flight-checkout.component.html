@@ -145,15 +145,48 @@
                       <div class="field title-field">
                         <label>{{ 'checkout.fieldTitle' | translate }}</label>
                         <div
-                          class="custom-input-container"
+                          class="custom-input-container title-select"
+                          [class.is-open]="openTitleIndex === i"
                           [ngStyle]="{ borderColor: isInputValid(user, 'title') ? 'red' : '' }"
                         >
-                          <select formControlName="title">
-                            <option value="" disabled>{{ 'checkout.fieldTitle' | translate }}</option>
-                            <option *ngFor="let option of genderOptions" [value]="option">
-                              {{ 'checkout.' + option | translate }}
-                            </option>
-                          </select>
+                          <button
+                            type="button"
+                            class="title-select__trigger"
+                            aria-haspopup="listbox"
+                            [attr.aria-expanded]="openTitleIndex === i"
+                            (click)="toggleTitleMenu(i, $event)"
+                            (keydown.escape)="closeTitleMenu(user)"
+                          >
+                            <span [class.is-placeholder]="!user.get('title')?.value">
+                              {{ (user.get('title')?.value ? 'checkout.' + user.get('title')?.value : 'checkout.fieldTitle') | translate }}
+                            </span>
+                            <svg viewBox="0 0 12 12" aria-hidden="true">
+                              <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                          </button>
+                          @if (openTitleIndex === i) {
+                            <ul class="title-select__menu" role="listbox" (click)="$event.stopPropagation()">
+                              @for (option of genderOptions; track option) {
+                                <li role="presentation">
+                                  <button
+                                    type="button"
+                                    role="option"
+                                    [attr.aria-selected]="user.get('title')?.value === option"
+                                    [class.is-selected]="user.get('title')?.value === option"
+                                    (click)="selectTitle(user, option)"
+                                    (keydown.escape)="closeTitleMenu(user)"
+                                  >
+                                    {{ 'checkout.' + option | translate }}
+                                    @if (user.get('title')?.value === option) {
+                                      <svg viewBox="0 0 12 12" aria-hidden="true">
+                                        <path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                                      </svg>
+                                    }
+                                  </button>
+                                </li>
+                              }
+                            </ul>
+                          }
                         </div>
                       </div>
 

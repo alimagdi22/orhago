@@ -2,7 +2,6 @@ import { Subscription } from 'rxjs';
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HomePageService, HotelCheckoutService } from 'rp-hotels-ui';
-import { IMainButton } from '../../../shared/models/flights/mainButton.model';
 import { FormArray, FormGroup } from '@angular/forms';
 import { SharedService } from '../../../shared/shared.service';
 import { trigger, transition, style, animate } from '@angular/animations';
@@ -43,19 +42,6 @@ export class HotelsCheckoutComponent implements OnInit, OnDestroy {
 
   public firstLoad = true;
   public nights = 0;
-  public processToPayment: IMainButton = {
-    height: '48px',
-    width: '195px',
-    borderRadius: '12px',
-  };
-
-  public processToPaymentMobile: IMainButton = {
-    height: '48px',
-    width: '296px',
-    borderRadius: '8px',
-    fontSize:'16px',
-    padding:'5px'
-  }
 
   ngOnInit(): void {
     if (typeof document !== 'undefined') {
@@ -67,8 +53,6 @@ export class HotelsCheckoutComponent implements OnInit, OnDestroy {
     this.hotelCheckoutService.packageKey = this.route.snapshot.params['package'];
     this.nights = +this.route.snapshot.params['nights'];
     let cityId = this.route.snapshot.params['cityId'];
-
-    console.log(this.nights)
 
     this.hotelCheckoutService.initalCkeckoutForm(Number(cityId));
     this.hotelCheckoutService.loadDataCard(this.hotelCheckoutService.providerId, this.hotelCheckoutService.searchId, this.hotelCheckoutService.hotelCode, this.hotelCheckoutService.packageKey);
@@ -139,6 +123,68 @@ export class HotelsCheckoutComponent implements OnInit, OnDestroy {
 
   get hotel() {
     return this.hotelCheckoutService?.RequiredHotel;
+  }
+
+  get hotelName(): string {
+    return this.hotel?.hotelName || '';
+  }
+
+  get room() {
+    return this.hotel?.Package?.Rooms?.[0] || this.hotelCheckoutService?.HotelResult?.[0];
+  }
+
+  get roomType(): string {
+    const value = String(this.room?.RoomType || '');
+    return value === value.toUpperCase()
+      ? value.toLowerCase().replace(/\b\p{L}/gu, (char) => char.toUpperCase())
+      : value;
+  }
+
+  get roomMeal(): string {
+    const meal = String(this.room?.RoomMeal || '').replace(/_/g, ' ').trim();
+    if (!meal) return '';
+    const lower = meal.toLowerCase();
+    if (lower.includes('breakfast')) return 'Breakfast included';
+    if (lower.includes('half')) return 'Half board';
+    if (lower.includes('room')) return 'Room only';
+    return meal;
+  }
+
+  get sellCurrency(): string {
+    console.log(this.hotel?.sellCurrency , this.room?.Curency,'this.hotel?.sellCurrency || this.room?.Curency');
+    
+    return this.hotel?.sellCurrency || this.room?.Curency || 'AED';
+  }
+
+  get totalPrice(): number {
+    return Number(this.hotel?.TotalSellPrice ?? this.hotel?.Package?.TotalSellPrice ?? this.room?.TotalSellPrice) || 0;
+  }
+
+  get perNight(): number {
+    const rate = Number(this.room?.RatePerNight);
+    console.log(rate,'rate');
+    
+    if (rate > 0) return rate;
+    return this.nights > 1 ? this.totalPrice / this.nights : this.totalPrice;
+  }
+
+  get stayMeta(): string {
+    const form = this.hotel?.HotelFormDto as any;
+    const city = this.titleCase(this.hotel?.City || form?.Location?.City || form?.location?.City || '');
+    const guest = form?.GuestInfo?.[0] || form?.guestInfo?.[0];
+    const adults = Number(guest?.Adult ?? guest?.adult ?? this.room?.Adult) || 0;
+    const children = Number(guest?.Child ?? guest?.child ?? this.room?.Child) || 0;
+    const guests = adults + children;
+    const parts = [
+      city,
+      this.nights ? `${this.nights} ${this.nights === 1 ? 'night' : 'nights'}` : '',
+      guests ? `${guests} ${guests === 1 ? 'guest' : 'guests'}` : '',
+    ].filter(Boolean);
+    return parts.join(' · ');
+  }
+
+  private titleCase(value: string): string {
+    return String(value || '').toLowerCase().replace(/\b\p{L}/gu, (char) => char.toUpperCase());
   }
 
   ngOnDestroy(): void {

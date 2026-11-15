@@ -21,7 +21,7 @@
   }
 
   &__title {
-    font-family: 'Onest', sans-serif;
+    font-family: 'Satoshi', 'Onest', sans-serif;
     font-weight: 600;
   }
 
@@ -32,12 +32,12 @@
 }
 
 :host-context(html.dark) .advantage {
-  background: #17151f;
-  border-color: #2e2b3c;
+  background: #17142a;
+  border-color: #3a3458;
   color: #f4f2ff;
 
   .advantage__paragraph {
-    color: #9a97ae;
+    color: #9c96be;
   }
 }
 

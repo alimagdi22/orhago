@@ -12,10 +12,10 @@
     </div>
 
     <div class="desktop-search-box">
-      @if (sharedService.isCitiesLoading) {
-        <app-skeleton-loader height="200px" />
-      } @else {
-        @if(sharedService.screenWidth > 900){
+      @if (isSearchVisible) {
+        @if (sharedService.isCitiesLoading) {
+          <app-skeleton-loader height="200px" />
+        } @else if (sharedService.screenWidth > 900) {
           <app-search-box class="regular-search"/>
         }
       }
@@ -23,7 +23,7 @@
   </div>
 </div>
 
-<div class="container">
+<div class="container hotel-detail">
   @if(loader) {
     <app-spinner-loader />
   } @else if (hotelRoomsService.error || (!loader && !hotelRoomsService.roomsData)) {
@@ -37,7 +37,7 @@
       />
     </div>
   } @else {
-    <app-gallery [location]="location" [currency]="currency" />
+    <app-gallery [location]="location" [currency]="currency" [nights]="nightsNum" />
     @if(sharedService.screenWidth < 900 ){
       <div class="mobile-rooms-container my-3">
         @for(package of packages; track package.PackageKey) {
@@ -72,41 +72,29 @@
         </div>
       </div>
     }@else {
-      <nav mat-tab-nav-bar [tabPanel]="tabPanel">
-        @for (link of links; track link.id) {
-          <a mat-tab-link (click)="activeLink = link" [active]="activeLink.id === link.id" [class.active-tab]="activeLink.id === link.id">
-            {{ ("hotelRooms." + link.title) | translate }}
-          </a>
-        }
-      </nav>
-
-      <mat-tab-nav-panel #tabPanel>
-      @switch (activeLink.id) {
-          @case (1) {
-            @for(package of packages; track package.PackageKey) {
-              <app-rooms
-              [package]="package"
-              [index]="$index"
-              [currency]="currency"
-              [nightsNumber]="nightsNum"
-              (selectRoom)="goToCheckout($event)"
-              />
-            }
-          }
-          @case (2) {
-            <app-guest-rating />
-          }
-          @case (3) {
-            <app-review />
-          }
-          @case (4) {
-            <app-map [location]="location" />
-          }
-          @case (5) {
-            <app-details />
-          }
+      <section class="choose-room">
+        <h2>Choose your room</h2>
+        <p>Prices shown are the total for {{ nightsNum }} {{ nightsNum === 1 ? 'night' : 'nights' }} including taxes and fees.</p>
+      </section>
+      @for(package of packages; track package.PackageKey) {
+        <app-rooms
+          [package]="package"
+          [index]="$index"
+          [currency]="currency"
+          [nightsNumber]="nightsNum"
+          (selectRoom)="goToCheckout($event)"
+        />
       }
-      </mat-tab-nav-panel>
+      <div class="extra-links">
+        <button type="button" (click)="showMap = !showMap">Map</button>
+        <button type="button" (click)="showDetails = !showDetails">Details</button>
+      </div>
+      @if (showMap) {
+        <app-map [location]="location" />
+      }
+      @if (showDetails) {
+        <app-details />
+      }
     }
   }
 

@@ -8,20 +8,18 @@ import { HotelResultsService } from 'rp-hotels-ui';
   styleUrl: './hotels-sort.component.scss'
 })
 export class HotelsSortComponent implements OnInit{
-  sortedArr:Array<string>=['Cheapest','High Price','Low Rating','Popular','Recommended','Free Cancelation']
   hotelResults = inject(HotelResultsService);
+  sorts = [
+    { label: 'Recommended', index: 4 },
+    { label: 'Price', index: 0 },
+    { label: 'Rating', index: 2 },
+  ];
+  active = 4;
 
-  filteredSortedArr: Array<string> = [];
-  originalIndices: Array<number> = [];
-  ngOnInit(): void {
-    this.filteredSortedArr = this.sortedArr
-    .map((item, index) => ({ item, index }))
-    .filter(({ index }) =>index !== 0 &&  index !== 1 && index !== 2 && index !==3)
-    .map(({ item }) => item);
+  ngOnInit(): void {}
 
-  this.originalIndices = this.sortedArr
-    .map((item, index) => ({ item, index }))
-    .filter(({ index }) => index !== 0 && index !== 1 && index !== 2 && index !==3)
-    .map(({ index }) => index);
+  select(index: number) {
+    this.active = index;
+    this.hotelResults.sorting(index);
   }
 }

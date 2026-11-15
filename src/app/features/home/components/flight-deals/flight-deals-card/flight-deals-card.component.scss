@@ -16,7 +16,7 @@
   border-radius: 16px;
   background: #ffffff;
   color: #1a191e;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
   box-shadow: 0 1px 3px rgba(21, 17, 63, 0.03), 0 4px 14px -3px rgba(21, 17, 63, 0.06);
   text-align: start;
   cursor: pointer;
@@ -129,21 +129,21 @@
 }
 
 :host-context(html.dark) .fare-card {
-  background: #14121c;
-  border-color: #2c2940;
+  background: #17142a;
+  border-color: #3a3458;
 
   .fare-card__body {
-    background: #14121c;
+    background: #17142a;
   }
 
   .fare-card__title,
   .fare-card__price strong {
-    color: #f7f4ff;
+    color: #f4f2ff;
   }
 
   .fare-card__meta,
   .fare-card__price {
-    color: #9a97ae;
+    color: #9c96be;
   }
 }
 

@@ -43,7 +43,7 @@ form {
   align-items: center;
   margin: 10px 4px 14px;
   gap: 22px;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.2;
@@ -58,7 +58,7 @@ form {
 
 ::ng-deep .radio-buttons .mdc-label {
   margin-inline-start: 8px !important;
-  font-family: 'Onest', sans-serif !important;
+  font-family: 'Satoshi', 'Onest', sans-serif !important;
   font-size: 14px !important;
   font-weight: 600 !important;
   line-height: 1.2 !important;
@@ -101,5 +101,14 @@ form {
 
   :host-context(html.dark) ::ng-deep .radio-buttons .mdc-radio__outer-circle {
     border-color: #524a78 !important;
+  }
+
+  :host-context(html.dark) ::ng-deep .radio-buttons .mdc-radio--checked .mdc-radio__outer-circle,
+  :host-context(html.dark) ::ng-deep .radio-buttons .mdc-radio--checked .mdc-radio__inner-circle {
+    border-color: #6d4ff8 !important;
+  }
+
+  :host-context(html.dark) ::ng-deep .radio-buttons .mdc-radio__inner-circle {
+    background-color: #6d4ff8 !important;
   }
 }

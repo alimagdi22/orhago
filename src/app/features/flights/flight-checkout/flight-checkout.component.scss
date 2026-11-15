@@ -6,7 +6,7 @@
   overflow-anchor: none;
   background: #fbfaff;
   color: #1a191e;
-  font-family: Onest, sans-serif;
+  font-family: Satoshi, 'Onest', sans-serif;
 }
 
 app-flight-info {
@@ -214,10 +214,10 @@ app-flight-info {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
+  width: 75%;
   margin-top: 8px;
   border-radius: 12px;
-  font-family: Onest, sans-serif;
+  font-family: Satoshi, 'Onest', sans-serif;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -286,7 +286,7 @@ app-flight-info {
   border-radius: 12px;
   background: #fff;
   color: #5029f4;
-  font-family: Onest, sans-serif;
+  font-family: Satoshi, 'Onest', sans-serif;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -324,7 +324,7 @@ app-flight-info {
 
 ::ng-deep .expansion-container .mat-expansion-panel-header {
   padding: 8px 8px 0;
-  font-family: Onest, sans-serif;
+  font-family: Satoshi, 'Onest', sans-serif;
   font-size: 18px;
   font-weight: 600;
 }
@@ -573,7 +573,7 @@ label {
   background: #fff;
   border-color: #8d89a3;
   border-radius: 10px;
-  font-family: Onest, sans-serif;
+  font-family: Satoshi, 'Onest', sans-serif;
 }
 
 ::ng-deep .dropdown-menu{
@@ -646,7 +646,7 @@ label {
 .section-title {
   margin: 0;
   color: #1a191e;
-  font-family: Onest, sans-serif;
+  font-family: Satoshi, 'Onest', sans-serif;
   font-size: 18px;
   font-weight: 600;
   line-height: 1.32;
@@ -716,7 +716,7 @@ label {
   outline: 0;
   background: transparent;
   color: #1a191e;
-  font-family: Onest, sans-serif;
+  font-family: Satoshi, 'Onest', sans-serif;
   font-size: 15px;
   font-weight: 400;
   line-height: 1.55;
@@ -733,10 +733,137 @@ label {
   display: none;
 }
 
+.title-select {
+  position: relative;
+  padding: 0;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &.is-open {
+    border-color: #5029f4;
+    box-shadow: 0 0 0 3px rgba(80, 41, 244, 0.12);
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 47px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: #1a191e;
+    font-family: Satoshi, 'Onest', sans-serif;
+    font-size: 15px;
+    text-align: start;
+    cursor: pointer;
+
+    .is-placeholder {
+      color: #646081;
+    }
+
+    svg {
+      flex: 0 0 auto;
+      width: 12px;
+      height: 12px;
+      color: #646081;
+      transition: transform 0.2s ease;
+    }
+  }
+
+  &.is-open &__trigger svg {
+    transform: rotate(180deg);
+  }
+
+  &__menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    inset-inline: 0;
+    z-index: 30;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border: 1px solid #e0deec;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 12px 32px rgba(26, 25, 30, 0.12);
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #1a191e;
+      font-family: Satoshi, 'Onest', sans-serif;
+      font-size: 14px;
+      text-align: start;
+      cursor: pointer;
+
+      &:hover,
+      &:focus-visible {
+        background: #f4f2ff;
+        outline: none;
+      }
+
+      &.is-selected {
+        color: #3f1fd1;
+        font-weight: 600;
+      }
+
+      svg {
+        width: 14px;
+        height: 14px;
+      }
+    }
+  }
+}
+
+:host-context(html.dark) .title-select {
+  &.is-open {
+    border-color: #6d4ff8;
+    box-shadow: 0 0 0 3px rgba(109, 79, 248, 0.2);
+  }
+
+  .title-select__trigger {
+    color: #f4f2ff;
+
+    .is-placeholder,
+    svg {
+      color: #9c96be;
+    }
+  }
+
+  .title-select__menu {
+    border-color: #3a3458;
+    background: #17142a;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+    button {
+      color: #f4f2ff;
+
+      &:hover,
+      &:focus-visible {
+        background: #221566;
+      }
+
+      &.is-selected {
+        color: #8e7aff;
+      }
+    }
+  }
+}
+
 .validation-msg {
   margin: 4px 0 0;
   color: #e03131;
-  font-family: Onest, sans-serif;
+  font-family: Satoshi, 'Onest', sans-serif;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
@@ -757,7 +884,7 @@ label {
 
 .trip-summary,
 .trip-summary * {
-  font-family: Onest, sans-serif;
+  font-family: Satoshi, 'Onest', sans-serif;
 }
 
 .trip-summary__line {
@@ -770,6 +897,7 @@ label {
 
 .trip-summary__continue {
   height: 56px;
+  width: 75%;
   margin-top: 14px;
   padding: 0 28px;
   font-size: 15px;
@@ -797,7 +925,7 @@ label {
     border-radius: 10px !important;
     background: #fff !important;
     color: #1a191e !important;
-    font-family: Onest, sans-serif !important;
+    font-family: Satoshi, 'Onest', sans-serif !important;
     font-size: 15px !important;
     font-weight: 400 !important;
     line-height: 1.55 !important;
@@ -834,5 +962,174 @@ label {
 
   .contact-card > div {
     flex-basis: 100%;
+  }
+}
+
+:host-context(html.dark) {
+  background: #0f0d1c;
+  color: #f4f2ff;
+
+  .checkout-stepper {
+    background: #0f0d1c;
+    border-bottom-color: #2a2545;
+  }
+
+  .checkout-stepper > p,
+  .checkout-heading p,
+  .extras header p,
+  label {
+    color: #9c96be;
+  }
+
+  .step {
+    color: #9c96be;
+  }
+
+  .step span {
+    border-color: #524a78;
+    background: transparent;
+    color: #c9c4e4;
+  }
+
+  .step.is-current {
+    color: #f4f2ff;
+  }
+
+  .step.is-current span,
+  .step.is-done span {
+    border: 0;
+    background: #6d4ff8;
+    color: #ffffff;
+  }
+
+  .step.is-done {
+    color: #8e7aff;
+  }
+
+  .connector {
+    background: #3a3458;
+  }
+
+  .connector.is-done {
+    background: #6d4ff8;
+  }
+
+  .checkout-heading h2,
+  .extras h2,
+  .passenger-card h3,
+  .contact-card h3,
+  .section-title,
+  .trip-summary h2,
+  .extra-card h3 {
+    color: #f4f2ff;
+  }
+
+  .passenger-card,
+  .contact-card,
+  .trip-summary,
+  .extra-card {
+    background: #17142a;
+    border-color: #3a3458;
+    box-shadow: none;
+    color: #f4f2ff;
+  }
+
+  .passenger-card__head span {
+    color: #8e7aff;
+  }
+
+  .custom-input-container,
+  .email-input,
+  input,
+  select,
+  textarea {
+    background: #0a0814;
+    border-color: #524a78;
+    color: #f4f2ff;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #9c96be;
+  }
+
+  ::ng-deep #checkout-contact-group {
+    .custom-input-container {
+      background: #0a0814 !important;
+      border-color: #524a78 !important;
+    }
+
+    .iti,
+    .iti__flag-container,
+    .iti__selected-flag {
+      background: #0a0814 !important;
+      border-color: #524a78 !important;
+    }
+
+    input,
+    .custom-phone-container,
+    .iti__tel-input,
+    .email-input {
+      background: #0a0814 !important;
+      border-color: #524a78 !important;
+      color: #f4f2ff !important;
+    }
+
+    input::placeholder {
+      color: #9c96be !important;
+    }
+
+    .iti__arrow {
+      border-top-color: #c9c4e4;
+    }
+
+    .iti__country-list,
+    .dropdown-menu {
+      background: #17142a !important;
+      color: #f4f2ff !important;
+      border-color: #3a3458 !important;
+    }
+
+    .iti__country.iti__highlight,
+    .iti__country:hover {
+      background: #221566 !important;
+    }
+
+    .input-icon img {
+      filter: brightness(0) invert(1);
+    }
+  }
+
+  .trip-summary__route p + p,
+  .trip-summary__line,
+  .extra-card p,
+  .extras__empty {
+    color: #c9c4e4;
+  }
+
+  .trip-summary__total,
+  .trip-summary__total strong,
+  .extra-card__action strong {
+    color: #f4f2ff;
+  }
+
+  .trip-summary__rule {
+    background: #2a2545;
+  }
+
+  .trip-summary__continue {
+    background: #6d4ff8;
+    color: #ffffff;
+  }
+
+  .trip-summary__back,
+  .extra-card__action button {
+    background: transparent;
+    border-color: #524a78;
+    color: #f4f2ff;
+  }
+
+  .extra-card.is-added {
+    border-color: #8e7aff;
   }
 }

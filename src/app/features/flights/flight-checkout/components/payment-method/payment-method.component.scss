@@ -12,7 +12,7 @@
   border: 1px solid #e0deec;
   border-radius: 16px;
   color: #1a191e;
-  font-family: Onest, sans-serif;
+  font-family: Satoshi, 'Onest', sans-serif;
 }
 
 .secure-payment-header {
@@ -133,9 +133,9 @@
   }
 
   &.selected {
-    border-color: #213567;
-    background: #eff4ff;
-    color: #0b1a30;
+    border-color: #5029f4;
+    background: #f4f2ff;
+    color: #1a191e;
   }
 }
 
@@ -244,7 +244,7 @@
   border: none;
   border-radius: 12px;
   background: #5029f4;
-  font-family: Onest, sans-serif;
+  font-family: Satoshi, 'Onest', sans-serif;
   color: #ffffff;
   font-size: 15px;
   font-weight: 600;
@@ -412,5 +412,56 @@
     min-width: 220px;
     height: 44px;
     padding-inline: 28px;
+  }
+}
+
+:host-context(html.dark) {
+  .payment-card-container {
+    background: #17142a;
+    border-color: #3a3458;
+    color: #f4f2ff;
+  }
+
+  .secure-payment-header,
+  .secure-payment-header h2,
+  h2,
+  .amount-label,
+  .section-label {
+    color: #f4f2ff;
+  }
+
+  .amount-box {
+    background: #0a0814;
+    color: #f4f2ff;
+  }
+
+  .payment-btn {
+    background: #0a0814;
+    border-color: #524a78;
+    color: #c9c4e4;
+
+    &:hover {
+      background: #17142a;
+    }
+
+    &.selected {
+      border-color: #6d4ff8;
+      background: #221566;
+      color: #f4f2ff;
+    }
+  }
+
+  .custom-payment-input,
+  input,
+  select {
+    background: #0a0814;
+    border-color: #524a78;
+    color: #f4f2ff;
+  }
+
+  .pay-btn,
+  button[type='submit'] {
+    background: #6d4ff8;
+    color: #ffffff;
   }
 }

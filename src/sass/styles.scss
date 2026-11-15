@@ -25,15 +25,36 @@
 }
 
 body {
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
   font-weight: 400;
   background-color: #fbfaff;
   color: #1a191e;
 }
 
+h1 {
+  font-weight: 700;
+  font-feature-settings: 'ss03' on;
+}
+
 html.dark,
 html.dark body {
-  background-color: #0c0b12;
+  background-color: #0f0d1c;
+}
+
+html.dark .iti__country-list {
+  background: #17142a;
+  color: #f4f2ff;
+  border-color: #3a3458;
+}
+
+html.dark .iti__country-list .iti__country.iti__highlight,
+html.dark .iti__country-list .iti__country:hover {
+  background: #221566;
+}
+
+html.dark .iti__country-list .iti__dial-code,
+html.dark .iti__country-list .iti__country-name {
+  color: #f4f2ff;
 }
 
 html.dark .user-nav-menu.mat-mdc-menu-panel {
@@ -99,12 +120,19 @@ img {
         display: flex;
         flex-direction: column;
         gap: 5px;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: start;
+        cursor: pointer;
         &__title {
+          margin: 0;
           color: map-get($map: $colors, $key: 'gray');
           font-weight: 600;
         }
 
         &__date {
+          margin: 0;
           font-weight: 600;
         }
       }

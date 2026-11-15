@@ -5,7 +5,7 @@
       {{ airItinerary.itinTotalFare.currencyCode | exchange: 'code' | currencyLabel }}
     </p>
     @if (airItinerary.cabinClass) {
-      <p class="price-panal__fare">{{ airItinerary.cabinClass }}</p>
+      <p class="price-panal__fare">{{ 'flightDetails.itinerary.' + airItinerary.cabinClass | translate }}</p>
     }
   </div>
 

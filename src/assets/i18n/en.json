@@ -650,11 +650,11 @@
   },
 
   "hotels-filter":{
-    "filter":"Filter",
+    "filter":"Filters",
     "popular":"Popular Filters",
-    "star":"Stars Rateing",
+    "star":"Star rating",
     "location":"Location",
-    "reset":"Reset Filters",
+    "reset":"Clear all",
     "PropertySearch":"Search"
   },
 
@@ -700,21 +700,25 @@
   "hotelCheckout": {
     "Includes": "Includes",
     "guests": "guests",
-    "Guest Room": "Guest Room: ",
-    "Special Request": "Special Request (Optional)",
+    "guestNote": "Enter guest names as they appear on a valid ID. You'll confirm payment on the next step.",
+    "Guest Room": "Guest ",
+    "Special Request": "Special request (optional)",
     "Mr": "Mr",
     "Mrs": "Mrs",
     "Ms": "Ms",
-    "Check In": "Check In",
-    "Check Out": "Check Out",
+    "Check In": "Check in",
+    "Check Out": "Check out",
     "Stay": "Stay",
     "Room only": "Room only",
-    "Breakfast included": "Breackfast included",
+    "Breakfast included": "Breakfast included",
     "Meals included": "Meals included",
     "Adult": "Adult",
     "Child": "Child",
     "From": "From",
-    "To": "To"
+    "To": "To",
+    "night": "night",
+    "nights": "nights",
+    "included": "Included"
   },
 
   "hotelConfirmation": {

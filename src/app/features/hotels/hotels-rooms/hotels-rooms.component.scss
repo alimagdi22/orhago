@@ -249,6 +249,97 @@ nav {
   padding: 1rem;
 }
 
+:host {
+  display: block;
+  min-height: 100vh;
+  padding-bottom: 40px;
+  background: #fbfaff;
+  font-family: 'Satoshi', 'Onest', sans-serif;
+}
+
+.hotel-detail {
+  max-width: 1180px;
+}
+
+.choose-room {
+  margin: 32px 0 16px;
+
+  h2 {
+    margin: 0;
+    color: #1a191e;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: #646081;
+    font-size: 12px;
+  }
+}
+
+.extra-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+
+  button {
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid #e0deec;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #4e4b66;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
+:host-context(html.dark) {
+  display: block;
+  background: #0f0d1c;
+  color: #f4f2ff;
+
+  .search-box {
+    background: #221566;
+  }
+
+  .choose-room h2 {
+    color: #f4f2ff;
+  }
+
+  .choose-room p {
+    color: #9c96be;
+  }
+
+  .details {
+    background: #17142a;
+    color: #f4f2ff;
+  }
+
+  .extra-links button {
+    background: #17142a;
+    border-color: #524a78;
+    color: #f4f2ff;
+  }
+
+  .error-message {
+    color: #c9c4e4;
+  }
+
+  ::ng-deep .mat-mdc-tab-link {
+    color: #c9c4e4 !important;
+  }
+
+  ::ng-deep .mat-mdc-tab-link.mdc-tab--active,
+  ::ng-deep .mat-mdc-tab-link.active-tab {
+    color: #f4f2ff !important;
+  }
+}
+
 .error-container {
   display: flex;
   flex-direction: column;

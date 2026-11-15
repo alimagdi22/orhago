@@ -1,34 +1,93 @@
-@if(isLoading && firstLoad) {
+@if (isLoading && firstLoad) {
   <app-spinner-loader @fadeInOut />
 } @else {
-  <div class="container wrapper" @fadeInOut>
-    <app-payment-summary [totalPrice]="hotel?.TotalSellPrice" />
+  <section class="checkout-stepper" aria-label="Checkout">
+    <ol class="stepper">
+      <li class="step" [class.is-current]="!showPayment" [class.is-done]="showPayment">
+        <span>{{ showPayment ? '✓' : '1' }}</span>
+        {{ 'checkout.guestDetails' | translate }}
+      </li>
+      <li class="connector" [class.is-done]="showPayment" aria-hidden="true"></li>
+      <li class="step" [class.is-current]="showPayment">
+        <span>2</span>
+        {{ 'checkout.paymentStep' | translate }}
+      </li>
+    </ol>
+    <p>{{ 'checkout.encrypted' | translate }}</p>
+  </section>
 
-    @if(!showPayment) {
-      @if (hotel) {
-        <app-hotel-checkout-preview [nights]="nights" @slideUpDown />
-      }
-      @if(sharedService.screenWidth < 1000){
-        <app-hotels-checkout-form-app @slideUpDown/>
-      }@else {
+  <div class="checkout-page" @fadeInOut>
+    <div class="checkout-main">
+      @if (!showPayment) {
+        <header class="checkout-heading">
+          <h2>{{ 'checkout.guestDetails' | translate }}</h2>
+          <p>{{ 'hotelCheckout.guestNote' | translate }}</p>
+        </header>
+
+        @if (hotel) {
+          <app-hotel-checkout-preview [nights]="nights" @slideUpDown />
+        }
+
         <app-hotel-checkout-form @slideUpDown />
       }
-    }
 
-    @if(mySafeUrl) {
-      <app-payment-view @fadeInOut />
+      @if (mySafeUrl) {
+        <app-payment-view @fadeInOut />
+      }
+    </div>
+
+    @if (!showPayment) {
+      <aside class="trip-summary">
+        <h2>{{ 'checkout.yourTrip' | translate }}</h2>
+
+        <div class="trip-summary__route">
+          <p>{{ hotelName }}</p>
+          <p>
+            @if (roomType) { {{ roomType }} }
+            @if (roomType && stayMeta) { · }
+            @if (stayMeta) { {{ stayMeta }} }
+          </p>
+        </div>
+
+        <div class="trip-summary__rule"></div>
+
+        @if (perNight > 0 && nights > 0) {
+          <div class="trip-summary__line">
+            <span>{{ nights }} {{ nights === 1 ? ('hotelCheckout.night' | translate) : ('hotelCheckout.nights' | translate) }}</span>
+            <span>
+              {{ sellCurrency | exchange: 'code' | currencyLabel }}
+              {{ perNight | exchange: 'value' | number: '1.0-0' | arabicNumber }}
+              × {{ nights }}
+            </span>
+          </div>
+        }
+
+        @if (roomMeal) {
+          <div class="trip-summary__line">
+            <span>{{ roomMeal }}</span>
+            <span>{{ 'hotelCheckout.included' | translate }}</span>
+          </div>
+        }
+
+        <div class="trip-summary__rule"></div>
+
+        <div class="trip-summary__total">
+          <span>{{ 'checkout.total' | translate }}</span>
+          <strong>
+            {{ sellCurrency | exchange: 'code' | currencyLabel }}
+            {{ totalPrice | exchange: 'value' | number: '1.0-0' | arabicNumber }}
+          </strong>
+        </div>
+
+        <button
+          type="button"
+          class="trip-summary__continue"
+          (click)="onSubmitHotelForm()"
+          [disabled]="isIframeLoading || isLoading"
+        >
+          {{ 'checkout.processToPayment' | translate }}
+        </button>
+      </aside>
     }
   </div>
-
-  @if(!showPayment) {
-      <footer @slideUpDown>
-        <app-secondary-button
-          [secondaryButtonInfo]="processToPayment"
-          [mobileStyles]="processToPaymentMobile"
-          [title]="('checkout.processToPayment' | translate)"
-          (clickSecondaryButton)="onSubmitHotelForm()"
-          [isLoading]="isIframeLoading || isLoading"
-        />
-      </footer>
-  }
 }

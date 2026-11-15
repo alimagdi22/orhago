@@ -15,7 +15,7 @@
   border-radius: 18px;
   background: #ffffff;
   color: #1a191e;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
   text-align: start;
   cursor: pointer;
 
@@ -47,12 +47,12 @@
 }
 
 :host-context(html.dark) .fare-card {
-  background: #17151f;
-  border-color: #2e2b3c;
+  background: #17142a;
+  border-color: #3a3458;
   color: #f4f2ff;
 
   .fare-card__media {
-    background: linear-gradient(160deg, #2a2150 0%, #15113f 100%);
+    background: linear-gradient(160deg, #221566 0%, #15113f 100%);
   }
 }
 

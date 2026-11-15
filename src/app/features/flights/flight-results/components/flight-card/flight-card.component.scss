@@ -9,7 +9,7 @@
   box-shadow: none;
   padding: 20px 24px 24px;
   margin-bottom: 28px;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
   color: #1a191e;
 }
 
@@ -189,7 +189,7 @@
 
 .footer-link {
   margin-inline-start: auto;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
   font-size: 14px;
   font-weight: 600;
   color: #3f1fd1;
@@ -234,7 +234,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #0c0b12;
+  background: #0f0d1c;
   transform: translateY(-50%);
 }
 
@@ -302,7 +302,7 @@
     .footer-pill-btn {
       gap: 6px;
       padding: 4px 10px;
-      font-family: 'Onest', sans-serif;
+      font-family: 'Satoshi', 'Onest', sans-serif;
       font-size: 11px;
       box-shadow: none;
 
@@ -404,13 +404,13 @@
   }
 
   :host-context(html.dark) .card {
-    background: #1c1830;
+    background: #17142a;
     border-color: #3a3458;
     color: #f4f2ff;
   }
 
   :host-context(html.dark) .deal-chip {
-    background: #143024;
-    color: #7dcea0;
+    background: #1f1b36;
+    color: #2fbf74;
   }
 }

@@ -45,13 +45,13 @@ img {
 
   padding: 12px 28px 12px 16px;
   gap: 3px;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
   font-size: 15px;
   justify-content: center;
 
   &__country,
   &__date {
-    font-family: 'Onest', sans-serif;
+    font-family: 'Satoshi', 'Onest', sans-serif;
     font-weight: 600;
     font-size: 15px;
     line-height: 1.2;
@@ -71,7 +71,7 @@ img {
     align-items: center;
 
     span {
-      font-family: 'Onest', sans-serif;
+      font-family: 'Satoshi', 'Onest', sans-serif;
       font-size: 11px;
       font-weight: 700;
       line-height: 1.2;
@@ -102,7 +102,7 @@ img {
   }
 
   &__airport-id {
-    font-family: 'Onest', sans-serif;
+    font-family: 'Satoshi', 'Onest', sans-serif;
     font-size: 13px;
     font-weight: 400;
     line-height: 1.5;
@@ -133,12 +133,12 @@ img {
 :host-context(html.dark) {
   .dest__country,
   .custom-input {
-    color: #ffffff;
+    color: #f4f2ff;
   }
 
   .dest__placeholder span,
   .dest__airport-id {
-    color: #9a97ae;
+    color: #9c96be;
   }
 }
 
@@ -164,7 +164,7 @@ img {
   border: none;
   outline: none;
   padding: 0;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.2;

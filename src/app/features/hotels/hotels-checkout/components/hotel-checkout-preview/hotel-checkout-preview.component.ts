@@ -2,7 +2,6 @@ import { Component, inject, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { HotelCheckoutService } from 'rp-hotels-ui';
 import { SharedService } from '../../../../../shared/shared.service';
-
 import { MatDialog } from '@angular/material/dialog';
 import { CancellationPolicyComponent } from '../../../hotels-rooms/components/cancellation-policy/cancellation-policy.component';
 
@@ -11,10 +10,6 @@ import { CancellationPolicyComponent } from '../../../hotels-rooms/components/ca
   selector: 'app-hotel-checkout-preview',
   templateUrl: './hotel-checkout-preview.component.html',
   styleUrl: './hotel-checkout-preview.component.scss',
-  host: {
-    class: 'row',
-    style: 'background-color: #FAFAFA; border-radius: 12px'
-  }
 })
 export class HotelCheckoutPreviewComponent implements OnInit {
   @Input({ required: true }) nights: string | number = 0;
@@ -26,26 +21,73 @@ export class HotelCheckoutPreviewComponent implements OnInit {
 
   ngOnInit(): void {
     const isCurrentLangEnglish = this.translateService.currentLang === 'en';
-
-    this.nights = +this.nights > 1 ?
-    `${this.nights} ${isCurrentLangEnglish ? 'nights' : 'ليالي'}` :
-    `${this.nights} ${isCurrentLangEnglish ? 'night' : 'ليله'}`;
-  }
-
-  get hotelResults() {
-    return this.hotelCheckoutService.HotelResult;
+    const count = Number(this.nights) || 0;
+    this.nights = count > 1
+      ? `${count} ${isCurrentLangEnglish ? 'nights' : 'ليالي'}`
+      : `${count} ${isCurrentLangEnglish ? 'night' : 'ليله'}`;
   }
 
   get hotel() {
     return this.hotelCheckoutService.RequiredHotel;
   }
 
-  get rooms() {
-    return this.hotelCheckoutService.HotelResult;
+  get primaryRoom() {
+    return this.hotel?.Package?.Rooms?.[0] || this.hotelCheckoutService.HotelResult?.[0];
+  }
+
+  get hotelThumb(): string {
+    return this.hotel?.hotelThumb
+      || this.hotel?.hotelImages?.[0]
+      || this.primaryRoom?.Images?.[0]
+      || 'assets/images/hotels/hotel-replacement.webp';
+  }
+
+  get placeLabel(): string {
+    return [this.titleCase(this.hotel?.City), this.titleCase(this.hotel?.Country)].filter(Boolean).join(', ');
+  }
+
+  get checkInDate(): string | Date | null {
+    const form = this.hotel?.HotelFormDto as any;
+    return form?.CheckIn || form?.checkIn || null;
+  }
+
+  get checkOutDate(): string | Date | null {
+    const form = this.hotel?.HotelFormDto as any;
+    return form?.CheckOut || form?.checkOut || null;
+  }
+
+  get stars(): number[] {
+    return Array.from({ length: Number(this.hotel?.hotelStars) || 0 }, (_, i) => i);
+  }
+
+  get roomTitle(): string {
+    return this.titleCase(this.primaryRoom?.RoomType || '');
+  }
+
+  get mealLabel(): string {
+    const meal = String(this.primaryRoom?.RoomMeal || '').replace(/_/g, ' ').trim();
+    if (!meal) return '';
+    const lower = meal.toLowerCase();
+    if (lower.includes('breakfast')) return 'Breakfast included';
+    if (lower.includes('half')) return 'Half board';
+    if (lower.includes('room')) return 'Room only';
+    return meal;
+  }
+
+  get guestsLabel(): string {
+    const form = this.hotel?.HotelFormDto as any;
+    const guest = form?.GuestInfo?.[0] || form?.guestInfo?.[0];
+    const adults = Number(this.primaryRoom?.Adult ?? guest?.Adult ?? guest?.adult) || 0;
+    const children = Number(this.primaryRoom?.Child ?? guest?.Child ?? guest?.child) || 0;
+    const parts = [
+      adults ? `${adults} ${adults === 1 ? 'adult' : 'adults'}` : '',
+      children ? `${children} ${children === 1 ? 'child' : 'children'}` : '',
+    ].filter(Boolean);
+    return parts.join(', ');
   }
 
   get cancellationRules(): any[] {
-    const room0 = this.hotel?.Package?.Rooms?.[0] as any;
+    const room0 = this.primaryRoom as any;
     if (!room0) return [];
     return (
       room0.cancellationRules ||
@@ -58,23 +100,20 @@ export class HotelCheckoutPreviewComponent implements OnInit {
     );
   }
 
-  isFreeCancellation(rule: any): boolean {
-    if (!rule) return true;
-    const price = rule.Price ?? rule.price;
-    const cost = rule.Cost ?? rule.cost;
-    if ((price !== undefined && price !== null && +price > 0) || (cost !== undefined && cost !== null && +cost > 0) || rule.IsCancelRestricted) {
-      return false;
-    }
-    return true;
-  }
-
   openCancellationModal(): void {
-    if (!this.cancellationRules || !this.cancellationRules.length) return;
+    if (!this.cancellationRules.length) return;
     this.dialog.open(CancellationPolicyComponent, {
       data: this.cancellationRules,
       width: '90%',
       maxWidth: '600px',
       autoFocus: false,
     });
+  }
+
+  private titleCase(value?: string): string {
+    const text = String(value || '');
+    return text === text.toUpperCase()
+      ? text.toLowerCase().replace(/\b\p{L}/gu, (char) => char.toUpperCase())
+      : text;
   }
 }

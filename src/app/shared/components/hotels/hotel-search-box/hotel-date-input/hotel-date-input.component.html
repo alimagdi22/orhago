@@ -2,7 +2,6 @@
   <!-- Check-in Date -->
   <div class="form-group checkin-group"
        [class.invalid]="checkInInvalid"
-       [matMenuTriggerFor]="isMobile() ? null : dateMenu"
        (click)="openDatePicker('checkIn', $event)">
     <label for="checkIn">
       {{ 'searchBox.checkIn' | translate }}
@@ -18,7 +17,6 @@
   <!-- Check-out Date -->
   <div class="form-group checkout-group"
        [class.invalid]="checkOutInvalid"
-       [matMenuTriggerFor]="isMobile() ? null : dateMenu"
        (click)="openDatePicker('checkOut', $event)">
     <label for="checkOut">
       {{ 'searchBox.checkOut' | translate }}
@@ -30,23 +28,32 @@
       </div>
     </div>
   </div>
+
+  <button
+    type="button"
+    class="date-menu-trigger"
+    [matMenuTriggerFor]="dateMenu"
+    #dateMenuTrigger="matMenuTrigger"
+    tabindex="-1"
+    aria-hidden="true"
+  ></button>
 </div>
 
 <mat-menu #dateMenu="matMenu" class="calenderMenu" (closed)="onMenuClosed()" (click)="$event.stopPropagation()">
   <div class="date-summary">
-    <div class="date-summary__departing">
+    <button type="button" class="date-summary__departing" (click)="switchCalendar('checkIn', $event)">
       <p class="date-summary__departing__title">{{ 'searchBox.checkIn' | translate }}</p>
       <p class="date-summary__departing__date">
         {{ checkInControl.value | date: 'EEE, d MMM y' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }}
       </p>
-    </div>
+    </button>
 
-    <div class="date-summary__landing">
+    <button type="button" class="date-summary__landing" (click)="switchCalendar('checkOut', $event)">
       <p class="date-summary__landing__title">{{ 'searchBox.checkOut' | translate }}</p>
       <p class="date-summary__landing__date">
         {{ checkOutControl.value | date: 'EEE, d MMM y' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }}
       </p>
-    </div>
+    </button>
   </div>
 
   <ngb-datepicker

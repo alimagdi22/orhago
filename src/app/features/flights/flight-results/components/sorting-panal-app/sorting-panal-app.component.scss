@@ -2,7 +2,7 @@
   display: block;
   position: relative;
   z-index: 5;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
 }
 
 .mobile-tools {
@@ -133,36 +133,36 @@
   }
 
   .count {
-    color: #b7b3c9;
+    color: #9c96be;
   }
 
   .chip {
-    background: #1c1830;
+    background: #17142a;
     border-color: #524a78;
     color: #f4f2ff;
 
     &.is-on {
-      background: #241c45;
+      background: #221566;
       border-color: #8e7aff;
-      color: #b7a6ff;
+      color: #8e7aff;
     }
   }
 
   .sort-menu__list {
-    background: #17151f;
-    border-color: #2e2b3c;
+    background: #17142a;
+    border-color: #3a3458;
 
     button {
-      color: #f7f4ff;
+      color: #f4f2ff;
 
       &.is-current {
-        background: #241c45;
-        color: #b7a6ff;
+        background: #221566;
+        color: #8e7aff;
       }
     }
   }
 
   .mobile-sidebar-panel {
-    background: #17151f;
+    background: #17142a;
   }
 }

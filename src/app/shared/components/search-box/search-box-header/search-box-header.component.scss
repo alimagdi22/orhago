@@ -1,5 +1,5 @@
 .search-box-header {
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
 
   &__list {
     display: flex;
@@ -41,7 +41,7 @@
 }
 
 :host-context(html.dark) .search-box-header__list__item.active {
-  background: #5029f4;
+  background: #6d4ff8;
 }
 
 @media (max-width: 1100px) {
@@ -49,8 +49,8 @@
     color: #c9c4e4;
 
     &.active {
-      background: #5029f4;
-      color: #ffffff;
+      background: #6d4ff8;
+      color: #ffffff !important;
     }
   }
 }

@@ -8,11 +8,22 @@
 }
 
 .date-group {
+  position: relative;
   display: flex;
   align-items: stretch;
   gap: 10px;
   width: 100%;
   min-width: 0;
+}
+
+.date-menu-trigger {
+  position: absolute;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .form-group {
@@ -34,10 +45,10 @@
   border-radius: 14px;
   background: #fbfaff;
   cursor: pointer;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
   label {
     margin: 0;
-    font-family: 'Onest', sans-serif;
+    font-family: 'Satoshi', 'Onest', sans-serif;
     font-size: 11px;
     font-weight: 700;
     line-height: 1.2;
@@ -58,7 +69,7 @@
     min-width: 0;
     padding: 0;
     overflow: hidden;
-    font-family: 'Onest', sans-serif;
+    font-family: 'Satoshi', 'Onest', sans-serif;
     font-size: 15px;
     font-weight: 600;
     line-height: 1.2;

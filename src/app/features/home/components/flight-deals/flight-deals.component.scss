@@ -14,7 +14,7 @@
   h2 {
     margin: 0;
     color: #1a191e;
-    font-family: 'Onest', sans-serif;
+    font-family: 'Satoshi', 'Onest', sans-serif;
     font-size: 28px;
     font-weight: 700;
     letter-spacing: -0.14px;
@@ -25,7 +25,7 @@
   p {
     margin: 4px 0 0;
     color: #646081;
-    font-family: 'Onest', sans-serif;
+    font-family: 'Satoshi', 'Onest', sans-serif;
     font-size: 15px;
     font-weight: 400;
     line-height: 1.55;
@@ -35,7 +35,7 @@
   &__link {
     flex: 0 0 auto;
     color: #3f1fd1;
-    font-family: 'Onest', sans-serif;
+    font-family: 'Satoshi', 'Onest', sans-serif;
     font-size: 14px;
     font-weight: 600;
     line-height: 1.2;
@@ -67,11 +67,11 @@ app-flight-deals-card {
   }
 
   .section-head p {
-    color: #9a97ae;
+    color: #9c96be;
   }
 
   .section-head__link {
-    color: #b7a6ff;
+    color: #8e7aff;
   }
 }
 

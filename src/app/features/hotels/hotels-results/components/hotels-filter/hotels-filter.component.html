@@ -1,24 +1,25 @@
 <div class="head">
-  <div class="contain">
-    <span class="filter">{{'hotels-filter.filter' | translate}}</span>
-    <button class="btn-reset" (click)="onReset()">{{'hotels-filter.reset' | translate}}</button>
-  </div>
+  <span class="filter">{{'hotels-filter.filter' | translate}}</span>
+  <button type="button" class="btn-reset" (click)="onReset()">{{'hotels-filter.reset' | translate}}</button>
 </div>
 
-<div class="mb-3">
+<section class="group">
   <app-name />
-</div>
+</section>
 
-<app-expansion-panel title="{{'results.filter.price' | translate}}">
+<section class="group">
+  <p class="group__label">{{'results.filter.price' | translate}}</p>
   <app-price />
-</app-expansion-panel>
+</section>
 
-<!-- <app-expansion-panel title="{{'hotels-filter.popular' | translate}}">
-  <app-inclusion/>
-</app-expansion-panel> -->
-<app-expansion-panel title="{{'hotels-filter.star' | translate}}">
-  <app-rate/>
-</app-expansion-panel>
-<app-expansion-panel title="{{'hotels-filter.location' | translate}}">
-  <app-location/>
-</app-expansion-panel>
+<section class="group">
+  <p class="group__label">{{'hotels-filter.star' | translate}}</p>
+  <app-rate />
+</section>
+
+@if (hotelResults.hotelLocationsArr.length > 1) {
+  <section class="group">
+    <p class="group__label">{{'hotels-filter.location' | translate}}</p>
+    <app-location />
+  </section>
+}

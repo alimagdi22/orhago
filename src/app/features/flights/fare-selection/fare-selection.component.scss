@@ -2,7 +2,7 @@
   display: block;
   background: #fbfaff;
   color: #1a191e;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
 }
 
 .stepper-bar {
@@ -287,28 +287,28 @@
 }
 
 :host-context(html.dark) {
-  background: #0c0b12;
-  color: #f7f4ff;
+  background: #0f0d1c;
+  color: #f4f2ff;
 
   .stepper-bar,
   .selected-flight {
-    background: #1a191e;
-    border-color: #2c2a3a;
+    background: #17142a;
+    border-color: #3a3458;
   }
 
   .stepper span,
   .selected-flight__mark {
-    background: #12111c;
+    background: #0a0814;
   }
 
   .stepper .is-current span {
-    background: #5029f4;
+    background: #6d4ff8;
   }
 
   .fare-arrow {
-    background: #1a191e;
-    border-color: #2c2a3a;
-    color: #f7f4ff;
+    background: #17142a;
+    border-color: #3a3458;
+    color: #f4f2ff;
   }
 }
 

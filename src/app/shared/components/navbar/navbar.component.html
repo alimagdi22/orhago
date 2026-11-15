@@ -28,11 +28,9 @@
         </span>
       </a>
 
-      @if (sharedService.isSegmentPresent(['hotels-results', 'hotel-results'])) {
-        <app-hotel-summary [isScrolled]="isScrolled" (toggle)="sharedService.onToggleHotelSearch()" />
-      } @else if (sharedService.isSegmentPresent(['hotels-rooms', 'hotel-rooms', 'hotels-checkout', 'hotel-checkout', 'hotels-confirmation', 'hotel-confirmation'])) {
-        <app-hotel-checkout-steps [isScrolled]="isScrolled" />
-      } @else {
+      <!-- @if (sharedService.isSegmentPresent(['hotels-checkout', 'hotel-checkout', 'hotels-confirmation', 'hotel-confirmation'])) {
+        <app-hotel-checkout-steps [isScrolled]="isScrolled" /> -->
+      <!-- } @else { -->
         <div class="product-nav">
           <a routerLink="/" [class.is-current]="isFlightsRoute">{{ 'navbar.flights' | translate }}</a>
           <a routerLink="/hotels" [class.is-current]="isHotelsRoute">{{ 'navbar.hotels' | translate }}</a>
@@ -40,7 +38,7 @@
           <button type="button">{{ 'navbar.transfers' | translate }}</button>
           <button type="button">{{ 'navbar.deals' | translate }}</button>
         </div>
-      }
+      <!-- } -->
 
       <div class="header-tools">
         <button
@@ -78,7 +76,7 @@
             {{ 'navbar.manageBooking' | translate }}
           </button>
         }
-        <div class="lang-switch" [class.scroll-button]="isScrolled" role="group" [attr.aria-label]="translate.currentLang === 'en' ? 'Language' : 'اللغة'">
+        <div class="lang-switch" role="group" [attr.aria-label]="translate.currentLang === 'en' ? 'Language' : 'اللغة'">
           <button type="button" [class.active]="translate.currentLang === 'en'" (click)="selectLang('en')">EN</button>
           <button type="button" [class.active]="translate.currentLang === 'ar'" (click)="selectLang('ar')">عربي</button>
         </div>

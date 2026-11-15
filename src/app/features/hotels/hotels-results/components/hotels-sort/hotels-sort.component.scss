@@ -1,31 +1,36 @@
+.hotelSort {
+  display: flex;
+  gap: 6px;
+}
 
-.hotelSort{
-    font-family:var(--font-en);
-    background-color: transparent;
-    width: 100%;
-    &__wrapper{
-        margin: 0.2rem 0;
-        .sortedBox{
-            width: fit-content;
-            color: var(--ten-color);
-            font-size: 16px;
-            font-weight: 400;
-            text-align: center;
-            line-height: 5px;
-            padding: 1rem 1.5rem;
-            border: 1px solid #CBCBCB;
-            border-radius: 12px;
-            background-color: #fff;
-            box-shadow: 0px 4px 4px 0px rgba(4, 50, 99, 0.08);
-            cursor: pointer;
-        }
-    }
+.sortedBox {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid #e0deec;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1a191e;
+  font-family: 'Satoshi', 'Onest', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &.is-on {
+    border-color: #5029f4;
+    background: #f4f2ff;
+    color: #3f1fd1;
+    font-weight: 600;
+  }
 }
-.row{
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 8px;
-}
-.row > *{
-    width: auto;
+
+:host-context(html.dark) .sortedBox {
+  background: transparent;
+  border-color: #3a3458;
+  color: #f4f2ff;
+
+  &.is-on {
+    border-color: #6d4ff8;
+    background: #221566;
+    color: #f4f2ff;
+  }
 }

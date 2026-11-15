@@ -9,5 +9,8 @@ import { HotelResultsService } from 'rp-hotels-ui';
 })
 export class LocationComponent {
   public  hotelResults = inject(HotelResultsService);
-}
 
+  getLocationCount(location: string): number {
+    return this.hotelResults.hotelDataResponse?.HotelResult?.filter(h => h.Location === location)?.length ?? 0;
+  }
+}

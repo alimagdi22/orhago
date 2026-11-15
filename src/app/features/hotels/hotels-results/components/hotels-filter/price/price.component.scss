@@ -1,18 +1,55 @@
 .price-filter-container {
-  padding: 5px 0;
+  padding: 2px 0;
 }
 
 .price-values {
+  gap: 8px;
+
   .price-box {
-    background: #f8f9fa;
-    border: 1px solid #e0e0e0;
+    flex: 1 1 0;
+    padding: 6px 10px;
+    border: 1px solid #e0deec;
     border-radius: 8px;
-    padding: 6px 12px;
-    font-size: 13px;
-    color: #333;
+    background: #ffffff;
+    color: #1a191e;
+    font-size: 12px;
+  }
+
+  .label {
+    display: block;
+    color: #646081;
   }
 }
 
 .price-slider {
   width: 100%;
+  --mdc-slider-handle-color: #5029f4;
+  --mdc-slider-focus-handle-color: #5029f4;
+  --mdc-slider-hover-handle-color: #3f1fd1;
+  --mdc-slider-active-track-color: #5029f4;
+  --mdc-slider-inactive-track-color: #e0deec;
+  --mat-slider-ripple-color: #5029f4;
+  --mat-slider-hover-state-layer-color: rgba(80, 41, 244, 0.08);
+  --mat-slider-focus-state-layer-color: rgba(80, 41, 244, 0.16);
+}
+
+:host-context(html.dark) {
+  .price-box {
+    background: #0a0814;
+    border-color: #524a78;
+    color: #f4f2ff;
+  }
+
+  .label {
+    color: #9c96be;
+  }
+
+  .price-slider {
+    --mdc-slider-handle-color: #6d4ff8;
+    --mdc-slider-focus-handle-color: #6d4ff8;
+    --mdc-slider-hover-handle-color: #8e7aff;
+    --mdc-slider-active-track-color: #6d4ff8;
+    --mdc-slider-inactive-track-color: #3a3458;
+    --mat-slider-ripple-color: #6d4ff8;
+  }
 }

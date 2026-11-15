@@ -1,6 +1,6 @@
 :host {
   display: block;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
 }
 
 .dest {
@@ -74,6 +74,10 @@
 
     .dest__code {
       color: #c9c4e4;
+    }
+
+    .dest__city {
+      color: #9c96be;
     }
   }
 }

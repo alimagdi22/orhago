@@ -1,5 +1,5 @@
 import { isPlatformBrowser, ViewportScroller } from '@angular/common';
-import { Component, inject, OnDestroy, OnInit, AfterViewChecked, PLATFORM_ID } from '@angular/core';
+import { Component, HostListener, inject, OnDestroy, OnInit, AfterViewChecked, PLATFORM_ID } from '@angular/core';
 import { AbstractControl, FormArray, FormGroup } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -46,6 +46,7 @@ export class FlightCheckoutComponent implements OnInit, AfterViewChecked, OnDest
 
   genderOptions = ['Male', 'Female'];
   selectedGender: string = '';
+  openTitleIndex: number | null = null;
   countryList = ['USA', 'Canada', 'Mexico'];
   selectedCountry: string = '';
   expiryDate: Date | null = null;
@@ -403,11 +404,11 @@ export class FlightCheckoutComponent implements OnInit, AfterViewChecked, OnDest
 
   private scrollToContact(): void {
     this.contactScrollTimer = null;
-    const contact = document.getElementById('checkout-contact-group');
+    const contact = document.getElementById('checkout-heading');
     if (!contact || typeof window === 'undefined') return;
 
     this.scrolledToContact = true;
-    const top = contact.getBoundingClientRect().top + window.scrollY - 96;
+    const top = contact.getBoundingClientRect().top + window.scrollY - 10;
     window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
   }
 
@@ -474,6 +475,32 @@ export class FlightCheckoutComponent implements OnInit, AfterViewChecked, OnDest
 
   isInputValid(user: AbstractControl, formControllerName: string) {
     return user.get(formControllerName)!.touched && user.get(formControllerName)!.status === 'INVALID';
+  }
+
+  toggleTitleMenu(index: number, event: Event) {
+    event.stopPropagation();
+    this.openTitleIndex = this.openTitleIndex === index ? null : index;
+  }
+
+  selectTitle(user: AbstractControl, option: string) {
+    const control = user.get('title');
+    control?.setValue(option);
+    control?.markAsDirty();
+    control?.markAsTouched();
+    this.openTitleIndex = null;
+  }
+
+  closeTitleMenu(user?: AbstractControl) {
+    user?.get('title')?.markAsTouched();
+    this.openTitleIndex = null;
+  }
+
+  @HostListener('document:click')
+  onDocumentClick() {
+    if (this.openTitleIndex !== null) {
+      this.flightCheckoutService.usersArray.at(this.openTitleIndex)?.get('title')?.markAsTouched();
+      this.openTitleIndex = null;
+    }
   }
 
   closeModal() {

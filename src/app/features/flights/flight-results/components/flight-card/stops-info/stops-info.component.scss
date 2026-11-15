@@ -1,7 +1,7 @@
 :host {
   display: block;
   width: 100%;
-  font-family: 'Onest', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
 }
 
 .timeline {
@@ -78,7 +78,7 @@
 @media (max-width: 1000px) {
   :host-context(html.dark) {
     .timeline__duration {
-      color: #9a97ae;
+      color: #9c96be;
     }
 
     .timeline__line,
@@ -87,8 +87,8 @@
     }
 
     .timeline__pill {
-      background: #241c45;
-      color: #b7a6ff;
+      background: #221566;
+      color: #8e7aff;
     }
   }
 }
