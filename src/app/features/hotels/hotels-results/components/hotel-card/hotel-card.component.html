@@ -11,7 +11,7 @@
       class="hotel-card__fav"
       [class.is-on]="isFavourite"
       [attr.aria-pressed]="isFavourite"
-      aria-label="Save"
+      [attr.aria-label]="'hotelFlow.save' | translate"
       (click)="isFavourite = !isFavourite"
     >
       <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
@@ -24,7 +24,7 @@
           <button
             type="button"
             [class.is-on]="activeImage === $index"
-            [attr.aria-label]="'Photo ' + ($index + 1)"
+            [attr.aria-label]="'hotelFlow.photo' | translate: { n: $index + 1 }"
             (click)="activeImage = $index"
           ></button>
         }
@@ -35,7 +35,7 @@
   <div class="hotel-card__body">
     <h3>
       <span class="hotel-card__name">{{ hotel.hotelName }}</span>
-      <span class="hotel-card__stars" [attr.aria-label]="hotel.hotelStars + ' stars'">
+      <span class="hotel-card__stars" [attr.aria-label]="'hotelFlow.starsCount' | translate: { n: hotel.hotelStars }">
         @for (star of stars; track $index) { ★ }
       </span>
     </h3>
@@ -62,9 +62,9 @@
     @if (review; as review) {
       <div class="review">
         <div class="review__text">
-          <strong>{{ review.label }}</strong>
+          <strong>{{ review.label | translate }}</strong>
           @if (review.count) {
-            <span>{{ review.count | number | arabicNumber }} reviews</span>
+            <span>{{ review.count | number | arabicNumber }} {{ 'hotelFlow.reviews' | translate }}</span>
           }
         </div>
         <span class="review__badge">{{ review.score | number: '1.1-1' | arabicNumber }}</span>
@@ -81,13 +81,13 @@
         {{ hotel.sellCurrency | exchange: 'code' | currencyLabel }}
         {{ perNight | exchange: 'value' | number: '1.0-0' | arabicNumber }}
       </p>
-      <p class="hotel-card__note">per night · incl. taxes</p>
+      <p class="hotel-card__note">{{ 'hotelFlow.perNightInclTaxes' | translate }}</p>
       <p class="hotel-card__note">
         {{ hotel.sellCurrency | exchange: 'code' | currencyLabel }}
         {{ hotel.TotalSellPrice | exchange: 'value' | number: '1.0-0' | arabicNumber }}
-        total · {{ nights }} {{ nights === 1 ? 'night' : 'nights' }}
+        {{ 'hotelFlow.total' | translate }} · {{ nights | arabicNumber }} {{ (nights === 1 ? 'hotelFlow.night' : 'hotelFlow.nights') | translate }}
       </p>
     </div>
-    <button type="button" class="hotel-card__cta" (click)="onClickViewDeal()">See availability</button>
+    <button type="button" class="hotel-card__cta" (click)="onClickViewDeal()">{{ 'hotelFlow.seeAvailability' | translate }}</button>
   </div>
 </article>

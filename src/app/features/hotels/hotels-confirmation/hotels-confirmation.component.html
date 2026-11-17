@@ -1,82 +1,203 @@
-@if(isLoading) {
-    <app-spinner-loader />
-} @else if(false) {
-    <div class="error-wrapper">
-        <h2>{{ 'hotelConfirmation.errorNote' | translate }}</h2>
-        <app-main-button [mainButtonInfo]="contactButton" [title]="'hotelConfirmation.contactUs' | translate" (clickMainButton)="onContactUs()" />
-    </div>
+@if (isLoading) {
+  <div class="loader">
+    <mat-spinner />
+  </div>
+} @else if (error || !confirmationData) {
+  <div class="pre-confirmation">
+    <h1>{{ 'hotelConfirmation.errorNote' | translate }}</h1>
+    <app-main-button
+      [mainButtonInfo]="contactButton"
+      [title]="'hotelConfirmation.contactUs' | translate"
+      (clickMainButton)="onContactUs()"
+    />
+  </div>
 } @else {
-    <header class="confimration-header gap-2 center justify-content-sm-between row">
-        <img src="assets/images/logo.svg" title="Logo" class="confimration-header__logo" />
-        <!-- <div class="confimration-header__btns">
-            <app-secondary-button [secondaryButtonInfo]="sendMailButton" [title]="'confirmation.emailTicket' | translate" />
-            <app-main-button [mainButtonInfo]="printButton" [title]="'confirmation.print' | translate" />
-        </div> -->
+  <section class="booked">
+    <header class="success-hero">
+      <div class="d-flex gap-1">
+        <img src="assets/images/home/logo-mark.svg" alt="" width="23" height="17" />
+        <img src="assets/images/home/logo-word.svg" alt="Orhas" width="39" height="11" />
+      </div>      <span class="success-hero__tick" aria-hidden="true">✓</span>
+      <h1>{{ 'confirmation.bookedTitle' | translate }}</h1>
+      @if (bookingEmail) {
+        <p class="success-hero__email">{{ 'hotelFlow.bookedEmail' | translate: { email: bookingEmail } }}</p>
+      }
+      @if (bookingReference) {
+        <div class="success-hero__ref">
+          <span>{{ 'confirmation.bookingReference' | translate }}</span>
+          <strong>{{ bookingReference }}</strong>
+        </div>
+      }
     </header>
-    
-    <ul class="row">
-        <li class="col-12 col-lg-7 row justify-content-between">
-            <span class="col-lg-6 col-12">{{ "hotelCheckout.Check In" | translate }}:</span>
-            <span class="col-lg-6 col-12">{{ confirmationData.hotel.CheckIn | date: 'EEEE, MMMM d, y' }}</span>
-        </li>
-        <li class="col-12 col-lg-7 row justify-content-between">
-            <span class="col-lg-6 col-12">{{ "hotelCheckout.Check Out" | translate }}:</span>
-            <span class="col-lg-6 col-12">{{ confirmationData.hotel.CheckOut | date: 'EEEE, MMMM d, y' }}</span>
-        </li>
-        <li class="col-12 col-lg-7 row justify-content-between">
-            <span class="col-lg-6 col-12">{{ "hotelConfirmation.Guests" | translate }}:</span>
-            <span class="col-lg-6 col-12">2 adults, 2 children</span>
-        </li>
-        <li class="col-12 col-lg-7 row justify-content-between">
-            <span class="col-lg-6 col-12">{{ "hotelConfirmation.Unit" | translate }}:</span>
-            <span class="col-lg-6 col-12">Apartment 3</span>
-        </li>
-    </ul>
-    
-    <section class="payment-summary row">
-        <header class="col-12 row">
-            <span class="title col-lg-8 col-12">{{ 'hotelPayment.Payment Summary' | translate }}</span>
-            <span class="sub-title col-lg-2 col-4">{{ 'hotelPayment.Total' | translate }}</span>
-            <span class="price col-lg-2 col-8">{{ confirmationData.hotel.sellCurrency | exchange: 'code' | currencyLabel }} {{ confirmationData.hotel.TotalSellPrice | exchange: 'value' | number: '1.0-2' | arabicNumber }}</span>
-        </header>
-    
-        <body class="col-12 row">
-            <p class="col-12">{{ 'hotelPayment.Payment Timeline' | translate }}</p>
-            
-            <p class="col-8">{{ 'hotelPayment.Pay now' | translate }}</p>
-            <p class="col-4">{{ confirmationData.hotel.sellCurrency | exchange: 'code' | currencyLabel }} {{ confirmationData.hotel.TotalSellPrice | exchange: 'value' | number: '1.0-2' | arabicNumber }}</p>
-            
-            <!-- <p class="col-12 row">
-                <span class="col-8">{{ 'hotelPayment.Pay at Property' | translate }}</span>
-                <span class="col-4">EGP 988.03</span>
-                
-                <span class="col-8 property-currency">{{ 'hotelPayment.In property curreency' | translate }}</span>
-                <span class="col-4 property-currency">US$20.00</span>
-            </p>  -->
-            
-            <caption class="col-12">{{ 'hotelPayment.note' | translate }}</caption> 
-        </body>
-    </section>
-    
-    <section class="contact-info row">
-        <span class="title col-12">{{ 'hotelConfirmation.Contact Information' | translate }}</span>
 
-        @for (traveller of confirmationData.travellers; track $index) {
-            <p class="col-lg-3 col-12">
-                <span>{{ 'hotelConfirmation.Guest Name' | translate }}</span>
-                <span>{{ traveller.Title }}.  {{ traveller.FirstName }} {{ traveller.LastName }}</span>
-            </p>
-        
-            <p class="col-lg-3 col-12">
-                <span>{{ 'hotelConfirmation.Email Address' | translate }}</span>
-                <span>ahmedmohamed&#64;gmail.com</span>
-            </p>
-        
-            <p class="col-lg-3 col-12">
-                <span>{{ 'hotelConfirmation.Phone Number' | translate }}</span>
-                <span>002 2345456767</span>
-            </p>
-        }
-    
-    </section>
+    <div class="booked-body">
+      <article class="card card--ticket">
+        <div class="card__head">
+          <h2>{{ 'hotelFlow.yourStay' | translate }}</h2>
+          @if (hotel?.CheckIn) {
+            <p>{{ hotel.CheckIn | date: 'EEE d MMM y' : undefined : dateLocale }}</p>
+          }
+        </div>
+
+        <div class="ticket">
+          <div class="ticket__main">
+            <div class="airline">
+              <div class="airline__row">
+                @if (hotel?.hotelThumb && !thumbFailed) {
+                  <img class="airline__mark airline__mark--img" [src]="hotel.hotelThumb" (error)="thumbFailed = true" [alt]="hotel.hotelName" />
+                } @else {
+                  <span class="airline__mark">{{ hotelInitials }}</span>
+                }
+                <span class="airline__name">{{ hotel?.hotelName }}</span>
+              </div>
+              @if (stars.length || placeLabel) {
+                <p class="airline__meta">
+                  @if (stars.length) {
+                    <span class="stars">@for (star of stars; track $index) {★}</span>
+                  }
+                  {{ placeLabel }}
+                </p>
+              }
+            </div>
+
+            <div class="journey">
+              <div class="place">
+                <p class="place__time">{{ hotel?.CheckIn | date: 'EEE d MMM' : undefined : dateLocale }}</p>
+                <p class="place__code">{{ 'hotelCheckout.Check In' | translate }}</p>
+                <p class="place__city">{{ hotel?.CheckIn | date: 'y' : undefined : dateLocale }}</p>
+              </div>
+              <div class="route">
+                @if (nights) {
+                  <p>{{ nights | arabicNumber }} {{ (nights === 1 ? 'hotelFlow.night' : 'hotelFlow.nights') | translate }}</p>
+                }
+                <div class="route__line" aria-hidden="true"><i></i><span></span><i></i></div>
+                <span class="badge badge--trust">
+                  {{ roomsCount | arabicNumber }} {{ (roomsCount === 1 ? 'hotelFlow.room' : 'hotelFlow.rooms') | translate }}
+                  @if (guestsCount) {
+                    · {{ guestsCount | arabicNumber }} {{ (guestsCount === 1 ? 'hotelFlow.guest' : 'hotelFlow.guests') | translate }}
+                  }
+                </span>
+              </div>
+              <div class="place">
+                <p class="place__time">{{ hotel?.CheckOut | date: 'EEE d MMM' : undefined : dateLocale }}</p>
+                <p class="place__code">{{ 'hotelCheckout.Check Out' | translate }}</p>
+                <p class="place__city">{{ hotel?.CheckOut | date: 'y' : undefined : dateLocale }}</p>
+              </div>
+            </div>
+
+            <div class="status">
+              <p>{{ 'confirmation.confirmed' | translate }}</p>
+            </div>
+          </div>
+          <div class="ticket__foot">
+            @if (rooms[0]?.RoomType) {
+              <span class="badge badge--neutral">{{ titleCase(rooms[0].RoomType) }}</span>
+            }
+            @if (rooms[0]?.RoomMeal) {
+              <span class="badge badge--neutral">{{ mealLabel(rooms[0].RoomMeal) | translate }}</span>
+            }
+            <button type="button" (click)="showPaymentSummary()">{{ 'hotelPayment.Payment Summary' | translate }} ›</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="actions">
+        <button type="button" class="btn btn--primary" (click)="downloadConfirmation()">
+          {{ 'hotelFlow.downloadConfirmation' | translate }}
+        </button>
+        <button type="button" class="btn btn--secondary" (click)="addToCalendar()">
+          {{ 'confirmation.addToCalendar' | translate }}
+        </button>
+        <button type="button" class="btn btn--secondary" (click)="manageBooking()">
+          {{ 'confirmation.manageBooking' | translate }}
+        </button>
+      </div>
+
+      <article class="card next">
+        <h2>{{ 'confirmation.whatNext' | translate }}</h2>
+        <div>
+          <p>{{ 'hotelFlow.nextCheckInTitle' | translate }}</p>
+          <span>{{ 'hotelFlow.nextCheckInBody' | translate }}</span>
+        </div>
+        <div>
+          <p>{{ 'confirmation.cancelTitle' | translate }}</p>
+          <span>{{ 'hotelFlow.nextCancelBody' | translate }}</span>
+        </div>
+        <div>
+          <p>{{ 'hotelFlow.nextAddTripTitle' | translate }}</p>
+          <span>{{ 'confirmation.addTripBody' | translate }}</span>
+        </div>
+      </article>
+
+      @if (rooms.length) {
+        <article class="card detail-card">
+          <h2>{{ 'hotelFlow.roomDetails' | translate }}</h2>
+          <div class="rows">
+            @for (room of rooms; track $index) {
+              <div class="row-item">
+                <div>
+                  <p class="row-item__title">{{ titleCase(room.RoomType) }}</p>
+                  <p class="row-item__meta">
+                    @if (room.Adult) {
+                      {{ room.Adult | arabicNumber }} {{ (room.Adult === 1 ? 'hotelFlow.adult' : 'hotelFlow.adults') | translate }}
+                    }
+                    @if (room.Child) {
+                      · {{ room.Child | arabicNumber }} {{ (room.Child === 1 ? 'hotelFlow.child' : 'hotelFlow.children') | translate }}
+                    }
+                    @if (room.RoomMeal) {
+                      · {{ mealLabel(room.RoomMeal) | translate }}
+                    }
+                  </p>
+                </div>
+                <span class="badge" [class.badge--deal]="room.IsRefundable" [class.badge--neutral]="!room.IsRefundable">
+                  {{ (room.IsRefundable ? 'hotelFlow.freeCancellation' : 'hotelFlow.nonRefundable') | translate }}
+                </span>
+              </div>
+            }
+          </div>
+        </article>
+      }
+
+      <article class="card detail-card">
+        <h2>{{ 'hotelConfirmation.Contact Information' | translate }}</h2>
+        <div class="info-grid">
+          @for (traveller of travellers; track $index) {
+            <div class="info">
+              <p class="info__label">{{ 'hotelConfirmation.Guest Name' | translate }}</p>
+              <p class="info__value">
+                {{ traveller.Title ? traveller.Title + '. ' : '' }}{{ traveller.FirstName }} {{ traveller.LastName }}
+              </p>
+            </div>
+          }
+          @if (bookingEmail) {
+            <div class="info">
+              <p class="info__label">{{ 'hotelConfirmation.Email Address' | translate }}</p>
+              <p class="info__value">{{ bookingEmail }}</p>
+            </div>
+          }
+        </div>
+      </article>
+
+      <article class="card detail-card" id="payment-summary">
+        <h2>{{ 'hotelPayment.Payment Summary' | translate }}</h2>
+        <div class="fare">
+          <div class="fare__line">
+            <span>{{ 'hotelPayment.Pay now' | translate }}</span>
+            <strong>
+              {{ hotel?.sellCurrency | exchange: 'code' | currencyLabel }}
+              {{ hotel?.TotalSellPrice | exchange: 'value' | number: '1.0-2' | arabicNumber }}
+            </strong>
+          </div>
+          <div class="fare__line fare__line--total">
+            <span>{{ 'hotelPayment.Total' | translate }}</span>
+            <strong>
+              {{ hotel?.sellCurrency | exchange: 'code' | currencyLabel }}
+              {{ hotel?.TotalSellPrice | exchange: 'value' | number: '1.0-2' | arabicNumber }}
+            </strong>
+          </div>
+          <p class="fare__note">{{ 'hotelPayment.note' | translate }}</p>
+        </div>
+      </article>
+    </div>
+  </section>
 }

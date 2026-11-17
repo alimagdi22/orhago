@@ -6,15 +6,15 @@
         <h1>{{ resultsPlace }}</h1>
         <p>
           {{ summaryDates }}
-          <span class="sep">·</span> {{ summaryNights }} {{ summaryNights === 1 ? 'night' : 'nights' }}
+          <span class="sep">·</span> {{ summaryNights | arabicNumber }} {{ (summaryNights === 1 ? 'hotelFlow.night' : 'hotelFlow.nights') | translate }}
           <span class="sep">·</span>
           @if (summaryAdults) {
-            {{ summaryAdults }} {{ summaryAdults === 1 ? 'adult' : 'adults' }},
+            {{ summaryAdults | arabicNumber }} {{ (summaryAdults === 1 ? 'hotelFlow.adult' : 'hotelFlow.adults') | translate }},
           }
-          {{ summaryRooms }} {{ summaryRooms === 1 ? 'room' : 'rooms' }}
+          {{ summaryRooms | arabicNumber }} {{ (summaryRooms === 1 ? 'hotelFlow.room' : 'hotelFlow.rooms') | translate }}
         </p>
       </div>
-      <button type="button" class="modify-search" (click)="toggleSearch()">Modify search</button>
+      <button type="button" class="modify-search" (click)="toggleSearch()">{{ 'hotelFlow.modifySearch' | translate }}</button>
     </div>
   </div>
   @if (isSearchVisible) {
@@ -86,13 +86,13 @@
               (keydown.space)="$event.preventDefault(); openResultsMap()"
               [attr.role]="mapQuery ? 'link' : null"
               [attr.tabindex]="mapQuery ? 0 : -1"
-              [attr.aria-label]="resultsCity ? 'View ' + resultsCity + ' on map' : 'View on map'"
+              [attr.aria-label]="resultsCity ? ('hotelFlow.viewCityOnMap' | translate: { city: resultsCity }) : ('hotelFlow.viewOnMap' | translate)"
             >
               @if (mapEmbedUrl) {
                 <iframe
                   class="map-card__frame"
                   [src]="mapEmbedUrl"
-                  [title]="resultsCity + ' map'"
+                  [title]="'hotelFlow.cityMap' | translate: { city: resultsCity }"
                   loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"
                   tabindex="-1"
@@ -100,7 +100,7 @@
               } @else {
                 <i class="map-card__pin" aria-hidden="true"></i>
               }
-              <span>View on map</span>
+              <span>{{ 'hotelFlow.viewOnMap' | translate }}</span>
             </div>
             <app-hotels-filter (resetClicked)="onResetFiltersFromFilterComponent()"/>
         </aside>
@@ -108,8 +108,8 @@
         <section class="col-lg-9 col-12">
           <div class="results-toolbar">
             <p>
-              {{ hotelResultsService.filteredHotels.length }} properties in {{ resultsCity }}
-              <span class="sep">·</span> prices for {{ summaryNights }} {{ summaryNights === 1 ? 'night' : 'nights' }}@if (summaryAdults) {, {{ summaryAdults }} {{ summaryAdults === 1 ? 'adult' : 'adults' }}}
+              {{ 'hotelFlow.propertiesIn' | translate: { count: (hotelResultsService.filteredHotels.length | arabicNumber), city: resultsCity } }}
+              <span class="sep">·</span> {{ 'hotelFlow.pricesFor' | translate }} {{ summaryNights | arabicNumber }} {{ (summaryNights === 1 ? 'hotelFlow.night' : 'hotelFlow.nights') | translate }}@if (summaryAdults) {, {{ summaryAdults | arabicNumber }} {{ (summaryAdults === 1 ? 'hotelFlow.adult' : 'hotelFlow.adults') | translate }}}
             </p>
           <!-- @if (sharedService.screenWidth > 1000) {
             <p class="available-flights">

@@ -1,6 +1,7 @@
 import { Subscription } from 'rxjs';
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { HomePageService, HotelCheckoutService } from 'rp-hotels-ui';
 import { FormArray, FormGroup } from '@angular/forms';
 import { SharedService } from '../../../shared/shared.service';
@@ -38,6 +39,7 @@ export class HotelsCheckoutComponent implements OnInit, OnDestroy {
   private homeService = inject(HomePageService);
   public sharedService = inject(SharedService);
   private route = inject(ActivatedRoute);
+  private translate = inject(TranslateService);
   private subscriptions = new Subscription();
 
   public firstLoad = true;
@@ -144,9 +146,9 @@ export class HotelsCheckoutComponent implements OnInit, OnDestroy {
     const meal = String(this.room?.RoomMeal || '').replace(/_/g, ' ').trim();
     if (!meal) return '';
     const lower = meal.toLowerCase();
-    if (lower.includes('breakfast')) return 'Breakfast included';
-    if (lower.includes('half')) return 'Half board';
-    if (lower.includes('room')) return 'Room only';
+    if (lower.includes('breakfast')) return this.translate.instant('hotelFlow.breakfastIncluded');
+    if (lower.includes('half')) return this.translate.instant('hotelFlow.halfBoard');
+    if (lower.includes('room')) return this.translate.instant('hotelFlow.roomOnly');
     return meal;
   }
 
@@ -175,10 +177,11 @@ export class HotelsCheckoutComponent implements OnInit, OnDestroy {
     const adults = Number(guest?.Adult ?? guest?.adult ?? this.room?.Adult) || 0;
     const children = Number(guest?.Child ?? guest?.child ?? this.room?.Child) || 0;
     const guests = adults + children;
+    const t = (key: string) => this.translate.instant(`hotelFlow.${key}`);
     const parts = [
       city,
-      this.nights ? `${this.nights} ${this.nights === 1 ? 'night' : 'nights'}` : '',
-      guests ? `${guests} ${guests === 1 ? 'guest' : 'guests'}` : '',
+      this.nights ? `${this.nights} ${t(this.nights === 1 ? 'night' : 'nights')}` : '',
+      guests ? `${guests} ${t(guests === 1 ? 'guest' : 'guests')}` : '',
     ].filter(Boolean);
     return parts.join(' · ');
   }

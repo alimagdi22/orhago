@@ -18,12 +18,13 @@ function firstNumber(source: unknown, keys: string[]): number {
   return 0;
 }
 
+/** Returns an i18n key — render it with the `translate` pipe. */
 export function reviewLabel(score: number): string {
-  if (score >= 9.3) return 'Exceptional';
-  if (score >= 9) return 'Excellent';
-  if (score >= 8) return 'Very good';
-  if (score >= 7) return 'Good';
-  return 'Review score';
+  if (score >= 9.3) return 'hotelFlow.exceptional';
+  if (score >= 9) return 'hotelFlow.excellent';
+  if (score >= 8) return 'hotelFlow.veryGood';
+  if (score >= 7) return 'hotelFlow.good';
+  return 'hotelFlow.reviewScore';
 }
 
 export function getHotelReview(source: unknown): HotelReview | null {

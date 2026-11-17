@@ -45,7 +45,7 @@
           <p>
             @if (roomType) { {{ roomType }} }
             @if (roomType && stayMeta) { · }
-            @if (stayMeta) { {{ stayMeta }} }
+            @if (stayMeta) { {{ stayMeta | arabicNumber }} }
           </p>
         </div>
 

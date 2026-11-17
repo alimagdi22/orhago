@@ -1,5 +1,5 @@
 <div class="reviews-container">
-  <h2 class="title">Guest Reviews</h2>
+  <h2 class="title">{{ 'hotelFlow.guestReviews' | translate }}</h2>
 
   <div class="review-box">
     <div class="review-card">
@@ -18,13 +18,13 @@
     </div>
   </div>
 
-  <a class="view-all" (click)="openPopup()">View All Reviews</a>
+  <a class="view-all" (click)="openPopup()">{{ 'hotelFlow.viewAllReviews' | translate }}</a>
 
   <!-- Popup Modal -->
   <div class="popup-overlay" *ngIf="showPopup">
     <div class="popup-box">
       <button class="close-btn" (click)="closePopup()">×</button>
-      <h3 class="popup-title">All Guest Reviews</h3>
+      <h3 class="popup-title">{{ 'hotelFlow.allGuestReviews' | translate }}</h3>
 
       <div class="popup-content">
         <div class="review-item" *ngFor="let review of reviews">

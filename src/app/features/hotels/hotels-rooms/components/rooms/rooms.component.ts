@@ -117,9 +117,9 @@ export class RoomsComponent implements OnInit {
 
   mealLabel(meal: string): string {
     const value = (meal || '').toLowerCase();
-    if (value.includes('breakfast') || value === 'breakfast') return 'Breakfast included';
-    if (value.includes('half')) return 'Half board';
-    if (value.includes('room')) return 'Room only';
+    if (value.includes('breakfast')) return 'hotelFlow.breakfastIncluded';
+    if (value.includes('half')) return 'hotelFlow.halfBoard';
+    if (value.includes('room')) return 'hotelFlow.roomOnly';
     return meal;
   }
 
@@ -130,7 +130,7 @@ export class RoomsComponent implements OnInit {
     const date = new Date(free.ToDate);
     return Number.isNaN(date.getTime())
       ? String(free.ToDate)
-      : date.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+      : date.toLocaleString(this.translateService.currentLang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
   }
 
   titleCase(value?: string): string {

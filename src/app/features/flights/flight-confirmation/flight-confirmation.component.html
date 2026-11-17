@@ -14,7 +14,10 @@
 } @else {
   <section class="booked">
     <header class="success-hero">
-      <img class="success-hero__logo" src="assets/images/logo-hogozati.png" alt="ORHAS" />
+      <div class="d-flex gap-1">
+        <img src="assets/images/home/logo-mark.svg" alt="" width="23" height="17" />
+        <img src="assets/images/home/logo-word.svg" alt="Orhas" width="39" height="11" />
+      </div>
       <span class="success-hero__tick" aria-hidden="true">✓</span>
       <h1>{{ 'confirmation.bookedTitle' | translate }}</h1>
       <p class="success-hero__email">{{ 'confirmation.bookedEmail' | translate: { email: bookingEmail } }}</p>

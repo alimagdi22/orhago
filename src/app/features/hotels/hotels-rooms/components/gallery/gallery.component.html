@@ -1,25 +1,26 @@
 <nav class="crumbs">
-  <span>Hotels</span>
+  <span>{{ 'hotelFlow.hotels' | translate }}</span>
   <span>{{ titleCase(roomsData?.City) }}</span>
   <span>{{ roomsData?.hotelName }}</span>
 </nav>
 
 <section class="shot" *ngIf="roomsData?.hotelImages?.length && !showSingleFallback; else fallbackSection">
-  <img
-    class="shot__hero"
-    [src]="roomsData.hotelImages[0]"
-    (error)="onImageError(0)"
-    (click)="openGallery(0)"
-    [alt]="roomsData.hotelName"
-  />
+  <div class="shot__hero">
+    <img
+      [src]="roomsData.hotelImages[0]"
+      (error)="onImageError(0)"
+      (click)="openGallery(0)"
+      [alt]="roomsData.hotelName"
+    />
+    <button type="button" class="shot__all" (click)="openGallery(0)">
+      {{ 'hotelFlow.viewAllPhotos' | translate: { count: (roomsData.hotelImages.length | arabicNumber) } }}
+    </button>
+  </div>
   <div class="shot__thumbs">
     @for (image of roomsData.hotelImages | slice: 1 : 5; track $index) {
       <img [src]="image" (error)="onImageError($index + 1)" (click)="openGallery($index + 1)" [alt]="roomsData.hotelName" />
     }
   </div>
-  <button type="button" class="shot__all" (click)="openGallery(0)">
-    View all {{ roomsData.hotelImages.length }} photos
-  </button>
 </section>
 
 <ng-template #fallbackSection>
@@ -48,21 +49,21 @@
     @if (review; as review) {
       <div class="review">
         <div class="review__text">
-          <strong>{{ review.label }}</strong>
+          <strong>{{ review.label | translate }}</strong>
           @if (review.count) {
-            <span>{{ review.count | number | arabicNumber }} reviews</span>
+            <span>{{ review.count | number | arabicNumber }} {{ 'hotelFlow.reviews' | translate }}</span>
           }
         </div>
         <span class="review__badge">{{ review.score | number: '1.1-1' | arabicNumber }}</span>
       </div>
     }
-    <p class="from">from</p>
+    <p class="from">{{ 'hotelFlow.from' | translate }}</p>
     <p class="amount">
       {{ currency | exchange: 'code' | currencyLabel }}
       {{ (nights > 1 ? (roomsData?.TotalSellPrice / nights) : roomsData?.TotalSellPrice) | exchange: 'value' | number: '1.0-0' | arabicNumber }}
     </p>
     <p class="note">
-      per night · {{ nights }} {{ nights === 1 ? 'night' : 'nights' }}@if (guestsLabel) {, {{ guestsLabel }}}
+      {{ 'hotelFlow.perNight' | translate }} · {{ nights | arabicNumber }} {{ (nights === 1 ? 'hotelFlow.night' : 'hotelFlow.nights') | translate }}@if (guestsLabel) {, {{ guestsLabel | arabicNumber }}}
     </p>
   </div>
 </header>

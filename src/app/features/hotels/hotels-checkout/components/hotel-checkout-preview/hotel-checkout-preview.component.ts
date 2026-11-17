@@ -68,20 +68,21 @@ export class HotelCheckoutPreviewComponent implements OnInit {
     const meal = String(this.primaryRoom?.RoomMeal || '').replace(/_/g, ' ').trim();
     if (!meal) return '';
     const lower = meal.toLowerCase();
-    if (lower.includes('breakfast')) return 'Breakfast included';
-    if (lower.includes('half')) return 'Half board';
-    if (lower.includes('room')) return 'Room only';
+    if (lower.includes('breakfast')) return 'hotelFlow.breakfastIncluded';
+    if (lower.includes('half')) return 'hotelFlow.halfBoard';
+    if (lower.includes('room')) return 'hotelFlow.roomOnly';
     return meal;
   }
 
   get guestsLabel(): string {
+    const t = (key: string) => this.translateService.instant(`hotelFlow.${key}`);
     const form = this.hotel?.HotelFormDto as any;
     const guest = form?.GuestInfo?.[0] || form?.guestInfo?.[0];
     const adults = Number(this.primaryRoom?.Adult ?? guest?.Adult ?? guest?.adult) || 0;
     const children = Number(this.primaryRoom?.Child ?? guest?.Child ?? guest?.child) || 0;
     const parts = [
-      adults ? `${adults} ${adults === 1 ? 'adult' : 'adults'}` : '',
-      children ? `${children} ${children === 1 ? 'child' : 'children'}` : '',
+      adults ? `${adults} ${t(adults === 1 ? 'adult' : 'adults')}` : '',
+      children ? `${children} ${t(children === 1 ? 'child' : 'children')}` : '',
     ].filter(Boolean);
     return parts.join(', ');
   }

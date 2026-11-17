@@ -1,114 +1,784 @@
-.confimration-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  padding: 35px;
+:host {
+  display: block;
+  background: #fbfaff;
+  color: #1a191e;
+  font-family: 'Satoshi', 'Onest', sans-serif;
+}
 
-  &__btns {
-    display: flex;
-    gap: 15px;
+.loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+}
+
+.pre-confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 70vh;
+  padding: 40px 16px;
+  text-align: center;
+
+  h1 {
+    max-width: 640px;
+    margin: 0;
+    color: #1a191e;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.5;
   }
 }
 
-ul {
-    font-size: 18px;
-    margin-bottom: 35px;
-    line-height: 1.9;
-
-    @media (max-width: 768px) {
-        font-size: 14px;
-    }
-
-    li {
-        span:first-child {
-            font-weight: bold;
-        }
-    }
+.success-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 44px 16px 40px;
+  background: #f4f2ff;
+  border-bottom: 1px solid #e0deec;
+  text-align: center;
 }
 
-.payment-summary {
-    header {
-        background-color: #F5FAF1;
-        font-size: 32px;
-        font-weight: 700;
-        padding: 20px;
-        border-radius: 12px 12px 0 0;
-
-        .title {
-            font-weight: 600;
-        }
-
-        .price {
-            text-align: end;
-        }
-
-        @media (max-width: 768px) {
-            font-size: 22px;
-        }
-    }
-
-    body {
-        background-color: white;
-        border-radius: 0 0 12px 12px;
-        padding: 20px;
-        row-gap: 20px;
-
-        caption,
-        .property-currency {
-            color: #686872;
-            text-align: start;
-            font-size: 12px;
-        }
-
-        caption {
-            font-weight: 400;
-        }
-
-        .property-currency {
-            font-weight: 600;
-        }
-    }
+.success-hero__logo {
+  width: auto;
+  height: 34px;
 }
 
-.contact-info {
-    padding: 35px;
-    padding-bottom: 45px;
-    row-gap: 20px;
-
-    .title {
-        font-size: 32px;
-        font-weight: 700;
-        margin-bottom: 20px;
-
-        @media (max-width: 768px) {
-            font-size: 22px;
-        }
-    }
-
-    p {
-        display: flex;
-        flex-direction: column;
-
-        span:first-child {
-            font-size: 12px;
-        }
-
-        span:last-child {
-            font-weight: 600;
-        }
-    }
+.success-hero__tick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  background: #12a05c;
+  color: #ffffff;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
 }
 
-.error-wrapper {
-    display: flex;
+.success-hero h1 {
+  margin: 0;
+  color: #1a191e;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.36px;
+}
+
+.success-hero__email {
+  margin: 0;
+  color: #646081;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.success-hero__ref {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #5029f4;
+
+  span {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.88px;
+    text-transform: uppercase;
+  }
+
+  strong {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+}
+
+.booked-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 56px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 24px;
+  border: 1px solid #e0deec;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.card__head,
+.ticket__foot,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card__head {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eeecf6;
+
+  h2 {
+    margin: 0;
+  }
+
+  p {
+    margin: 0 0 0 auto;
+    color: #646081;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+}
+
+h2 {
+  margin: 0;
+  color: #1a191e;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.32;
+}
+
+.ticket {
+  display: flex;
+  flex-direction: column;
+}
+
+.ticket__main {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 26px 6px 24px;
+}
+
+.airline {
+  width: 196px;
+  flex: 0 0 196px;
+}
+
+.airline__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.airline__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #1a191e;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12px;
+}
+
+.airline__name {
+  color: #1a191e;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.airline__meta,
+.place__city,
+.route > p,
+.status span {
+  margin: 8px 0 0;
+  color: #646081;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.journey {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.place {
+  width: 86px;
+  flex: 0 0 86px;
+}
+
+.place__time {
+  margin: 0;
+  color: #1a191e;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.09px;
+}
+
+.place__code {
+  margin: 3px 0 0;
+  color: #4e4b66;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.12px;
+}
+
+.place__city {
+  margin-top: 3px;
+}
+
+.route {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 80px;
+
+  > p {
+    margin: 0;
+  }
+}
+
+.route__line {
+  display: flex;
+  align-items: center;
+  width: 100%;
+
+  i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c7c4d8;
+  }
+
+  span {
+    flex: 1 1 auto;
+    height: 2px;
+    margin: 0 2px;
+    border-radius: 2px;
+    background: #c7c4d8;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.12px;
+  white-space: nowrap;
+}
+
+.badge--trust {
+  background: #f4f2ff;
+  color: #3f1fd1;
+}
+
+.badge--neutral {
+  background: #f7f6fc;
+  color: #38364b;
+}
+
+.status {
+  width: 210px;
+  flex: 0 0 210px;
+  text-align: end;
+
+  p {
+    margin: 0;
+    color: #1a191e;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.24px;
+  }
+}
+
+.card--ticket .ticket__foot {
+  position: relative;
+  margin-inline: -24px;
+  padding-inline: 30px;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fbfaff;
+    transform: translateY(-50%);
+  }
+
+  &::before {
+    left: -9px;
+  }
+
+  &::after {
+    right: -9px;
+  }
+}
+
+.ticket__foot {
+  padding: 16px 6px 0;
+  border-top: 1.5px dashed #c7c4d8;
+
+  button {
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #3f1fd1;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+}
+
+.actions {
+  flex-wrap: wrap;
+}
+
+.btn {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.btn--primary {
+  border: 0;
+  background: #5029f4;
+  color: #ffffff;
+}
+
+.btn--secondary {
+  border: 1.5px solid #c7c4d8;
+  background: #ffffff;
+  color: #1a191e;
+}
+
+.next div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.next p {
+  margin: 0;
+  color: #1a191e;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.next span {
+  color: #646081;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .success-hero h1 {
+    font-size: 32px;
+  }
+
+  .success-hero__email {
+    font-size: 15px;
+  }
+
+  .card,
+  .booked-body {
+    width: min(1180px, calc(100% - 32px));
+  }
+
+  .ticket__main,
+  .journey {
     flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
-    height: 55vh;
+    align-items: stretch;
+    gap: 16px;
+  }
 
-    gap: 40px;
+  .airline,
+  .place,
+  .status,
+  .journey {
+    width: auto;
+    flex-basis: auto;
+  }
 
-    h2 {
-        color: tomato;
+  .status {
+    text-align: start;
+  }
+
+  .place {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    align-items: baseline;
+  }
+
+  .success-hero__ref {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+:host-context(html.dark) {
+  background: #0f0d1c;
+  color: #f4f2ff;
+
+  .pre-confirmation h1,
+  h2,
+  .airline__name,
+  .place__time,
+  .status p,
+  .next p,
+  .btn--secondary {
+    color: #f4f2ff;
+  }
+
+  .success-hero {
+    background: #f4f2ff;
+    border-bottom-color: #e6e1ff;
+    color: #1a191e;
+  }
+
+  .success-hero h1,
+  .success-hero p {
+    color: #1a191e !important;
+  }
+
+  .success-hero__email {
+    color: #4e4b66 !important;
+  }
+
+  .card__head p,
+  .airline__meta,
+  .place__city,
+  .place__code,
+  .route > p,
+  .next span {
+    color: #9c96be;
+  }
+
+  .success-hero__tick {
+    background: #2fbf74;
+    color: #062816;
+  }
+
+  .success-hero__ref,
+  .btn--primary {
+    background: #6d4ff8;
+  }
+
+  .card:not(.card--ticket) {
+    background: #17142a;
+    border-color: #3a3458;
+  }
+
+  .card--ticket {
+    background: #ffffff;
+    border-color: #e0deec;
+    color: #1a191e;
+
+    h2,
+    .airline__name,
+    .place__time,
+    .place__code,
+    .status p {
+      color: #1a191e;
     }
+
+    .card__head {
+      border-bottom-color: #eeecf6;
+    }
+
+    .card__head p,
+    .airline__meta,
+    .place__city,
+    .route > p {
+      color: #646081;
+    }
+
+    .airline__mark {
+      background: #5029f4;
+      color: #ffffff;
+    }
+
+    .route__line i,
+    .route__line span {
+      background: #c7c4d8;
+    }
+
+    .badge--trust {
+      background: #f4f2ff;
+      color: #3f1fd1;
+    }
+
+    .badge--neutral {
+      background: #1a191e;
+      color: #ffffff;
+    }
+
+    .ticket__foot {
+      border-top-color: #c7c4d8;
+
+      &::before,
+      &::after {
+        background: #0f0d1c;
+      }
+
+      button {
+        color: #3f1fd1;
+      }
+    }
+  }
+
+  .card__head {
+    border-bottom-color: #2a2545;
+  }
+
+  .airline__mark {
+    background: #6d4ff8;
+    color: #1a191e;
+  }
+
+  .route__line i,
+  .route__line span {
+    background: #524a78;
+  }
+
+  .badge--trust {
+    background: #221566;
+    color: #8e7aff;
+  }
+
+  .badge--neutral {
+    background: #1f1b36;
+    color: #c9c4e4;
+  }
+
+  .ticket__foot {
+    border-top-color: #524a78;
+
+    button {
+      color: #8e7aff;
+    }
+  }
+
+  .btn--secondary {
+    background: #17142a;
+    border-color: #524a78;
+  }
+}
+
+/* ---------- Hotel-specific additions (same tokens as the flight page) ---------- */
+
+// Dates are wider than "HH:mm", so give the check-in/out columns more room.
+.place {
+  width: 112px;
+  flex-basis: 112px;
+}
+
+.airline__mark--img {
+  flex: 0 0 40px;
+  object-fit: cover;
+}
+
+.airline__name {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.airline__meta .stars {
+  margin-inline-end: 6px;
+  color: #e0a100;
+  letter-spacing: 1px;
+}
+
+.badge--deal {
+  background: #e8f7ef;
+  color: #0b7a45;
+}
+
+.ticket__foot {
+  flex-wrap: wrap;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid #eeecf6;
+
+  &:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  &__title {
+    margin: 0;
+    color: #1a191e;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  &__meta {
+    margin: 6px 0 0;
+    color: #646081;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px 24px;
+}
+
+.info {
+  &__label {
+    margin: 0;
+    color: #646081;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  &__value {
+    margin: 2px 0 0;
+    color: #1a191e;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+}
+
+.fare {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: #646081;
+    font-size: 14px;
+
+    strong {
+      color: #1a191e;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    &--total {
+      padding-top: 12px;
+      border-top: 1px solid #eeecf6;
+      color: #1a191e;
+      font-weight: 600;
+
+      strong {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.2px;
+      }
+    }
+  }
+
+  &__note {
+    margin: 0;
+    color: #646081;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 900px) {
+  .place {
+    width: auto;
+    flex-basis: auto;
+  }
+
+  .row-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+:host-context(html.dark) {
+  .card--ticket .airline__meta .stars {
+    color: #e0a100;
+  }
+
+  .badge--deal {
+    background: #1f1b36;
+    color: #2fbf74;
+  }
+
+  .row-item {
+    border-top-color: #2a2545;
+  }
+
+  .row-item__meta,
+  .info__label,
+  .fare__line,
+  .fare__note {
+    color: #9c96be;
+  }
+
+  .row-item__title,
+  .info__value,
+  .fare__line strong,
+  .fare__line--total {
+    color: #f4f2ff;
+  }
+
+  .fare__line--total {
+    border-top-color: #2a2545;
+  }
 }

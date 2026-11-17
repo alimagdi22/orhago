@@ -1,6 +1,7 @@
 import { Component, inject, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { SafeResourceUrl } from '@angular/platform-browser';
+import { TranslateService } from '@ngx-translate/core';
 import { HotelRoomsService, HotelSearchService } from 'rp-hotels-ui';
 import { IMainButton } from '../../../../../shared/models/flights/mainButton.model';
 import { GalleryDialogComponent } from './gallery-dialog/gallery-dialog.component';
@@ -22,6 +23,7 @@ export class GalleryComponent implements OnInit {
 
   private hotelRoomsService = inject(HotelRoomsService);
   private hotelSearchService = inject(HotelSearchService);
+  private translate = inject(TranslateService);
   public sharedService = inject(SharedService);
   public dialog = inject(MatDialog);
   public selectButton: IMainButton = {
@@ -87,9 +89,10 @@ export class GalleryComponent implements OnInit {
     if (!Array.isArray(guests) || !guests.length) return '';
     const adults = guests.reduce((total, room) => total + (Number(room?.adult) || 0), 0);
     const children = guests.reduce((total, room) => total + (Number(room?.child) || 0), 0);
+    const t = (key: string) => this.translate.instant(`hotelFlow.${key}`);
     return [
-      adults ? `${adults} ${adults === 1 ? 'adult' : 'adults'}` : '',
-      children ? `${children} ${children === 1 ? 'child' : 'children'}` : '',
+      adults ? `${adults} ${t(adults === 1 ? 'adult' : 'adults')}` : '',
+      children ? `${children} ${t(children === 1 ? 'child' : 'children')}` : '',
     ].filter(Boolean).join(', ');
   }
 
@@ -105,16 +108,16 @@ export class GalleryComponent implements OnInit {
       await navigator.clipboard.writeText(window.location.href);
       Swal.fire({
         icon: 'success',
-        title: 'Link copied!',
-        text: 'The link has been copied to your clipboard.',
+        title: this.translate.instant('hotelFlow.linkCopied'),
+        text: this.translate.instant('hotelFlow.linkCopiedText'),
         showConfirmButton: false,
         timer: 2000
       });
     } catch {
       Swal.fire({
         icon: 'error',
-        title: 'Oops...',
-        text: 'Failed to copy link!',
+        title: this.translate.instant('hotelFlow.oops'),
+        text: this.translate.instant('hotelFlow.copyFailed'),
       });
     }
   }

@@ -5,7 +5,7 @@
         <ng-container [formGroupName]="i">
           <label class="check-row" [class.is-empty]="!getRateCount(i + 1)">
             <input formControlName="rate" type="checkbox" (click)="onRateClick(i)" />
-            <span class="check-row__label">{{ i + 1 }} star</span>
+            <span class="check-row__label">{{ i + 1 | arabicNumber }} {{ 'hotelFlow.star' | translate }}</span>
             <span class="check-row__count">{{ getRateCount(i + 1) | arabicNumber }}</span>
           </label>
         </ng-container>

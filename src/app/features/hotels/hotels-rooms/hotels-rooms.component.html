@@ -50,13 +50,13 @@
           />
         }
       </div>
-      <app-review/>
-      <app-amenities-mobile/>
+      <!-- <app-review/> -->
+      <!-- <app-amenities-mobile/> -->
       <div class="details">
         <app-details/>
       </div>
       <div class="details">
-        <p class="policies">policies</p>
+        <p class="policies">{{ 'hotelFlow.policies' | translate }}</p>
         <div class="info-item">
           <p class="item-body">
               <span>{{ "hotelRooms.Check In" | translate }}</span>
@@ -73,8 +73,8 @@
       </div>
     }@else {
       <section class="choose-room">
-        <h2>Choose your room</h2>
-        <p>Prices shown are the total for {{ nightsNum }} {{ nightsNum === 1 ? 'night' : 'nights' }} including taxes and fees.</p>
+        <h2>{{ 'hotelFlow.chooseYourRoom' | translate }}</h2>
+        <p>{{ 'hotelFlow.pricesNote' | translate: { count: (nightsNum | arabicNumber), unit: ((nightsNum === 1 ? 'hotelFlow.night' : 'hotelFlow.nights') | translate) } }}</p>
       </section>
       @for(package of packages; track package.PackageKey) {
         <app-rooms
@@ -86,8 +86,8 @@
         />
       }
       <div class="extra-links">
-        <button type="button" (click)="showMap = !showMap">Map</button>
-        <button type="button" (click)="showDetails = !showDetails">Details</button>
+        <button type="button" (click)="showMap = !showMap">{{ 'hotelFlow.map' | translate }}</button>
+        <button type="button" (click)="showDetails = !showDetails">{{ 'hotelFlow.details' | translate }}</button>
       </div>
       @if (showMap) {
         <app-map [location]="location" />
@@ -116,7 +116,7 @@
   <div class="custom-popup-overlay">
     <div class="custom-popup-content">
       <div class="popup-header">
-        <h3>Select a Room</h3>
+        <h3>{{ 'hotelFlow.selectARoom' | translate }}</h3>
         <button class="close-btn" (click)="closePopup()">×</button>
       </div>
 

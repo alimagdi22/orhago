@@ -10,9 +10,9 @@ import { HotelResultsService } from 'rp-hotels-ui';
 export class HotelsSortComponent implements OnInit{
   hotelResults = inject(HotelResultsService);
   sorts = [
-    { label: 'Recommended', index: 4 },
-    { label: 'Price', index: 0 },
-    { label: 'Rating', index: 2 },
+    { label: 'hotelFlow.recommended', index: 4 },
+    { label: 'hotelFlow.price', index: 0 },
+    { label: 'hotelFlow.rating', index: 2 },
   ];
   active = 4;
 

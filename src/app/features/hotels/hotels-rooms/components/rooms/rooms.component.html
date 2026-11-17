@@ -11,27 +11,27 @@
       <div class="room-row__room">
         <h3>{{ titleCase(room.RoomType) }}</h3>
         <p class="meta">
-          Sleeps {{ room.Paxs || (room.Adult + room.Child) }}
-          @if (room.Adult) { <span class="sep">·</span> {{ room.Adult }} {{ room.Adult === 1 ? 'adult' : 'adults' }} }
-          @if (room.Child) { <span class="sep">·</span> {{ room.Child }} {{ room.Child === 1 ? 'child' : 'children' }} }
+          {{ 'hotelFlow.sleeps' | translate: { n: ((room.Paxs || (room.Adult + room.Child)) | arabicNumber) } }}
+          @if (room.Adult) { <span class="sep">·</span> {{ room.Adult | arabicNumber }} {{ (room.Adult === 1 ? 'hotelFlow.adult' : 'hotelFlow.adults') | translate }} }
+          @if (room.Child) { <span class="sep">·</span> {{ room.Child | arabicNumber }} {{ (room.Child === 1 ? 'hotelFlow.child' : 'hotelFlow.children') | translate }} }
         </p>
         <div class="chips">
           @if (room.IsRefundable) {
-            <span class="chip chip--deal">Free cancellation</span>
+            <span class="chip chip--deal">{{ 'hotelFlow.freeCancellation' | translate }}</span>
           } @else {
-            <span class="chip">Non-refundable</span>
+            <span class="chip">{{ 'hotelFlow.nonRefundable' | translate }}</span>
           }
           @if (room.RoomMeal) {
-            <span class="chip chip--brand">{{ mealLabel(room.RoomMeal) }}</span>
+            <span class="chip chip--brand">{{ mealLabel(room.RoomMeal) | translate }}</span>
           }
         </div>
         @if (room.IsRefundable && freeUntil(room); as until) {
           <button type="button" class="cancel" (click)="openCancellationModal(getCancellationRules(room) || [])">
-            Cancel free until {{ until }} · No prepayment needed
+            {{ 'hotelFlow.cancelFreeUntil' | translate: { date: until } }}
           </button>
         } @else if (getCancellationRules(room)?.length) {
           <button type="button" class="cancel cancel--muted" (click)="openCancellationModal(getCancellationRules(room) || [])">
-            Cancellation policy
+            {{ 'hotelFlow.cancellationPolicy' | translate }}
           </button>
         }
       </div>
@@ -43,14 +43,14 @@
       {{ currency | exchange: 'code' | currencyLabel }}
       {{ perNight | exchange: 'value' | number: '1.0-0' | arabicNumber }}
     </p>
-    <p class="note">per night · incl. taxes</p>
+    <p class="note">{{ 'hotelFlow.perNightInclTaxes' | translate }}</p>
     <p class="note">
       {{ currency | exchange: 'code' | currencyLabel }}
       {{ package.TotalSellPrice | exchange: 'value' | number: '1.0-0' | arabicNumber }}
-      for {{ nightsNumber }} {{ nightsNumber === 1 ? 'night' : 'nights' }}
+      {{ 'hotelFlow.for' | translate }} {{ nightsNumber | arabicNumber }} {{ (nightsNumber === 1 ? 'hotelFlow.night' : 'hotelFlow.nights') | translate }}
     </p>
     <button type="button" class="select" (click)="onSelectRoom(package.PackageKey || package.Rooms?.[0]?.PackageNO)">
-      Select room
+      {{ 'hotelFlow.selectRoom' | translate }}
     </button>
   </div>
 </article>
