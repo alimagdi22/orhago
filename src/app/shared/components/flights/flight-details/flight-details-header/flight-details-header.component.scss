@@ -84,3 +84,24 @@ header {
     }
   }
 }
+
+:host-context(html.dark) {
+  header {
+    color: #f4f2ff;
+
+    .titles__main,
+    .price__text {
+      color: #f4f2ff;
+    }
+
+    .titles,
+    .titles__secondayr,
+    .price__caption {
+      color: #9c96be;
+    }
+
+    .info-action__icon {
+      filter: brightness(0) invert(0.92);
+    }
+  }
+}

@@ -1,7 +1,7 @@
 .fare-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 14px;
 }
 
 .fare-card {
@@ -12,7 +12,7 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid #e4e1f0;
-  border-radius: 18px;
+  border-radius: 16px;
   background: #ffffff;
   color: #1a191e;
   font-family: 'Satoshi', 'Onest', sans-serif;
@@ -23,26 +23,32 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 132px;
-    padding: 18px;
+    height: 88px;
+    padding: 14px;
     background: linear-gradient(160deg, #f4f2ff 0%, #e6e1ff 100%);
 
+    // every logo gets the same box; contain keeps its aspect ratio
     img {
-      max-width: 72%;
-      max-height: 72px;
+      display: block;
+      width: 112px;
+      height: 44px;
       object-fit: contain;
     }
   }
 
   &__body {
     display: block;
-    padding: 14px 16px 16px;
+    padding: 10px 14px 12px;
   }
 
   &__title {
-    font-size: 16px;
+    display: block;
+    overflow: hidden;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 }
 
@@ -65,7 +71,16 @@
   }
 
   .fare-card {
-    flex: 0 0 46%;
+    flex: 0 0 150px;
     scroll-snap-align: start;
+  }
+
+  .fare-card__media {
+    height: 76px;
+
+    img {
+      width: 96px;
+      height: 38px;
+    }
   }
 }

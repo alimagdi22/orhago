@@ -7,3 +7,32 @@ a {
     margin: 20px;
   }
 }
+
+// Material tab nav — new design colors
+nav {
+  --mat-tab-header-active-label-text-color: #5029f4;
+  --mat-tab-header-active-focus-label-text-color: #5029f4;
+  --mat-tab-header-active-hover-label-text-color: #5029f4;
+  --mdc-tab-indicator-active-indicator-color: #5029f4;
+  --mat-tab-header-active-focus-indicator-color: #5029f4;
+  --mat-tab-header-active-hover-indicator-color: #5029f4;
+  --mat-tab-header-inactive-label-text-color: #646081;
+  --mat-tab-header-inactive-hover-label-text-color: #1a191e;
+  --mat-tab-header-inactive-focus-label-text-color: #1a191e;
+  --mat-tab-header-divider-color: #e0deec;
+  --mat-tab-header-divider-height: 1px;
+}
+
+:host-context(html.dark) nav {
+  --mat-tab-header-active-label-text-color: #f4f2ff;
+  --mat-tab-header-active-focus-label-text-color: #f4f2ff;
+  --mat-tab-header-active-hover-label-text-color: #f4f2ff;
+  --mdc-tab-indicator-active-indicator-color: #8e7aff;
+  --mat-tab-header-active-focus-indicator-color: #8e7aff;
+  --mat-tab-header-active-hover-indicator-color: #8e7aff;
+  --mat-tab-header-inactive-label-text-color: #9c96be;
+  --mat-tab-header-inactive-hover-label-text-color: #f4f2ff;
+  --mat-tab-header-inactive-focus-label-text-color: #f4f2ff;
+  --mat-tab-header-divider-color: #2a2545;
+  --mat-tab-ripple-color: rgba(142, 122, 255, 0.12);
+}

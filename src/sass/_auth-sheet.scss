@@ -1,0 +1,225 @@
+// Shared new-design skin (light + dark) for the user-management sheets:
+// login, register, otp, forget-password and reset-password.
+//
+// Usage (at the root of a component stylesheet, NOT nested):
+//   @include auth-sheet('.login');
+//   @include auth-sheet('.reset', 'button, a');   // when links are styled as buttons
+
+$auth-primary: #5029f4;
+$auth-primary-hover: #3f1fd1;
+$auth-accent-dark: #8e7aff;
+
+@mixin auth-sheet($root, $buttons: 'button') {
+  #{$root} {
+    color: #1a191e;
+
+    h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a191e;
+    }
+
+    div label {
+      color: #646081;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    div input:not([type='checkbox']) {
+      border: 1px solid #e0deec;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #1a191e;
+      transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+
+      &::placeholder {
+        color: #9c96be;
+      }
+
+      &:focus {
+        border-color: $auth-primary;
+        box-shadow: 0 0 0 3px rgba(80, 41, 244, 0.15);
+      }
+    }
+
+    // Primary buttons — new design
+    #{$buttons} {
+      &:not(.google):not(.facebook) {
+        border: 0;
+        border-radius: 12px;
+        background-color: $auth-primary;
+        color: #ffffff;
+        font-weight: 600;
+        transition:
+          background-color 0.2s,
+          opacity 0.2s;
+
+        &:hover {
+          border: 0;
+          background-color: $auth-primary-hover;
+          color: #ffffff;
+        }
+
+        &:focus-visible {
+          outline: none;
+          box-shadow: 0 0 0 3px rgba(80, 41, 244, 0.35);
+        }
+
+        &:focus:not(:focus-visible) {
+          box-shadow: none;
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+          background-color: $auth-primary;
+        }
+      }
+    }
+
+    button.google {
+      border: 1px solid #e0deec;
+      border-radius: 12px;
+      background-color: #ffffff;
+      color: #1a191e;
+      font-weight: 600;
+
+      &:hover {
+        border: 1px solid #c7c4d8;
+        background-color: #f4f2ff;
+        color: #1a191e;
+      }
+
+      img {
+        inset-inline-start: 15px;
+        left: auto;
+      }
+    }
+
+    // Secondary / muted copy
+    p,
+    footer,
+    .resend-email {
+      color: #646081;
+    }
+
+    // Inline links
+    footer span,
+    p a,
+    .resend-email span {
+      color: $auth-primary;
+      font-weight: 600;
+    }
+
+    .validation-msg {
+      color: #e5484d;
+    }
+  }
+
+  // mat-checkbox (register terms)
+  #{$root} {
+    --mdc-checkbox-selected-icon-color: #{$auth-primary};
+    --mdc-checkbox-selected-hover-icon-color: #{$auth-primary};
+    --mdc-checkbox-selected-focus-icon-color: #{$auth-primary};
+    --mdc-checkbox-selected-pressed-icon-color: #{$auth-primary};
+    --mdc-checkbox-selected-checkmark-color: #ffffff;
+  }
+
+  // OTP boxes rendered by ng-otp-input
+  #{$root} ::ng-deep .otp-input {
+    border: 1px solid #e0deec;
+    border-radius: 12px;
+    color: #1a191e;
+    background: #ffffff;
+
+    &:focus {
+      outline: none;
+      border-color: $auth-primary;
+    }
+  }
+
+  // ---------- Dark mode ----------
+  :host-context(html.dark) #{$root} {
+    color: #f4f2ff;
+
+    h2 {
+      color: #f4f2ff;
+    }
+
+    div label,
+    p,
+    footer,
+    .resend-email {
+      color: #9c96be;
+    }
+
+    div input:not([type='checkbox']) {
+      border-color: #3a3458;
+      background: #0f0d1c;
+      color: #f4f2ff;
+
+      &::placeholder {
+        color: #646081;
+      }
+
+      &:focus {
+        border-color: $auth-accent-dark;
+        box-shadow: 0 0 0 3px rgba(142, 122, 255, 0.2);
+      }
+    }
+
+    #{$buttons} {
+      &:not(.google):not(.facebook):hover {
+        background-color: #6d4ff8;
+      }
+    }
+
+    button.google {
+      border-color: #3a3458;
+      background-color: transparent;
+      color: #f4f2ff;
+
+      &:hover {
+        border-color: #524a78;
+        background-color: #221566;
+      }
+    }
+
+    footer span,
+    p a,
+    .resend-email span {
+      color: $auth-accent-dark;
+    }
+
+    .validation-msg {
+      color: #ff8aa0;
+    }
+
+    // close (x) and back-arrow icons are dark glyphs — make them light
+    header img,
+    footer img {
+      filter: brightness(0) invert(0.92);
+    }
+
+    --mdc-checkbox-unselected-icon-color: #646081;
+    --mdc-checkbox-unselected-hover-icon-color: #9c96be;
+    --mdc-checkbox-selected-icon-color: #{$auth-accent-dark};
+    --mdc-checkbox-selected-hover-icon-color: #{$auth-accent-dark};
+    --mdc-checkbox-selected-focus-icon-color: #{$auth-accent-dark};
+    --mdc-checkbox-selected-pressed-icon-color: #{$auth-accent-dark};
+    --mdc-checkbox-selected-checkmark-color: #0f0d1c;
+  }
+
+  :host-context(html.dark) #{$root} ::ng-deep .otp-input {
+    border-color: #3a3458;
+    background: #0f0d1c;
+    color: #f4f2ff;
+
+    &:focus {
+      border-color: $auth-accent-dark;
+    }
+  }
+}

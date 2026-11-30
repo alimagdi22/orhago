@@ -2,7 +2,7 @@
   <div class="fare-grid">
     @for (i of [1, 2, 3, 4]; track $index) {
       <div class="fare-card fare-card--skeleton">
-        <app-skeleton-loader height="132px" borderRadius="0" />
+        <app-skeleton-loader height="88px" borderRadius="0" />
         <app-skeleton-loader height="24px" />
       </div>
     }
@@ -12,7 +12,7 @@
     @for (airline of popularAirlines; track $index) {
       <button type="button" class="fare-card" (click)="navigateToAirline(airline.slug)">
         <span class="fare-card__media">
-          <img [src]="airline.airlineLogo" [alt]="getAirlineName(airline)" [title]="getAirlineName(airline)" />
+          <img width="112" height="44" loading="lazy" [src]="airline.airlineLogo" [alt]="getAirlineName(airline)" [title]="getAirlineName(airline)" />
         </span>
         <span class="fare-card__body">
           <span class="fare-card__title">{{ getAirlineName(airline) }}</span>

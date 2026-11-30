@@ -81,3 +81,39 @@ p{
     padding: 0 5px;
   }
 }
+
+.fare-section table th {
+  background-color: #5029f4;
+}
+
+:host-context(html.dark) {
+  .container {
+    color: #f4f2ff;
+  }
+
+  .fare-section table {
+    th {
+      background-color: #221566;
+      color: #f4f2ff;
+    }
+
+    td {
+      border-color: #2a2545;
+      color: #f4f2ff;
+    }
+
+    tr:nth-child(even) {
+      background-color: #1f1b36;
+    }
+  }
+
+  .paragraph,
+  .title p:not(:first-child) {
+    color: #9c96be;
+  }
+
+  hr {
+    border-color: #3a3458;
+    opacity: 1;
+  }
+}

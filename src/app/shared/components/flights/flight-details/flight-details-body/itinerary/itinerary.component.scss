@@ -205,3 +205,38 @@ p{
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
 }
+
+:host-context(html.dark) {
+  .title,
+  .flight-info__title {
+    color: #f4f2ff;
+  }
+
+  .flight-info__title span {
+    color: #9c96be;
+  }
+
+  .flight-info__path__date,
+  .flight-info__path__change__date {
+    background-color: #221566;
+    color: #f4f2ff;
+  }
+
+  .flight-info__path__change__time {
+    background-color: #1f1b36;
+    color: #c9c4e4;
+  }
+
+  .flight-info__path__date img,
+  .flight-info__path__change img {
+    filter: brightness(0) invert(0.85);
+  }
+
+  .border {
+    border-color: #3a3458;
+  }
+
+  .active {
+    border-color: #8e7aff;
+  }
+}

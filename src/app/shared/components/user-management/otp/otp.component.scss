@@ -1,5 +1,6 @@
 @import '../../../../../sass/variables';
 @import '../../../../../sass/colors';
+@import '../../../../../sass/auth-sheet';
 
 .otp {
   display: flex;
@@ -98,3 +99,5 @@
     min-width: auto;
   }
 }
+
+@include auth-sheet('.otp');

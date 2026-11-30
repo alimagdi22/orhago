@@ -1,79 +1,53 @@
-import { Injectable } from '@angular/core';
-import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
+import { Injectable, inject } from '@angular/core';
+import { NgbDatepickerI18nDefault, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 
-const I18N_VALUES: any = {
-  en: {
-    weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
-    months: [
-      'January',
-      'February',
-      'March',
-      'April',
-      'May',
-      'June',
-      'July',
-      'August',
-      'September',
-      'October',
-      'November',
-      'December',
-    ],
-  },
-  ar: {
-    weekdays: ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'],
-    months: [
-      'يناير',
-      'فبراير',
-      'مارس',
-      'أبريل',
-      'مايو',
-      'يونيو',
-      'يوليو',
-      'أغسطس',
-      'سبتمبر',
-      'أكتوبر',
-      'نوفمبر',
-      'ديسمبر',
-    ],
-  },
-};
+const AR_WEEKDAYS = ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'];
+const AR_MONTHS = [
+  'يناير',
+  'فبراير',
+  'مارس',
+  'أبريل',
+  'مايو',
+  'يونيو',
+  'يوليو',
+  'أغسطس',
+  'سبتمبر',
+  'أكتوبر',
+  'نوفمبر',
+  'ديسمبر',
+];
 
-function toArabicNumerals(num: number): string {
-  return num.toString().replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[parseInt(d, 10)]);
-}
+/**
+ * ngb-datepicker i18n: Arabic labels when the active language is 'ar',
+ * otherwise falls back to ng-bootstrap's default (LOCALE_ID based) labels.
+ */
+@Injectable({ providedIn: 'root' })
+export class DatepickerI18nService extends NgbDatepickerI18nDefault {
+  private translate = inject(TranslateService);
 
-@Injectable({
-  providedIn: 'root',
-})
-export class DatepickerI18nService {
-  constructor(private translate: TranslateService) {}
-
-  getWeekdayLabel(weekday: number): string {
-    return I18N_VALUES[this.translate.currentLang]?.weekdays[weekday - 1] ?? '';
+  private get isAr(): boolean {
+    const lang = this.translate.currentLang || this.translate.defaultLang || '';
+    return lang.toLowerCase().startsWith('ar');
   }
 
-  getMonthShortName(month: number): string {
-    return I18N_VALUES[this.translate.currentLang]?.months[month - 1] ?? '';
+  override getWeekdayLabel(weekday: number, width?: Exclude<Intl.DateTimeFormatOptions['weekday'], undefined>): string {
+    return this.isAr ? AR_WEEKDAYS[weekday - 1] ?? '' : super.getWeekdayLabel(weekday, width);
   }
 
-  getMonthFullName(month: number): string {
-    return this.getMonthShortName(month);
+  override getMonthShortName(month: number): string {
+    return this.isAr ? AR_MONTHS[month - 1] ?? '' : super.getMonthShortName(month);
   }
 
-  getDayAriaLabel(date: NgbDateStruct): string {
-    return `${date.day}-${date.month}-${date.year}`;
+  override getMonthFullName(month: number): string {
+    return this.isAr ? AR_MONTHS[month - 1] ?? '' : super.getMonthFullName(month);
   }
 
-  getMonthLabel(date: NgbDateStruct): string {
-    return `${I18N_VALUES[this.translate.currentLang]?.months[date.month - 1]} ${date.year}`;
+  override getMonthLabel(date: NgbDateStruct): string {
+    return `${this.getMonthFullName(date.month)} ${date.year}`;
   }
 
-  getDayNumerals(date: NgbDateStruct): string {
-    return this.translate.currentLang === 'ar' ? toArabicNumerals(date.day) : `${date.day}`;
-  }
-
-  getYearNumerals(year: number): string {
-    return this.translate.currentLang === 'ar' ? toArabicNumerals(year) : `${year}`;
+  override getDayAriaLabel(date: NgbDateStruct): string {
+    return this.isAr ? `${date.day} ${AR_MONTHS[date.month - 1]} ${date.year}` : super.getDayAriaLabel(date);
   }
 }

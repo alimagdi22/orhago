@@ -167,3 +167,65 @@
     }
   }
 }
+
+:host-context(html.dark) .baggage-info {
+  .inculded-sec__header,
+  .baggage-line .baggage-entry,
+  .baggage-line .hand-baggage .hand-baggage-top {
+    color: #f4f2ff;
+  }
+
+  .baggage-line .baggage-type {
+    color: #f4f2ff;
+  }
+
+  .baggage-line .baggage-route {
+    color: #c9c4e4;
+  }
+
+  .baggage-line .hand-baggage .hand-baggage-details,
+  .baggage-note {
+    color: #9c96be;
+  }
+
+  .baggage-entry img,
+  .hand-baggage-top img {
+    filter: brightness(0) invert(0.85);
+  }
+
+  hr.desktop-only-hr {
+    border-color: #3a3458;
+    opacity: 1;
+  }
+
+  @media (max-width: 768px) {
+    .baggage-line {
+      background-color: #1f1b36;
+      border-color: #2a2545;
+
+      .baggage-type {
+        background-color: #2a2545;
+        color: #c9c4e4;
+      }
+
+      .baggage-route {
+        color: #f4f2ff;
+      }
+
+      .baggage-entry,
+      .hand-baggage {
+        border-top-color: #2a2545;
+      }
+
+      .baggage-entry,
+      .hand-baggage .hand-baggage-top {
+        color: #f4f2ff;
+      }
+    }
+
+    .baggage-note {
+      background-color: #1f1b36;
+      color: #9c96be;
+    }
+  }
+}

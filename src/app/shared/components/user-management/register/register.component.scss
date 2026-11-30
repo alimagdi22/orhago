@@ -1,5 +1,6 @@
 @import '../../../../../sass/variables';
 @import '../../../../../sass/colors';
+@import '../../../../../sass/auth-sheet';
 
 .register {
   display: flex;
@@ -133,3 +134,5 @@
 
   }
 }
+
+@include auth-sheet('.register');

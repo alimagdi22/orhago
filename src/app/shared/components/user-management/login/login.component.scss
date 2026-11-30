@@ -1,5 +1,6 @@
 @import '../../../../../sass/variables';
 @import '../../../../../sass/colors';
+@import '../../../../../sass/auth-sheet';
 
 .login {
   display: flex;
@@ -54,7 +55,7 @@
 
       font-size: 14px;
       color: #686872;
-      text-align: right;
+      text-align: end;
     }
 
     button {
@@ -130,3 +131,5 @@
     margin-top: 10px;
   }
 }
+
+@include auth-sheet('.login');

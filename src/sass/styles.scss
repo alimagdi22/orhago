@@ -69,6 +69,35 @@ html.dark .user-nav-menu .mat-mdc-menu-item img {
   filter: brightness(0) invert(1);
 }
 
+/* Popups (flight details, user-management sheets, error sheet) */
+html.dark .overlay {
+  background: rgba(5, 4, 12, 0.6);
+}
+
+html.dark .custom_modal {
+  background-color: #17142a;
+  color: #f4f2ff;
+  border: 1px solid #2a2545;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  &::-webkit-scrollbar-track {
+    background: #0f0d1c;
+  }
+
+  &::-webkit-scrollbar-thumb,
+  &::-webkit-scrollbar-thumb:hover {
+    background: #3a3458;
+    border-radius: 10px;
+  }
+}
+
+html.dark .mat-mdc-dialog-container {
+  --mdc-dialog-container-color: #17142a;
+  --mdc-dialog-subhead-color: #f4f2ff;
+  --mdc-dialog-supporting-text-color: #f4f2ff;
+  color: #f4f2ff;
+}
+
 /* Arabic-specific font */
 body.ar {
   font-family: 'Noto Sans Arabic', sans-serif;
@@ -138,13 +167,13 @@ img {
       }
 
       &__departing {
-        border-top-left-radius: 12px;
-        border-bottom-left-radius: 12px;
+        border-start-start-radius: 12px;
+        border-end-start-radius: 12px;
       }
 
       &__landing {
-        border-top-right-radius: 12px;
-        border-bottom-right-radius: 12px;
+        border-start-end-radius: 12px;
+        border-end-end-radius: 12px;
       }
     }
 
@@ -157,7 +186,25 @@ img {
   .searchBoxPicker {
     width: 100%;
     border: none;
-    direction: ltr !important;
+    direction: ltr;
+
+    [dir='rtl'] & {
+      direction: rtl;
+
+      // ng-bootstrap chevrons are drawn with rotations that assume LTR — mirror them
+      .ngb-dp-arrow:not(.ngb-dp-arrow-next) .ngb-dp-navigation-chevron {
+        transform: rotate(45deg);
+        margin-left: 0.15em;
+        margin-right: 0.25em;
+      }
+
+      .ngb-dp-arrow-next .ngb-dp-navigation-chevron {
+        transform: rotate(-135deg);
+        margin-left: 0.25em;
+        margin-right: 0.15em;
+      }
+    }
+
     .ngb-dp-header {
       background-color: transparent !important;
       margin-bottom: 2%;
@@ -171,7 +218,7 @@ img {
     .ngb-dp-month {
       width: 100%;
       .ngb-dp-week {
-        padding-left: 1.25rem;
+        padding-inline-start: 1.25rem;
         padding-top: 0.3rem;
       }
     }

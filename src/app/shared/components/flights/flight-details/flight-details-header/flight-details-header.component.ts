@@ -58,8 +58,8 @@ export class FlightDetailsHeaderComponent {
   selectButton: IMainButton = {
     height: '48px',
     width: '100%',
-    borderRadius: '6px',
-    backgroundColor: '#213567',
+    borderRadius: '12px',
+    backgroundColor: '#5029f4',
     color:'white'
   };
 

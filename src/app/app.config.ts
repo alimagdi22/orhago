@@ -20,6 +20,8 @@ import { tokenInterceptor } from './core/interceptors/token.interceptor';
 import { provideClientHydration, withEventReplay, withNoHttpTransferCache } from '@angular/platform-browser';
 import { ToastrModule } from 'ngx-toastr';
 import { catchError, Observable, of } from 'rxjs';
+import { NgbDatepickerI18n } from '@ng-bootstrap/ng-bootstrap';
+import { DatepickerI18nService } from './core/services/datepicker-i18n.service';
 
 registerLocaleData(localeAr);
 
@@ -39,6 +41,7 @@ const httpLoaderFactory = (http: HttpClient) => new AppTranslateLoader(http);
 export const appConfig: ApplicationConfig = {
   providers: [
     provideAnimations(),
+    { provide: NgbDatepickerI18n, useClass: DatepickerI18nService },
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideHttpClient(withInterceptors([tokenInterceptor]), withFetch()),
     provideTranslateService({

@@ -194,3 +194,34 @@
   font-style: italic;
   font-size: 12px;
 }
+:host-context(html.dark) {
+  .flight-path {
+    color: #f4f2ff;
+
+    &__right__city__airport,
+    &__right__airport__text__class,
+    &__left__duration {
+      color: #9c96be;
+    }
+
+    &__middle__circle,
+    &__middle__line {
+      background-color: #8e7aff;
+    }
+
+    &__middle__flight-icon {
+      filter: brightness(0) invert(0.85);
+    }
+
+    // airline logos are drawn for light backgrounds
+    &__right__airport__logo {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 3px;
+    }
+  }
+
+  .terminal-style {
+    color: #8d89a3;
+  }
+}
