@@ -1,5 +1,6 @@
 import { Component, inject, Input, OnChanges } from '@angular/core';
 import { Brand } from 'rp-travel-ui';
+import { TranslateService } from '@ngx-translate/core';
 import { SharedService } from '../../../../shared/shared.service';
 
 interface FareLine {
@@ -21,6 +22,7 @@ export class FareOptionCardComponent implements OnChanges {
   @Input() providerKey = '';
 
   sharedService = inject(SharedService);
+  translate = inject(TranslateService);
   lines: FareLine[] = [];
 
   ngOnChanges(): void {

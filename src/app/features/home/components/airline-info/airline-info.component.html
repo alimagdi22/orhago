@@ -1,5 +1,12 @@
 <div class="hero-wrapper">
-  <div class="container py-5">
+  <!-- same background layers as the home hero -->
+  <div class="hero-wrapper__bg" aria-hidden="true">
+    <img class="hero-wrapper__photo" src="assets/images/home/hero-istanbul.png" alt="" />
+    <div class="hero-wrapper__scrim"></div>
+    <img class="hero-wrapper__ribbon" src="assets/images/home/ribbon.svg" alt="" />
+  </div>
+
+  <div class="container hero-wrapper__content py-5">
     <app-search-box [airlineLogo]="airlineLogo"></app-search-box>
   </div>
 </div>

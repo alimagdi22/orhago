@@ -2,10 +2,6 @@ main {
   overflow-x: clip;
 }
 
-:host-context(html.dark) .explore-main-title {
-  color: #f4f2ff;
-}
-
 .hero {
   position: relative;
   font-family: 'Satoshi', 'Onest', sans-serif;
@@ -302,52 +298,7 @@ main > .container {
 
 
 .explore-section {
-  margin-block: 50px;
-
-  .explore-main-title {
-    font-family: 'Satoshi', 'Onest', sans-serif;
-    font-size: 26px;
-    font-weight: 700;
-    color: #0f172a;
-    letter-spacing: -0.3px;
-  }
-
-  .explore-accordion-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .explore-accordion-panel {
-    border-radius: 16px !important;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03) !important;
-    background-color: #ffffff;
-    overflow: hidden;
-    transition: all 0.25s ease;
-
-    &:hover {
-      border-color: #cbd5e1;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06) !important;
-    }
-
-    ::ng-deep .mat-expansion-panel-header {
-      padding: 16px 24px;
-      height: auto !important;
-
-      .mat-expansion-panel-header-title {
-        font-size: 17px;
-        font-weight: 700;
-        color: #0f172a;
-        margin-right: 0;
-
-        .title-icon {
-          font-size: 18px;
-          margin-inline-end: 12px;
-        }
-      }
-    }
-  }
+  margin-block: 8px 56px;
 }
 
 .home-promises,
@@ -435,26 +386,6 @@ main > .container {
 }
 
 :host-context(html.dark) {
-  .explore-accordion-panel {
-    background: #17142a;
-    border-color: #3a3458;
-    box-shadow: none !important;
-
-    ::ng-deep .mat-expansion-panel-header,
-    ::ng-deep .mat-expansion-panel-body {
-      background: #17142a;
-    }
-
-    ::ng-deep .mat-expansion-panel-header .mat-expansion-panel-header-title,
-    ::ng-deep .accordion-title {
-      color: #f4f2ff;
-    }
-
-    ::ng-deep .mat-expansion-indicator::after {
-      color: #c9c4e4;
-    }
-  }
-
   .home-promises ul {
     background: #221566;
   }

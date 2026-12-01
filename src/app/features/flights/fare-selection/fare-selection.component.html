@@ -28,7 +28,7 @@
     <article class="selected-flight">
       <span class="selected-flight__mark">{{ flight.airlineCode }}</span>
       <div class="selected-flight__info">
-        <p>{{ flight.airlineName }}  ·  {{ flight.flightNo | arabicNumber }}</p>
+        <p>{{ flight.airlineName }}  ·  {{ flight.flightNo }}</p>
         <p>
           {{ flight.departAt | date: 'EEE d MMM' : undefined : dateLocale }}
           ·

@@ -10,7 +10,7 @@
   transition: all 0.2s;
 
   &.focused {
-    background-color: map-get($map: $colors, $key: 'main');
+    background-color: #1a191e;
     color: white;
   }
 
@@ -27,7 +27,7 @@
   }
 
   &:hover {
-    background-color: map-get($map: $colors, $key: 'main');
+    background-color: #5029f4;
     color: white;
   }
 }

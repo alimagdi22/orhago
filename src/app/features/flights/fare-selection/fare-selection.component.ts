@@ -284,7 +284,7 @@ export class FareSelectionComponent implements OnInit, OnDestroy {
     if (live) {
       if (itinerary) {
         this.sharedService.selectedFlightItinerary = itinerary;
-      }
+      }      
       return live;
     }
 

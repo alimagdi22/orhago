@@ -19,6 +19,7 @@ export class PopularAirlinesComponent implements OnInit {
 
   popularAirlines: any[] = [];
   isLoading = true;
+  readonly skeletons = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
   ngOnInit(): void {
     this.fetchAirlines();
@@ -66,6 +67,11 @@ export class PopularAirlinesComponent implements OnInit {
         });
       },
     });
+  }
+
+  /** Brings the hero search box back into view. */
+  scrollToSearch(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   navigateToAirline(slug: string): void {

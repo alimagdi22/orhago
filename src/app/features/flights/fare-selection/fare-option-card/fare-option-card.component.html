@@ -1,13 +1,24 @@
 <article class="fare-card">
   <header class="fare-card__head">
     <h2>{{ brand.brandName }}</h2>
-    <p class="fare-card__price">
-      <strong>
-        {{ brand.itinTotalFare.currencyCode | exchange: 'code' | currencyLabel }}
-        {{ brand.itinTotalFare.amount | exchange: 'value' : brand.itinTotalFare.currencyCode | number: '1.0-2' | arabicNumber }}
-      </strong>
-      <span>{{ 'results.fares.total' | translate }}</span>
-    </p>
+    @if (translate.currentLang === 'ar') {
+      <!-- Arabic: الإجمالي 960 درهم إماراتي -->
+      <p class="fare-card__price">
+        <span>{{ 'results.fares.total' | translate }}</span>
+        <strong>
+          <bdi>{{ brand.itinTotalFare.amount | exchange: 'value' : brand.itinTotalFare.currencyCode | number: '1.0-2' }}</bdi>
+          {{ brand.itinTotalFare.currencyCode | exchange: 'code' | currencyLabel }}
+        </strong>
+      </p>
+    } @else {
+      <p class="fare-card__price">
+        <strong>
+          {{ brand.itinTotalFare.currencyCode | exchange: 'code' | currencyLabel }}
+          {{ brand.itinTotalFare.amount | exchange: 'value' : brand.itinTotalFare.currencyCode | number: '1.0-2' | arabicNumber }}
+        </strong>
+        <span>{{ 'results.fares.total' | translate }}</span>
+      </p>
+    }
   </header>
 
   <div class="fare-card__rule"></div>

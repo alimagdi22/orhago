@@ -272,18 +272,14 @@ img {
   }
 
   .custom-day.focused {
-    background-color: map-get($map: $colors, $key: 'main');
-    color: white;
+    background-color: #1a191e;
+    color: #ffffff;
   }
 
-  .custom-day:hover {
-    background-color: map-get($map: $colors, $key: 'secondary');
-    color: white;
-  }
-
+  .custom-day:hover,
   .custom-day.faded {
-    background-color: map-get($map: $colors, $key: 'red');
-    color: #000000;
+    background-color: #5029f4;
+    color: #ffffff;
   }
 
   .custom-day.range,

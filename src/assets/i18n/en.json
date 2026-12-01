@@ -177,8 +177,14 @@
       "title": "Popular cities for hotels"
     },
     "populerAirlines": {
-      "title": "The most popular airlines",
-      "text": "Book the best airline"
+      "title": "Our Airlines Partners",
+      "text": "Book the best airline",
+      "eyebrow": "Airline partners",
+      "description": "Compare fares from the airlines travellers trust most — prices, baggage and schedules side by side.",
+      "count": "partner airlines",
+      "searchFlights": "Search flights",
+      "flights": "Flights & fares",
+      "viewFlights": "View {{name}} flights"
     },
     "topAirlines": {
       "title": "The most popular airlines",

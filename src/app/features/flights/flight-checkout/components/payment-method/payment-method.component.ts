@@ -127,23 +127,39 @@ export class PaymentMethodComponent implements OnInit, DoCheck, OnDestroy {
     return this.sharedService.selectedGateway?.Currency || this.totalCurrencyCode;
   }
 
-  get offlineServiceAmount(): number {
-    const service: flightOfflineService | undefined = this.flightCheckoutService.organizedOfllineServices?.[2];
-    const selectedServices: string[] = this.flightCheckoutService.selectedOfflineServices || [];
-    if (!service?.serviceCode || !selectedServices.includes(service.serviceCode)) return 0;
-
-    return service.servicePrice || 0;
+  /** Offline services the traveller added — listed one per line like the trip summary breakdown */
+  get addedOfflineServices(): flightOfflineService[] {
+    const selected: string[] = this.flightCheckoutService.selectedOfflineServices || [];
+    return (this.flightCheckoutService.organizedOfllineServices || []).filter(
+      (service: flightOfflineService) =>
+        !!service?.serviceCode && (!!service.added || selected.includes(service.serviceCode)),
+    );
   }
 
-  get offlineServiceCurrency(): string {
-    return this.flightCheckoutService.organizedOfllineServices?.[2]?.currency || this.totalCurrencyCode;
+  get offlineServiceAmount(): number {
+    return this.addedOfflineServices.reduce((sum, service) => sum + (Number(service.servicePrice) || 0), 0);
+  }
+
+  serviceName(service: flightOfflineService): string {
+    const isAr = (this.translateService.currentLang || '').startsWith('ar');
+    return (isAr ? service.serviceNameAr || service.serviceName : service.serviceName) || '';
+  }
+
+  trackService = (_: number, service: flightOfflineService) => service.serviceCode;
+
+  serviceCurrency(service: flightOfflineService): string {
+    return service.currency || this.totalCurrencyCode;
   }
 
   get totalPaymentAmount(): number {
     return (
       this.toSelectedCurrency(this.totalFlightAmount, this.totalCurrencyCode) +
       this.toSelectedCurrency(this.gatewayAmount, this.gatewayCurrency) +
-      this.toSelectedCurrency(this.offlineServiceAmount, this.offlineServiceCurrency)
+      this.addedOfflineServices.reduce(
+        (sum, service) =>
+          sum + this.toSelectedCurrency(Number(service.servicePrice) || 0, this.serviceCurrency(service)),
+        0,
+      )
     );
   }
 

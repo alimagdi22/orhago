@@ -90,6 +90,16 @@
     gap: 8px;
     margin-bottom: 16px;
     color: #4e4b66;
+
+    // address icon isn't inside a link — give it the same tint as the email/phone icons
+    > img {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      opacity: 0.8;
+      filter: brightness(0) saturate(100%) invert(27%) sepia(12%) saturate(1200%) hue-rotate(210deg) brightness(95%);
+    }
   }
 
   a {
@@ -205,6 +215,11 @@ html[dir='rtl'] .phone-link {
 
   .footer-links li {
     color: #c9c4e4;
+  }
+
+  .footer-links li > img {
+    opacity: 0.95;
+    filter: brightness(0) invert(1);
   }
 
   .footer-links a {

@@ -54,8 +54,12 @@
     </button>
     <button class="google" (click)="googleLoginSubmit()" [disabled]="isLoading">
       @if (!isGoogleLoading) {
-        <img src="assets/icons/google-icon.svg" title="Google Icon" />
-        {{ 'user.login.signInWithGoogle' | translate }}
+        <div class="d-flex">
+          <img src="assets/icons/google-icon.svg" title="Google Icon" class="google-img"/>
+          <span>
+            {{ 'user.login.signInWithGoogle' | translate }}
+          </span>
+        </div>
       } @else {
         <mat-spinner diameter="20" color="accent"></mat-spinner>
       }

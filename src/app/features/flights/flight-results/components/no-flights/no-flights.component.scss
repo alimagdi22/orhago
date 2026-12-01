@@ -8,9 +8,13 @@
   gap: 15px;
   height: 100vh;
 
-  img {
+  .not-found-icon {
+    display: block;
+    flex: none;
     margin-top: 50px;
     width: 109px;
+    height: 121px;
+    color: #8f8f8f;
   }
 
   .title,
@@ -56,4 +60,8 @@
       box-shadow: 0 0 5px rgba(0, 128, 0, 0.8);
     }
   }
+}
+
+:host-context(html.dark) .not-found-icon {
+  color: #646081;
 }

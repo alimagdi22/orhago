@@ -78,7 +78,8 @@
   
         &__btns__right {
           color: white;
-          background-color: map-get($map: $colors, $key: 'main');
+          border-color: #1a191e;
+          background-color: #1a191e;
         }
       }
     }
@@ -107,7 +108,7 @@
     &__button {
       margin-top: 40px;
       @include custom-button(
-        $background: map-get($map: $colors, $key: 'main'),
+        $background: #1a191e,
         $color: white,
         $border-radius: 10px,
         $font-weight: bold,

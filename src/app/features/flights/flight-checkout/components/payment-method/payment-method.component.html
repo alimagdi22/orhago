@@ -33,11 +33,11 @@
         </span>
       </div>
 
-      <div class="amount-row" *ngIf="offlineServiceAmount > 0">
-        <span class="amount-label">{{ 'checkout.payment.extraServices' | translate }}</span>
+      <div class="amount-row" *ngFor="let service of addedOfflineServices; trackBy: trackService">
+        <span class="amount-label">{{ serviceName(service) }}</span>
         <span class="amount-line">
-          {{ offlineServiceAmount | exchange: 'value': offlineServiceCurrency | number: '1.0-2' | arabicNumber }}
-          <span>{{ offlineServiceCurrency | exchange: 'code' | currencyLabel }}</span>
+          {{ service.servicePrice | exchange: 'value': serviceCurrency(service) | number: '1.0-2' | arabicNumber }}
+          <span>{{ serviceCurrency(service) | exchange: 'code' | currencyLabel }}</span>
         </span>
       </div>
 

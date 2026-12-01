@@ -1,86 +1,468 @@
-.fare-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-  gap: 14px;
+:host {
+  display: block;
+  font-family: 'Satoshi', 'Onest', sans-serif;
 }
 
-.fare-card {
+.partners {
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* ---------- Brand panel ---------- */
+.partners__panel {
+  position: relative;
   display: flex;
   flex-direction: column;
-  width: 100%;
-  margin: 0;
-  padding: 0;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 100%;
+  padding: 30px 28px 28px;
   overflow: hidden;
-  border: 1px solid #e4e1f0;
-  border-radius: 16px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, #2a1a8a 0%, #221566 38%, #15113f 100%);
+  color: #ffffff;
+  isolation: isolate;
+}
+
+.partners__glow {
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: -90px;
+  top: -110px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(142, 122, 255, 0.55) 0%, rgba(142, 122, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.partners__plane {
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: -26px;
+  bottom: -30px;
+  width: 190px;
+  height: 190px;
+  color: rgba(255, 255, 255, 0.06);
+  transform: rotate(45deg);
+  pointer-events: none;
+
+  :host-context([dir='rtl']) & {
+    transform: rotate(-45deg) scaleX(-1);
+  }
+}
+
+.partners__eyebrow {
+  margin: 0 0 10px;
+  color: #ffba26;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.88px;
+  text-transform: uppercase;
+}
+
+.partners__title {
+  margin: 0;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.3px;
+}
+
+.partners__text {
+  margin: 10px 0 0;
+  color: #c9c4e4;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.partners__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.partners__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.partners__stat-value {
+  color: #ffffff;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.partners__stat-label {
+  color: #c9c4e4;
+  font-size: 13px;
+}
+
+.partners__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
   background: #ffffff;
   color: #1a191e;
-  font-family: 'Satoshi', 'Onest', sans-serif;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s;
+
+    :host-context([dir='rtl']) & {
+      transform: scaleX(-1);
+    }
+  }
+
+  &:hover {
+    background: #5029f4;
+    color: #ffffff;
+
+    svg {
+      transform: translateX(3px);
+    }
+
+    :host-context([dir='rtl']) & svg {
+      transform: scaleX(-1) translateX(3px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Airline tiles ---------- */
+.partners__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 12px;
+}
+
+.airline-tile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid #e4e1f0;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #1a191e;
+  font: inherit;
   text-align: start;
   cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
 
-  &__media {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 88px;
-    padding: 14px;
-    background: linear-gradient(160deg, #f4f2ff 0%, #e6e1ff 100%);
+  &:hover {
+    border-color: #c9bfff;
+    box-shadow: 0 10px 24px rgba(80, 41, 244, 0.1);
+    transform: translateY(-2px);
 
-    // every logo gets the same box; contain keeps its aspect ratio
+    .airline-tile__arrow {
+      background: #5029f4;
+      color: #ffffff;
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(80, 41, 244, 0.35);
+    outline-offset: 2px;
+  }
+
+  // every logo sits in the same chip and is fitted into the same box
+  &__logo {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid #eeecf6;
+    border-radius: 14px;
+    background: #ffffff;
+
     img {
       display: block;
-      width: 112px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       object-fit: contain;
     }
   }
 
   &__body {
-    display: block;
-    padding: 10px 14px 12px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
   }
 
-  &__title {
-    display: block;
+  &__name {
     overflow: hidden;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.25;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #646081;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  &__code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #f4f2ff;
+    color: #3f1fd1;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+
+  &__arrow {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f4f2ff;
+    color: #3f1fd1;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+
+    svg {
+      width: 16px;
+      height: 16px;
+
+      :host-context([dir='rtl']) & {
+        transform: scaleX(-1);
+      }
+    }
+  }
+
+  /* loading state */
+  &--skeleton {
+    cursor: default;
+    pointer-events: none;
+
+    .airline-tile__logo,
+    .airline-tile__lines span {
+      background: linear-gradient(90deg, #f1eff8 0%, #e7e4f3 50%, #f1eff8 100%);
+      background-size: 200% 100%;
+      animation: partners-shimmer 1.2s linear infinite;
+    }
+
+    .airline-tile__logo {
+      border: 0;
+    }
+  }
+
+  &__lines {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+
+    span {
+      display: block;
+      height: 12px;
+      border-radius: 6px;
+
+      &:first-child {
+        width: 70%;
+      }
+
+      &:last-child {
+        width: 40%;
+      }
+    }
+  }
 }
 
-:host-context(html.dark) .fare-card {
-  background: #17142a;
-  border-color: #3a3458;
-  color: #f4f2ff;
+@keyframes partners-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
 
-  .fare-card__media {
-    background: linear-gradient(160deg, #221566 0%, #15113f 100%);
+/* ---------- Dark mode ---------- */
+:host-context(html.dark) {
+  .partners__panel {
+    border: 1px solid #2a2545;
+  }
+
+  .airline-tile {
+    border-color: #2a2545;
+    background: #17142a;
+    color: #f4f2ff;
+
+    &:hover {
+      border-color: #524a78;
+      background: #1f1b36;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+
+      .airline-tile__arrow {
+        background: #8e7aff;
+        color: #0f0d1c;
+      }
+    }
+
+    // logos are designed for light backgrounds — keep the white chip
+    &__logo {
+      border-color: transparent;
+    }
+
+    &__meta {
+      color: #9c96be;
+    }
+
+    &__code {
+      background: #241c45;
+      color: #b7a6ff;
+    }
+
+    &__arrow {
+      background: #241c45;
+      color: #b7a6ff;
+    }
+
+    &--skeleton {
+      .airline-tile__logo,
+      .airline-tile__lines span {
+        background: linear-gradient(90deg, #1f1b36 0%, #2a2545 50%, #1f1b36 100%);
+        background-size: 200% 100%;
+      }
+    }
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .partners {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .partners__panel {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 20px;
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  .partners__title {
+    font-size: 22px;
+  }
+
+  .partners__footer {
+    flex-direction: column;
+    align-items: flex-end;
+    flex: none;
   }
 }
 
 @media (max-width: 900px) {
-  .fare-grid {
-    display: flex;
-    gap: 12px;
+  // two-row horizontal rail
+  .partners__grid {
+    grid-template-columns: none;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-rows: auto;
+    grid-auto-flow: column;
+    grid-auto-columns: 240px;
     overflow-x: auto;
+    padding-bottom: 6px;
     scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 
-  .fare-card {
-    flex: 0 0 150px;
+  .airline-tile {
     scroll-snap-align: start;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .partners__panel {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .fare-card__media {
-    height: 76px;
+  .partners__footer {
+    flex-direction: row;
+    align-items: flex-end;
+  }
 
-    img {
-      width: 96px;
-      height: 38px;
+  .partners__stat-value {
+    font-size: 32px;
+  }
+
+  .partners__grid {
+    grid-auto-columns: 220px;
+  }
+
+  .airline-tile {
+    padding: 12px;
+    gap: 12px;
+
+    &__logo {
+      width: 48px;
+      height: 48px;
+
+      img {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    &__arrow {
+      display: none;
     }
   }
 }
