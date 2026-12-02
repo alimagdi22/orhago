@@ -1,0 +1,33 @@
+.city-option-item.is-selected {
+  background-color: #f4f2ff;
+
+  .city-text {
+    color: #3f1fd1;
+  }
+}
+
+:host-context(html.dark) .city-option-item.is-selected {
+  background-color: #221566;
+
+  .city-text {
+    color: #b8a9ff;
+  }
+}
+
+:host-context(html.dark) .options-container {
+  color: #f4f2ff;
+
+  .city-text,
+  .city-item * {
+    color: #f4f2ff !important;
+  }
+
+  img {
+    filter: brightness(0) invert(1);
+    opacity: 0.85;
+  }
+
+  .no-search-results {
+    color: #9c96be !important;
+  }
+}

@@ -26,11 +26,11 @@
           }
         </div>
         @if (room.IsRefundable && freeUntil(room); as until) {
-          <button type="button" class="cancel" (click)="openCancellationModal(getCancellationRules(room) || [])">
+          <button type="button" class="cancel" (click)="openCancellationModal(room)">
             {{ 'hotelFlow.cancelFreeUntil' | translate: { date: until } }}
           </button>
-        } @else if (getCancellationRules(room)?.length) {
-          <button type="button" class="cancel cancel--muted" (click)="openCancellationModal(getCancellationRules(room) || [])">
+        } @else {
+          <button type="button" class="cancel cancel--muted" (click)="openCancellationModal(room)">
             {{ 'hotelFlow.cancellationPolicy' | translate }}
           </button>
         }

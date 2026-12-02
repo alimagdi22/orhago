@@ -67,6 +67,35 @@
     color: #646081;
     font-size: 12px;
   }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+}
+
+.filters-chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid #e0deec;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1a191e;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
 }
 
 .map-card {
@@ -147,6 +176,12 @@
   .results-bar p,
   .results-toolbar p {
     color: #c9c4e4;
+  }
+
+  .filters-chip {
+    background: #17142a;
+    border-color: #3a3458;
+    color: #f4f2ff;
   }
 
   .modify-search {
@@ -381,5 +416,68 @@
   }
   .search-toggle {
     display: none !important;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 991.98px) {
+  .content {
+    max-width: 100% !important;
+    padding-inline: 16px;
+  }
+
+  .results-bar__inner {
+    padding-block: 14px;
+  }
+
+  .results-toolbar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  // filters pill + sort pills in one row that scrolls sideways instead of widening the page
+  .results-toolbar__actions {
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    ::ng-deep .sortedBox {
+      flex: 0 0 auto;
+      height: 36px;
+      padding: 0 14px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+  }
+
+  .mobile-sidebar-panel {
+    width: min(86%, 380px);
+    padding: 16px;
+  }
+
+  .flight-cards {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .results-bar__inner {
+    align-items: flex-start;
+  }
+
+  .results-bar h1 {
+    font-size: 16px;
+  }
+
+  .modify-search {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 12px;
   }
 }

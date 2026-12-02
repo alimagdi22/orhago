@@ -286,12 +286,12 @@ export class AppComponent implements OnInit {
       BookingFlow: 'https://flightflow.orhas.com',
       FareRules: 'https://flightprov.orhas.com',
       asm: 'https://backofficeapi.orhas.com',
-      Apihotels: 'x:8120',
+      Apihotels: 'http://154.41.209.41:8120',
       // Apihotels: 'https://hotelsapi.orhas.com',
       users: 'https://flightsearch.orhas.com',
       admin: 'https://adminapi.orhas.com',
       getDPayment: 'https://adminapi.orhas.com/',
-      bookHotels: 'http://localhost:8120',
+      bookHotels: 'http://154.41.209.41:8120',
       // bookHotels: 'https://staginghotels.orhas.com',
       prepay: 'https://prepayapi.orhas.com',
       backOffice: 'https://backofficeapi.orhas.com',
@@ -333,7 +333,7 @@ export class AppComponent implements OnInit {
 
 
     this.environment.envConfiguration(envOrhas);
-    this.hotelEnvironmentService.envConfiguration(envRP);
+    this.hotelEnvironmentService.envConfiguration(envOrhas);
 
     if (!this.sharedService.isSegmentPresent(['checkout'])) {
       this.homeService.setSelectedCurrency(defaultCurrency);

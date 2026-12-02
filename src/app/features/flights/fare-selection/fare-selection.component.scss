@@ -301,6 +301,10 @@
     background: #0a0814;
   }
 
+  .stepper .is-current {
+    color: #b8a9ff;
+  }
+
   .stepper .is-current span {
     background: #6d4ff8;
   }
@@ -322,6 +326,7 @@
 
   .stepper-bar__note {
     margin: 0;
+    white-space: normal;
   }
 
   .fare-body {
@@ -333,5 +338,38 @@
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 12px;
+  }
+}
+
+// mobile: label on the first line, its number centred under it — keeps the stepper inside the screen
+@media (max-width: 767px) {
+  .stepper-bar {
+    align-items: stretch;
+  }
+
+  .stepper {
+    width: 100%;
+    align-items: flex-start;
+
+    li:not(.connector) {
+      flex: 0 0 auto;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    span {
+      width: 24px;
+      height: 24px;
+      font-size: 11px;
+    }
+
+    .connector {
+      flex: 1 1 0;
+      min-width: 8px;
+      margin: 7px 6px 0;
+    }
   }
 }

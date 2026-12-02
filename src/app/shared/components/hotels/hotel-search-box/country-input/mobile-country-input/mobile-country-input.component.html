@@ -1,0 +1,46 @@
+<app-input-header
+  [headerTitle]="'searchBox.country' | translate"
+  (onClickClose)="closeDialog()"
+/>
+
+<div class="input-wrapper">
+  <div class="input-container position-relative">
+    <input
+      #countryInput
+      type="text"
+      class="form-control"
+      [placeholder]="'searchBox.selectCountry' | translate"
+      autocomplete="off"
+      [value]="term"
+      (input)="onSearch($event)"
+    />
+    @if (term) {
+      <button type="button" class="clear-btn" (click)="clearSearch()">&times;</button>
+    }
+  </div>
+  <hr />
+</div>
+
+<div class="options-container">
+  @if (!homePageService.allCountries?.length) {
+    <div class="skeleton-container" *ngFor="let loader of [1, 2, 3, 4, 5]">
+      <div class="loader-circle skeleton"></div>
+      <div class="loader-content skeleton"></div>
+    </div>
+  } @else {
+    @for (country of filteredCountries; track country.pseudoCountryCode) {
+      <div
+        class="city-option-item"
+        [class.is-selected]="country.pseudoCountryCode === selectedCode"
+        (click)="onCountryPicked(country)"
+      >
+        <div class="city-item d-flex align-items-center">
+          <img src="assets/icons/location-icon.svg" width="24" height="24" class="city-icon" alt="" />
+          <span class="city-text fw-semibold">{{ country.countryName }}</span>
+        </div>
+      </div>
+    } @empty {
+      <div class="no-search-results">{{ 'searchBox.noSearchResults' | translate }}</div>
+    }
+  }
+</div>

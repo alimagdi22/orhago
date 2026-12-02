@@ -6,6 +6,11 @@
   </div>
 
   <div class="search-field">
+    <app-country-input/>
+    <p *ngIf="countryError" class="error-message">{{ countryError }}</p>
+  </div>
+  
+  <div class="search-field">
     <app-hotel-date-input/>
     <p *ngIf="dateError" class="error-message">{{ dateError }}</p>
   </div>
@@ -14,6 +19,7 @@
     <app-guest-room-selector/>
     <p *ngIf="guestError" class="error-message">{{ guestError }}</p>
   </div>
+
 
   <!-- Search Button -->
   <div class="form-group submit-group">

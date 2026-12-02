@@ -67,10 +67,6 @@
   } @else {
     @if (hotelResultsService.hotelDataResponse?.HotelResult?.length) {
       <div class="row between">
-        <button class="filter-toggle d-lg-none" (click)="toggleSidebar()">
-          <img src="assets/icons/svgexport-18.svg" alt="Filter Icon" />
-        </button>
-
         <div class="sidebar-overlay" *ngIf="isSidebarOpen" (click)="toggleSidebar()"></div>
 
         <aside class="mobile-sidebar-panel d-lg-none" [class.open]="isSidebarOpen">
@@ -111,29 +107,26 @@
               {{ 'hotelFlow.propertiesIn' | translate: { count: (hotelResultsService.filteredHotels.length | arabicNumber), city: resultsCity } }}
               <span class="sep">·</span> {{ 'hotelFlow.pricesFor' | translate }} {{ summaryNights | arabicNumber }} {{ (summaryNights === 1 ? 'hotelFlow.night' : 'hotelFlow.nights') | translate }}@if (summaryAdults) {, {{ summaryAdults | arabicNumber }} {{ (summaryAdults === 1 ? 'hotelFlow.adult' : 'hotelFlow.adults') | translate }}}
             </p>
-          <!-- @if (sharedService.screenWidth > 1000) {
-            <p class="available-flights">
-              Showing {{ hotelResultsService.filteredHotels.length }} hotels in {{hotelResultsService.hotelDataResponse?.HotelResult?.[0]?.City}} city
-            </p>
-          } -->
 
-          @if (sharedService.screenWidth < 1000) {
-            <app-hotels-sort-app/>
-          }@else {
-            <app-hotels-sort />
-          }
+            <div class="results-toolbar__actions">
+              <!-- mobile only: opens the filters drawer -->
+              <button type="button" class="filters-chip d-lg-none" (click)="toggleSidebar()">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M3 6h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="7" cy="6" r="2" fill="currentColor" />
+                  <circle cx="13" cy="14" r="2" fill="currentColor" />
+                </svg>
+                {{ 'hotels-filter.filter' | translate }}
+              </button>
+              <app-hotels-sort />
+            </div>
           </div>
 
           <app-hotels-tags />
 
           <div class="flight-cards">
             @for (hotelCard of hotelResultsService.splicedFiltiredHotels; track $index) {
-              @if (sharedService.screenWidth < 1000) {
-                <app-hotel-card-app [hotel]="hotelCard"/>
-              }@else {
-                <app-hotel-card [hotel]="hotelCard" />
-              }
-
+              <app-hotel-card [hotel]="hotelCard" />
             }
           </div>
 

@@ -86,6 +86,8 @@ import { NoFlightsComponent } from '../features/flights/flight-results/component
 import { RpHotelsUiModule } from 'rp-hotels-ui';
 import { HotelSearchBoxComponent } from './components/hotels/hotel-search-box/hotel-search-box.component';
 import { LocationInputComponent } from './components/hotels/hotel-search-box/location-input/location-input.component';
+import { CountryInputComponent } from './components/hotels/hotel-search-box/country-input/country-input.component';
+import { MobileCountryInputComponent } from './components/hotels/hotel-search-box/country-input/mobile-country-input/mobile-country-input.component';
 import { HotelDateInputComponent } from './components/hotels/hotel-search-box/hotel-date-input/hotel-date-input.component';
 import { MobileLocationInputComponent } from './components/hotels/hotel-search-box/location-input/mobile-location-input/mobile-location-input.component';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
@@ -204,7 +206,7 @@ export const SharedDirectives = [
   RestrictArabicDirective,
 ];
 @NgModule({
-  declarations: [SharedComponents, SharedDirectives, FlightPathComponent, DestInputComponent, DateInputComponent, MobileViewCabinClassComponent, CustomDateRangePipe, TimeFormatPipe, ArabicNumberPipe, CurrencyLabelPipe, FlightDetailsAppComponent, FlightDetailsHeaderAppComponent, FlightDetailsBodyAppComponent, InputHeaderAppComponent, ItineraryAppComponent,FlightPathAppComponent, BaggageDetailsAppComponent, FlexFareAppComponent, FlexFareCardAppComponent, FlexFareComponent, FlexFareCardComponent, HotelSearchBoxComponent, LocationInputComponent, HotelDateInputComponent, MobileLocationInputComponent, MobileDateInputComponent, GuestRoomSelectorComponent, MobileGuestRoomSelectorComponent, HotelSummaryComponent, HotelCheckoutStepsComponent],
+  declarations: [SharedComponents, SharedDirectives, FlightPathComponent, DestInputComponent, DateInputComponent, MobileViewCabinClassComponent, CustomDateRangePipe, TimeFormatPipe, ArabicNumberPipe, CurrencyLabelPipe, FlightDetailsAppComponent, FlightDetailsHeaderAppComponent, FlightDetailsBodyAppComponent, InputHeaderAppComponent, ItineraryAppComponent,FlightPathAppComponent, BaggageDetailsAppComponent, FlexFareAppComponent, FlexFareCardAppComponent, FlexFareComponent, FlexFareCardComponent, HotelSearchBoxComponent, LocationInputComponent, CountryInputComponent, MobileCountryInputComponent, HotelDateInputComponent, MobileLocationInputComponent, MobileDateInputComponent, GuestRoomSelectorComponent, MobileGuestRoomSelectorComponent, HotelSummaryComponent, HotelCheckoutStepsComponent],
   imports: [MatrialComponents, ImportedModules, CommonModule],
   exports: [MatrialComponents, ImportedModules, SharedComponents, SharedDirectives, CustomDateRangePipe, TimeFormatPipe, ArabicNumberPipe, CurrencyLabelPipe, FlexFareComponent, FlexFareCardComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

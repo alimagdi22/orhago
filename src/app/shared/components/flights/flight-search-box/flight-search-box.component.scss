@@ -49,10 +49,17 @@ form {
   line-height: 1.2;
   text-wrap: nowrap;
 
+  // mobile / tablet: the three trip types always stay on one line
   @media (max-width: 1200px) {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: flex-start;
-    gap: 8px 16px;
+    gap: 14px;
+    margin-inline: 0;
+    min-width: 0;
+  }
+
+  @media (max-width: 400px) {
+    gap: 8px;
   }
 }
 
@@ -84,9 +91,48 @@ form {
   }
 }
 
-@media (max-width: 768px) {
-  ::ng-deep .radio-buttons .mat-mdc-radio-button .mdc-radio {
-    padding: 7% !important;
+@media (max-width: 1200px) {
+  // compact radios so "Round trip · One way · Multi-city" fit on one line
+  ::ng-deep .radio-buttons {
+    .mat-mdc-radio-button {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+
+    .mdc-form-field {
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+
+    .mat-mdc-radio-button .mdc-radio {
+      padding: 0px !important;
+    }
+
+    .mdc-radio__background,
+    .mat-mdc-radio-button .mdc-radio__native-control {
+      width: 18px !important;
+      height: 18px !important;
+    }
+
+    .mdc-radio__native-control {
+      top: 0 !important;
+      left: 0 !important;
+    }
+
+    .mdc-radio__inner-circle {
+      border-width: 9px !important;
+    }
+
+    .mdc-label {
+      margin-inline-start: 4px !important;
+      padding: 0 !important;
+    }
+  }
+}
+
+@media (max-width: 400px) {
+  ::ng-deep .radio-buttons .mdc-label {
+    font-size: 13px !important;
   }
 }
 

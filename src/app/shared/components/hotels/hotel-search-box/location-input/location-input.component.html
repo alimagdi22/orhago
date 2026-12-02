@@ -36,14 +36,11 @@
     <mat-autocomplete #auto="matAutocomplete"
                      (optionSelected)="onCitySelected($event)"
                      [displayWith]="displayCity">
-        @if (homePageService.selectAllcities?.length > 0) {
-          @for (city of homePageService.selectAllcities; track $index) {
-            <mat-option [value]="city">
-              {{ city.City }}
-            </mat-option>
-          }
-        } @else {
-          <mat-option style="display: none"></mat-option>
+        <!-- no placeholder option: mat-autocomplete keeps its panel closed while there are no options -->
+        @for (city of homePageService.selectAllcities || []; track $index) {
+          <mat-option [value]="city">
+            {{ city.City }}
+          </mat-option>
         }
     </mat-autocomplete>
 

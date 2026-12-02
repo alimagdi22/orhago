@@ -39,17 +39,20 @@ export class HotelSearchBoxComponent implements OnInit {
   maxRooms = 5;
   maxGuests = 9;
   cityLoader = false;
-  fixedNationality = 'EG';
   showMaxGuestError = false;
   locationError = '';
+  countryError = '';
   dateError = '';
   guestError = '';
 
   ngOnInit(): void {
     this.searchForm = this.hotelSearchService.HotelSearchForm;
-    // Set fixed nationality value
-    this.searchForm.get('nation')?.setValue(this.fixedNationality);
-    this.searchForm.get('residence')?.setValue(this.fixedNationality);
+  }
+
+  /** Country code (pseudoCountryCode) of the country selected in the country input */
+  get selectedCountryCode(): string {
+    const country = this.searchForm.get('country')?.value;
+    return country && typeof country === 'object' ? country.pseudoCountryCode || '' : '';
   }
 
   private filterCities(value: string, cities: hotelCities[]): hotelCities[] {
@@ -120,6 +123,7 @@ saveFormToLocalStorage(): void {
     // You might want to transform the data before saving if needed
     const dataToSave = {
       location: formData.location,
+      country: formData.country,
       nation: formData.nation,
       residence: formData.residence,
       checkIn: formData.checkIn,
@@ -139,6 +143,7 @@ saveFormToLocalStorage(): void {
   onSubmit(): void {
     this.showMaxGuestError = false;
     this.locationError = '';
+    this.countryError = '';
     this.dateError = '';
     this.guestError = '';
 
@@ -156,6 +161,9 @@ saveFormToLocalStorage(): void {
 
       if (errorMsg.enMsg === '') {
         const currency = this.homePageService.selectedCurrency.Currency_Code;
+        const countryCode = this.selectedCountryCode;
+        this.searchForm.get('nation')?.setValue(countryCode);
+        this.searchForm.get('residence')?.setValue(countryCode);
         const checkIn = this.datePipe.transform(
           this.searchForm.get('checkIn')?.value,
           'MMMM dd, y'
@@ -169,11 +177,12 @@ saveFormToLocalStorage(): void {
           this.currentLang,
           currency,
           'EG',
-          this.fixedNationality
+          countryCode
         );
 
         // Save form data to localStorage
         this.saveFormToLocalStorage();
+
         // Navigate to hotel results
         this.router.navigate([
           '/hotels-results',
@@ -209,7 +218,12 @@ saveFormToLocalStorage(): void {
       if (this.searchForm.get('checkIn')?.invalid || this.searchForm.get('checkOut')?.invalid) {
         this.dateError = requiredMsg;
       }
-      if (!this.locationError && !this.dateError) {
+      if (this.searchForm.get('country')?.invalid) {
+        this.countryError = this.currentLang === 'en'
+          ? 'Please select a country'
+          : 'من فضلك اختر دولة';
+      }
+      if (!this.locationError && !this.dateError && !this.countryError) {
         this.locationError = requiredMsg;
       }
     }

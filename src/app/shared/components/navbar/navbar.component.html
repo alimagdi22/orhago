@@ -140,7 +140,12 @@
     <div class="sidebar-backdrop" (click)="closeSidebar()"></div>
     <aside class="sidebar-drawer">
       <div class="sidebar-header">
-        <img src="assets/images/logo.png" width="120" title="Logo" class="logo mobile-logo" routerLink="/" (click)="closeSidebar()" />
+        <a class="brand" routerLink="/" (click)="closeSidebar()" aria-label="Orhas">
+          <span class="brand__logo brand__logo--mobile">
+            <img src="assets/images/home/logo-mark.svg" alt="" width="21" height="16" />
+            <img src="assets/images/home/logo-word.svg" alt="Orhas" width="36" height="10" />
+          </span>
+        </a>
         <button type="button" class="close-btn" (click)="closeSidebar()">&times;</button>
       </div>
 

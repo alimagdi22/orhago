@@ -5,8 +5,16 @@
   </div>
 
   <div class="dialog-body">
+    @if (loading) {
+      <div class="d-flex justify-content-center py-4">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+    } @else if (!rules.length) {
+      <p class="text-center mb-0 py-3">{{ 'hotelRooms.No cancellation policy' | translate }}</p>
+    }
+
     <div class="rules-container">
-      @for (rule of data; track $index) {
+      @for (rule of rules; track $index) {
         <div class="rule-item" [class.free]="isFreeCancellation(rule)">
           <div class="rule-icon">
             <img [src]="isFreeCancellation(rule) ? 'assets/icons/hotel-card/check.svg' : 'assets/icons/hotels/stop.svg'" alt="Icon" />
@@ -25,6 +33,9 @@
                 {{ (rule.ToDate || rule.toDate) | date: 'dd/MM/yyyy' }}
               }
             </div>
+            @if (rule.CanellationRuleText) {
+              <div class="rule-description mt-1">{{ rule.CanellationRuleText }}</div>
+            }
             @if (!isFreeCancellation(rule)) {
               <div class="rule-penalty mt-1">
                 <span class="penalty-label">{{ 'hotelRooms.Penalty' | translate }}:</span>

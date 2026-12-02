@@ -295,12 +295,71 @@
   }
 }
 
+// mobile: photo on top, details, then price on the start side and the button on the end side
 @media (max-width: 1000px) {
   .hotel-card {
     grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .hotel-card__media {
+    height: 190px;
+  }
+
+  .hotel-card__body {
+    padding: 0 4px;
+  }
+
+  h3 {
+    font-size: 16px;
   }
 
   .hotel-card__aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 10px 12px;
+    padding: 12px 4px 4px;
+    border-top: 1px solid #eeecf6;
     text-align: start;
+  }
+
+  .review {
+    grid-column: 1 / -1;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+
+  .hotel-card__prices {
+    margin-top: 0;
+  }
+
+  .hotel-card__price {
+    font-size: 20px;
+  }
+
+  .hotel-card__cta {
+    width: auto;
+    padding: 0 18px;
+    white-space: nowrap;
+  }
+
+  :host-context([dir='rtl']) .hotel-card__aside {
+    padding: 12px 4px 4px;
+  }
+
+  :host-context(html.dark) .hotel-card__aside {
+    border-top-color: #2a2545;
+  }
+}
+
+@media (max-width: 360px) {
+  .hotel-card__aside {
+    grid-template-columns: 1fr;
+  }
+
+  .hotel-card__cta {
+    width: 100%;
   }
 }

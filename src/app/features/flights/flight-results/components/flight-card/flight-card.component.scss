@@ -11,6 +11,11 @@
   margin-bottom: 28px;
   font-family: 'Satoshi', 'Onest', sans-serif;
   color: #1a191e;
+
+  &.card--tappable {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 .card-main-content {
@@ -76,6 +81,11 @@
   height: 1px;
   background-color: #e2e8f0;
   margin-block: 14px;
+
+  // mobile: same gap under the stops pill as the dashed line on the last leg
+  @media (max-width: 1000px) {
+    margin-block: 0 14px;
+  }
 }
 
 .refundability-badge-row {

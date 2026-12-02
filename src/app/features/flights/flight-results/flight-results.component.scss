@@ -38,6 +38,11 @@
     padding-inline: 20px;
   }
 
+  // keep the loader off the search summary bar
+  .results-loading {
+    margin-top: 16px;
+  }
+
   .flight-cards {
     gap: 12px;
     margin-top: 12px;
