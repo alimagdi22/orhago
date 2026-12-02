@@ -120,3 +120,45 @@
   hr {
     margin-bottom: 10px;
   }
+/* Dark mode */
+:host-context(html.dark) {
+  .cabin-menu {
+    color: #f4f2ff;
+
+    &__guests__list__item {
+      &__btns__left {
+        background-color: transparent;
+        border-color: #524a78;
+        color: #f4f2ff;
+      }
+
+      &__btns__right {
+        background-color: #6d4ff8;
+        border-color: #6d4ff8;
+        color: #ffffff;
+      }
+    }
+
+    &__options__list__item {
+      border-color: #3a3458;
+      color: #f4f2ff;
+
+      &.active,
+      &:hover {
+        color: #ffffff;
+        border-color: #6d4ff8;
+        background-color: #221566;
+      }
+    }
+
+    &__button {
+      background-color: #6d4ff8;
+      color: #ffffff;
+    }
+  }
+
+  hr {
+    border-color: #3a3458;
+    opacity: 1;
+  }
+}

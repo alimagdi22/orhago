@@ -211,3 +211,64 @@ header {
     color: white;
   }
 }
+
+/* Dark mode */
+:host-context(html.dark) {
+  header {
+    background-color: #2c2952;
+    border-bottom-color: #2a2545;
+
+    button {
+      background-color: #5029f4;
+      color: #ffffff;
+    }
+  }
+
+  .mobile-guest-selector {
+    color: #f4f2ff;
+
+    .summary-display {
+      background: #221566;
+      color: #f4f2ff;
+    }
+
+    .room-configuration {
+      border-bottom-color: #2a2545;
+    }
+
+    .counter {
+      border-color: #3a3458;
+
+      button {
+        background: #0f0d1c;
+        color: #f4f2ff;
+      }
+    }
+
+    .age-selector select {
+      background-color: #0f0d1c;
+      color: #f4f2ff;
+      border-color: #3a3458;
+    }
+
+    .panel-footer {
+      .add-room-btn {
+        color: #c9c4e4;
+        border-color: #524a78;
+
+        &:hover {
+          color: #b8a9ff;
+          border-color: #8e7aff;
+        }
+      }
+
+      .save-btn {
+        background-color: #6d4ff8;
+
+        &:hover {
+          background-color: #5029f4;
+        }
+      }
+    }
+  }
+}

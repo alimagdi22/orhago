@@ -13,7 +13,7 @@
     type="button"
     class="select-btn"
     [disabled]="isSelectedButtonLoading || flightResultService.isBrandedFaresLoading"
-    (click)="onClickSelect()"
+    (click)="onClickSelect($event)"
   >
     @if (isSelectedButtonLoading) {
       <span>...</span>

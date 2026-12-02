@@ -642,3 +642,83 @@ $custom-theme: mat.m2-define-light-theme(
     transform: none !important;
   }
 }
+
+/* ===== Datepickers in dark mode (desktop menu + mobile popups) ===== */
+html.dark .calenderMenu.mat-mdc-menu-panel,
+html.dark .calenderMenu .mat-mdc-menu-content {
+  background-color: #17142a !important;
+  color: #f4f2ff;
+}
+
+html.dark ngb-datepicker {
+  --bs-body-bg: #17142a;
+  --bs-tertiary-bg: #17142a;
+  --bs-border-color: #2a2545;
+  background-color: #17142a !important;
+  border-color: #2a2545 !important;
+  color: #f4f2ff;
+
+  .ngb-dp-header,
+  .ngb-dp-month-name,
+  .ngb-dp-weekdays,
+  .ngb-dp-week {
+    background-color: #17142a !important;
+    color: #f4f2ff !important;
+  }
+
+  .ngb-dp-header,
+  .ngb-dp-weekdays {
+    border-color: #2a2545 !important;
+  }
+
+  .ngb-dp-weekday {
+    color: #c9c4e4 !important;
+  }
+
+  .ngb-dp-arrow-btn,
+  .ngb-dp-navigation-chevron {
+    color: #f4f2ff !important;
+  }
+
+  .ngb-dp-navigation-select select {
+    background-color: #0f0d1c;
+    color: #f4f2ff;
+    border-color: #3a3458;
+  }
+
+  .ngb-dp-day,
+  .custom-day {
+    color: #f4f2ff;
+  }
+
+  .ngb-dp-day.disabled,
+  .custom-day.disabled,
+  .custom-day.outside {
+    color: #646081 !important;
+  }
+
+  .ngb-dp-today {
+    background-color: transparent !important;
+  }
+
+  // selected day: mauve with a dark number
+  .custom-day.focused,
+  .custom-day.selected,
+  .ngb-dp-day.selected {
+    background-color: #b8a9ff !important;
+    color: #1a191e !important;
+  }
+
+  .custom-day.range,
+  .custom-day.focused-range,
+  .custom-day.in-range {
+    background-color: rgba(184, 169, 255, 0.22) !important;
+    color: #f4f2ff !important;
+  }
+
+  .custom-day:hover,
+  .custom-day.faded {
+    background-color: #6d4ff8 !important;
+    color: #ffffff !important;
+  }
+}

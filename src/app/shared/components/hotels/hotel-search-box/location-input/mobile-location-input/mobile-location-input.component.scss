@@ -107,3 +107,78 @@ hr {
   color: gray;
   height: 30vh;
 }
+
+/* Dark mode (also used by the country popup) */
+:host-context(html.dark) {
+  .form-control {
+    color: #f4f2ff;
+    background-color: #0f0d1c;
+    border-color: #3a3458;
+
+    &:focus {
+      color: #f4f2ff;
+      background-color: #0f0d1c;
+      border-color: #6d4ff8;
+      box-shadow: 0 0 0 0.2rem rgba(109, 79, 248, 0.25);
+    }
+
+    &::placeholder {
+      color: #646081;
+    }
+  }
+
+  .input-wrapper .clear-btn {
+    color: #9c96be;
+  }
+
+  hr {
+    border-color: #3a3458;
+    opacity: 1;
+  }
+
+  .city-option-item {
+    border-bottom-color: #2a2545;
+
+    &:hover,
+    &:active {
+      background-color: #221566;
+    }
+  }
+
+  .city-item .city-text {
+    color: #f4f2ff;
+  }
+
+  .city-item .city-icon {
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
+  }
+
+  .skeleton {
+    animation: none;
+    background-color: #2a2545;
+  }
+
+  .no-search-results {
+    color: #9c96be;
+  }
+}
+
+/* Dark mode: everything inside the list is white / gray, icons included */
+:host-context(html.dark) .options-container {
+  color: #f4f2ff;
+
+  .city-text,
+  .city-item * {
+    color: #f4f2ff !important;
+  }
+
+  img {
+    filter: brightness(0) invert(1);
+    opacity: 0.85;
+  }
+
+  .no-search-results {
+    color: #9c96be !important;
+  }
+}

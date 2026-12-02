@@ -40,6 +40,22 @@ export class FlightCardComponent {
     this.sharedService.showFlightDetails(airItinerary);
   }
 
+  isMobile(): boolean {
+    return this.sharedService.screenWidth <= 1000;
+  }
+
+  // mobile: tapping anywhere on the card opens the details (buttons and links keep their own action)
+  onCardClick(airItinerary: IAirItinerary, e: Event) {
+    if (!this.isMobile() || this.flightResultService.isBrandedFaresLoading) {
+      return;
+    }
+    const target = e.target as HTMLElement | null;
+    if (target?.closest('button, a, .footer-link')) {
+      return;
+    }
+    this.showFlightDetails(airItinerary, e);
+  }
+
   isCheapest(itinerary: IAirItinerary): boolean {
     const amount = Number(itinerary?.itinTotalFare?.amount);
     if (!Number.isFinite(amount)) {

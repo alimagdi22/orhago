@@ -1,7 +1,5 @@
 import { Component, inject, Input, OnDestroy, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
 import { AIR_ITINERARIES_DEFAULT, FlightResultService, IAirItinerary } from 'rp-travel-ui';
-import { fareFlightFromItinerary, fareFlightStorageKey } from '../../../../../fare-selection/fare-flight';
 import { IMainButton } from '../../../../../../../shared/models/flights/mainButton.model';
 import { SharedService } from '../../../../../../../shared/shared.service';
 import { Subscription } from 'rxjs';
@@ -16,7 +14,6 @@ export class PricePanalComponent implements OnInit, OnDestroy {
   @Input() airItinerary: IAirItinerary = AIR_ITINERARIES_DEFAULT;
   @Input({ required: true }) isRefundable = false;
   sharedService = inject(SharedService);
-  private router = inject(Router);
   subscription = new Subscription();
 
   flightResultService = inject(FlightResultService);
@@ -50,7 +47,8 @@ export class PricePanalComponent implements OnInit, OnDestroy {
     );
   }
 
-  onClickSelect() {
+  onClickSelect(e?: Event) {
+    e?.stopPropagation();
     this.isSelectedButtonLoading = true;
 
     this.flightResultService.getBrandedFares(
@@ -71,28 +69,7 @@ export class PricePanalComponent implements OnInit, OnDestroy {
   }
 
   private openFareSelection(): void {
-    const sid = this.flightResultService.searchID;
-    const sequenceNum = this.airItinerary.sequenceNum;
-    const providerKey = this.airItinerary.pKey ?? '';
-    const pcc = this.airItinerary.pcc?.toString() ?? '0';
-    const flight = fareFlightFromItinerary(this.airItinerary);
-
-    this.sharedService.selectedFlightItinerary = this.airItinerary;
-    this.sharedService.isBrandedFaresShowed = false;
-
-    if (flight && typeof sessionStorage !== 'undefined') {
-      sessionStorage.setItem(fareFlightStorageKey(sid, sequenceNum, providerKey, pcc), JSON.stringify(flight));
-    }
-
-    this.router.navigate(['/flight-fares'], {
-      queryParams: {
-        sid,
-        sequenceNum,
-        providerKey,
-        pcc,
-        returnUrl: this.router.url,
-      },
-    });
+    this.sharedService.openFareSelection(this.airItinerary);
   }
 
   private goToCheckout(): void {

@@ -121,3 +121,103 @@
   height: 50vh;
 }
 
+
+/* Dark mode */
+:host-context(html.dark) {
+  .form-control {
+    color: #f4f2ff;
+    background-color: #0f0d1c;
+    border-color: #3a3458;
+
+    &:focus {
+      color: #f4f2ff;
+      background-color: #0f0d1c;
+      border-color: #6d4ff8;
+      box-shadow: 0 0 0 0.2rem rgba(109, 79, 248, 0.25);
+    }
+
+    &::placeholder {
+      color: #646081;
+    }
+  }
+
+  hr {
+    border-color: #3a3458;
+    opacity: 1;
+  }
+
+  h4 {
+    color: #f4f2ff;
+  }
+
+  .error-message {
+    color: #ff8a80;
+  }
+
+  .airport-option-item {
+    border-bottom-color: #2a2545;
+
+    &:hover,
+    &:active {
+      background-color: #221566;
+    }
+  }
+
+  .airport-item {
+    color: #f4f2ff;
+
+    .airport-text {
+      color: #f4f2ff;
+    }
+
+    .badge {
+      background-color: #2a2545 !important;
+      color: #c9c4e4 !important;
+    }
+  }
+
+  .skeleton {
+    animation: none;
+    background-color: #2a2545;
+  }
+
+  .no-search-results {
+    color: #9c96be;
+  }
+}
+
+/* Dark mode: everything inside the list is white / gray, including highlighted text and icons */
+:host-context(html.dark) .options-container {
+  color: #f4f2ff;
+
+  h4,
+  .airport-text,
+  .fw-bold,
+  i,
+  ::ng-deep .airport-text *,
+  ::ng-deep [innerhtml] * {
+    color: #f4f2ff !important;
+  }
+
+  ::ng-deep .airport-text b,
+  ::ng-deep .airport-text strong,
+  ::ng-deep .airport-text mark,
+  ::ng-deep .airport-text span[style] {
+    color: #ffffff !important;
+    background: transparent !important;
+  }
+
+  img {
+    filter: brightness(0) invert(1);
+    opacity: 0.85;
+  }
+
+  .badge {
+    background-color: #2a2545 !important;
+    color: #c9c4e4 !important;
+  }
+
+  .no-search-results {
+    color: #9c96be;
+  }
+}

@@ -13,6 +13,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { HotelCheckoutService } from 'rp-hotels-ui';
 import { FlightDetailsAppComponent } from './components/flights/flight-details-app/flight-details-app.component';
+import { fareFlightFromItinerary, fareFlightStorageKey } from '../features/flights/fare-selection/fare-flight';
 
 @Injectable({
   providedIn: 'root',
@@ -159,17 +160,43 @@ export class SharedService {
       this.selectedFlightItinerary = airItinerary;
     }
 
-    if (this.flightResultService.currentSelectedBrands.length > 1) {
-      this.isBrandedFaresShowed = true;
-    } else {
-      this.onSelectFlight(airItinerary.sequenceNum, airItinerary.pcc, airItinerary.pKey);
-    }
-
     if (this.screenWidth >= 1200) {
       this.isFlightDetailsShowed = false;
     } else {
       this.dialog.closeAll();
     }
+
+    // same flow as the card's Select button: several brands -> fares page, otherwise straight to checkout
+    if ((this.flightResultService.currentSelectedBrands || []).length > 1) {
+      this.openFareSelection(airItinerary);
+    } else {
+      this.onSelectFlight(airItinerary.sequenceNum, airItinerary.pcc, airItinerary.pKey);
+    }
+  }
+
+  public openFareSelection(airItinerary: IAirItinerary): void {
+    const sid = this.flightResultService.searchID;
+    const sequenceNum = airItinerary.sequenceNum;
+    const providerKey = airItinerary.pKey ?? '';
+    const pcc = airItinerary.pcc?.toString() ?? '0';
+    const flight = fareFlightFromItinerary(airItinerary);
+
+    this.selectedFlightItinerary = airItinerary;
+    this.isBrandedFaresShowed = false;
+
+    if (flight && typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem(fareFlightStorageKey(sid, sequenceNum, providerKey, pcc), JSON.stringify(flight));
+    }
+
+    this.router.navigate(['/flight-fares'], {
+      queryParams: {
+        sid,
+        sequenceNum,
+        providerKey,
+        pcc,
+        returnUrl: this.router.url,
+      },
+    });
   }
 
   public hideBrandedFares() {

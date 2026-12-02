@@ -56,3 +56,64 @@
 ::ng-deep .calenderMobile_datepicker .ngb-dp-day.disabled {
   color: #808080 !important;
 }
+
+/* Dark mode */
+:host-context(html.dark) {
+  ::ng-deep .calenderMobile_datepicker {
+    ngb-datepicker {
+      background-color: #17142a;
+      border-color: #2a2545;
+    }
+
+    .ngb-dp-header,
+    .ngb-dp-month-name,
+    .ngb-dp-weekdays,
+    .ngb-dp-week {
+      background-color: #17142a !important;
+      color: #f4f2ff;
+    }
+
+    .ngb-dp-header {
+      border-bottom: 1px solid #2a2545;
+    }
+
+    .ngb-dp-weekdays {
+      border-bottom: 1px solid #2a2545;
+    }
+
+    .ngb-dp-weekday {
+      color: #9c96be;
+    }
+
+    .ngb-dp-arrow-btn,
+    .ngb-dp-navigation-chevron {
+      color: #f4f2ff;
+    }
+
+    .ngb-dp-navigation-select select {
+      background-color: #17142a;
+      color: #f4f2ff;
+      border-color: #3a3458;
+    }
+
+    .ngb-dp-day.disabled {
+      color: #646081 !important;
+    }
+  }
+
+  .custom-day.range {
+    background-color: rgba(184, 169, 255, 0.22);
+    color: #f4f2ff;
+  }
+
+  // selected day: mauve with a dark number
+  .custom-day.focused {
+    background-color: #b8a9ff;
+    color: #1a191e;
+  }
+
+  .custom-day:hover {
+    background-color: #6d4ff8;
+    color: #ffffff;
+  }
+}

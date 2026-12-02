@@ -11,7 +11,7 @@
       class="calendar-view"
       [displayMonths]="2"
       navigation="arrows"
-      outsideDays="visible"
+      outsideDays="hidden"
       [minDate]="todayNgb"
       [maxDate]="maxDateNgb"
       [startDate]="checkInNgb"
@@ -26,7 +26,7 @@
       class="calendar-view"
       [displayMonths]="2"
       navigation="arrows"
-      outsideDays="visible"
+      outsideDays="hidden"
       [minDate]="minCheckoutDateNgb"
       [maxDate]="maxDateNgb"
       [startDate]="checkOutNgb"
@@ -39,10 +39,10 @@
 
 <ng-template #dayTemplate let-date="date" let-currentMonth="currentMonth" let-selected="selected">
   <div class="custom-day"
-       [class.selected]="isSelectedDate(date)"
-       [class.in-range]="isInRange(date)"
-       [class.check-in]="isCheckInDate(date)"
-       [class.check-out]="isCheckOutDate(date)"
+       [class.selected]="date.month === currentMonth && isSelectedDate(date)"
+       [class.in-range]="date.month === currentMonth && isInRange(date)"
+       [class.check-in]="date.month === currentMonth && isCheckInDate(date)"
+       [class.check-out]="date.month === currentMonth && isCheckOutDate(date)"
        [class.outside]="date.month !== currentMonth">
     {{ date.day }}
   </div>

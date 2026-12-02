@@ -169,3 +169,66 @@ mat-expansion-panel-body{
   margin-top: 20px;
   padding: 0 14px !important;
 }
+/* Dark mode: all text white */
+:host-context(html.dark) {
+  .container {
+    color: #ffffff;
+  }
+
+  .title,
+  .main-title,
+  .sub-title,
+  h1,
+  h2,
+  h3,
+  p,
+  // section content comes from the CMS and can carry its own inline colours
+  ::ng-deep .info-container *:not(a) {
+    color: #ffffff !important;
+  }
+
+  .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #ffffff;
+    --bs-table-border-color: #3a3458;
+    color: #ffffff;
+
+    th,
+    td {
+      background-color: transparent;
+      color: #ffffff;
+      border-color: #3a3458;
+    }
+
+    th {
+      background-color: #17142a;
+    }
+  }
+
+  .info-container a {
+    color: #b8a9ff !important;
+  }
+
+  .custom-border {
+    border-color: #3a3458;
+  }
+
+  mat-expansion-panel {
+    --mat-expansion-container-background-color: #17142a;
+    --mat-expansion-container-text-color: #ffffff;
+    --mat-expansion-header-text-color: #ffffff;
+    --mat-expansion-header-indicator-color: #ffffff;
+    background-color: #17142a;
+    color: #ffffff;
+
+    hr {
+      border-color: #3a3458;
+      opacity: 1;
+    }
+  }
+
+  ::ng-deep mat-expansion-panel .mat-expansion-panel-header-title,
+  ::ng-deep mat-expansion-panel .mat-expansion-indicator::after {
+    color: #ffffff !important;
+  }
+}

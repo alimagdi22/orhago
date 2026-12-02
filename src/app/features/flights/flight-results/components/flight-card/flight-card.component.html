@@ -1,5 +1,7 @@
 @for (itinerary of airItineraries | slice: 0 : (showMoreFlights ? airItineraries.length : 1); track $index) {
-  <div class="card" @flightAnimation>
+  <div class="card" @flightAnimation
+       [class.card--tappable]="isMobile()"
+       (click)="onCardClick(itinerary, $event)">
     <div class="card-main-content">
       <div class="legs-section">
         @for (flight of itinerary.allJourney.flights; track $index; let legIdx = $index) {
