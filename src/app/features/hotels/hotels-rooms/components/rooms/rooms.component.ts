@@ -6,6 +6,7 @@ import { AmenitiesComponent } from './amenities/amenities.component';
 import { CancellationPolicyComponent } from '../cancellation-policy/cancellation-policy.component';
 import { TranslateService } from '@ngx-translate/core';
 import { SharedService } from '../../../../../shared/shared.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   standalone: false,
@@ -38,10 +39,12 @@ export class RoomsComponent implements OnInit {
   private hotelRoomsService = inject(HotelRoomsService);
   private hotelSearchService = inject(HotelSearchService);
   private dialog = inject(MatDialog);
+  private route = inject(ActivatedRoute);
   private translateService = inject(TranslateService);
 
   ngOnInit() {
     const guests = this.hotelSearchService.HotelSearchForm.get('guestInfo')?.value as {adult: number, child: number}[];
+console.log(this.currency);
 
     if(guests) {
       let guestsNumber = 0;
@@ -79,36 +82,22 @@ export class RoomsComponent implements OnInit {
     });
   }
 
-  getCancellationRules(targetRoom: any): any[] | null {
-    if (!targetRoom) return null;
-    const rules =
-      targetRoom.cancellationRules ||
-      targetRoom.CancellationRules ||
-      targetRoom.CancelPolicies ||
-      targetRoom.cancelPolicies ||
-      targetRoom.CancellationPolicies ||
-      targetRoom.cancellationPolicies ||
-      targetRoom.CancellationPolicyDtos ||
-      targetRoom.cancellationPolicyDtos ||
-      (this.package as any)?.CancellationRules ||
-      (this.package as any)?.cancellationRules ||
-      (this.package as any)?.CancelPolicies;
+  /** Opens the cancellation popup and loads the policy of this room from the cancel policy API */
+  openCancellationModal(targetRoom: room): void {
+    const { searchId, hotelId, providerId } = this.route.snapshot.queryParams;
 
-    if (rules && rules.length) {
-      return rules;
-    }
+    // Clear the previous room's policy so it is never shown while the new one loads
+    this.hotelRoomsService.cancelPolicy = [];
+    this.hotelRoomsService.getCancelPolicy(
+      searchId,
+      hotelId,
+      targetRoom.RoomIndex,
+      this.package.PackageKey,
+      providerId
+    );
 
-    if (targetRoom.IsRefundable) {
-      return [{ Cost: 0, Price: 0, Curency: this.currency }];
-    }
-
-    return null;
-  }
-
-  openCancellationModal(rules: any[]): void {
-    if (!rules || !rules.length) return;
     this.dialog.open(CancellationPolicyComponent, {
-      data: rules,
+      data: { fromApi: true },
       width: '90%',
       maxWidth: '600px',
       autoFocus: false,

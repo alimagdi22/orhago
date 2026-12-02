@@ -30,7 +30,6 @@ export class LocationInputComponent implements OnInit, OnDestroy {
   fb = inject(FormBuilder);
 
   searchForm: FormGroup = new FormGroup({ location: new FormControl() });
-  fixedNationality = 'EG';
   currentLang = this.translate.currentLang;
   showValidationErrors = false;
   selectedCity: hotelCities | null = null;

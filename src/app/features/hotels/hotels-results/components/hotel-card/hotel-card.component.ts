@@ -35,7 +35,7 @@ export class HotelCardComponent {
     let hotelId = this.hotel.hotelCode;
     let searchId = this.hotelResultsService.searchID;
     let providerId = this.hotel.providerID;
-    let currency = this.hotel.costCurrency;
+    let currency = this.hotel.sellCurrency;
     let nightsNum = this.hotelResultsService.nightsNumber;
 
     this.sharedService.router.navigate(['hotels-rooms'], {

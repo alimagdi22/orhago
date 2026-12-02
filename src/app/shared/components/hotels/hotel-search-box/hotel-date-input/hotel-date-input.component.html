@@ -1,9 +1,9 @@
-<div class="date-group" #dateGroupRef>
+<!-- Single menu trigger for both fields: two triggers on the same menu close each other and reset the calendar to check-in -->
+<div class="date-group" #dateGroupRef [matMenuTriggerFor]="isMobile() ? null : dateMenu">
   <!-- Check-in Date -->
   <div class="form-group checkin-group"
        [class.invalid]="checkInInvalid"
        [ngStyle]="currentLang === 'en' ? {'border-radius': '10px 0 0 10px'} : {'border-radius': '0 10px 10px 0'}"
-       [matMenuTriggerFor]="isMobile() ? null : dateMenu"
        (click)="openDatePicker('checkIn', $event)">
     <label for="checkIn" [ngStyle]="currentLang === 'en'?{'margin-left':'5px'}:{'margin-right':'5px'}">
       {{ 'searchBox.checkIn' | translate }}
@@ -20,7 +20,6 @@
   <div class="form-group checkout-group"
        [class.invalid]="checkOutInvalid"
        [ngStyle]="currentLang === 'en' ? {'border-radius': '0 10px 10px 0'} : {'border-radius': '10px 0 0 10px'}"
-       [matMenuTriggerFor]="isMobile() ? null : dateMenu"
        (click)="openDatePicker('checkOut', $event)">
     <label for="checkOut" [ngStyle]="currentLang === 'en'?{'margin-left':'5px'}:{'margin-right':'5px'}">
       {{ 'searchBox.checkOut' | translate }}
@@ -34,7 +33,9 @@
   </div>
 </div>
 
-<mat-menu #dateMenu="matMenu" class="calenderMenu" (closed)="onMenuClosed()" (click)="$event.stopPropagation()">
+<mat-menu #dateMenu="matMenu" class="calenderMenu" (closed)="onMenuClosed()">
+  <!-- mat-menu closes on any click that reaches its panel, so stop clicks here; the menu is closed in code after check-out is picked -->
+  <div class="calendar-menu-content" (click)="$event.stopPropagation()">
   <div class="date-summary">
     <div class="date-summary__departing">
       <p class="date-summary__departing__title">{{ 'searchBox.checkIn' | translate }}</p>
@@ -91,4 +92,5 @@
       {{ date.day }}
     </span>
   </ng-template>
+  </div>
 </mat-menu>

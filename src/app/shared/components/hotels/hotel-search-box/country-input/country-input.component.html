@@ -1,0 +1,42 @@
+<div class="form-group country-group"
+     [formGroup]="searchForm"
+     [class.invalid]="countryInvalid">
+
+  @if (countryControl?.value) {
+    <button type="button" class="btn-close btn-close-white"
+            [attr.aria-label]="'searchBox.close' | translate"
+            (click)="clearInput($event)"
+            [ngStyle]="currentLang==='ar'?{'left':'2%','right':'90%'}:{}">
+      <span>&times;</span>
+    </button>
+  }
+
+  <label for="country"
+         [ngStyle]="currentLang === 'en'?{'margin-left':'5px'}:{'margin-right':'5px'}">
+    {{ 'searchBox.country' | translate }}
+  </label>
+
+  <mat-form-field appearance="outline" class="country-input">
+    <input
+      type="text"
+      id="country"
+      matInput
+      formControlName="country"
+      [placeholder]="'searchBox.selectCountry' | translate"
+      [matAutocomplete]="countryAuto"
+      autocomplete="off"
+      (input)="onCountryInput()"
+      (blur)="showValidationErrors = true"
+    >
+
+    <mat-autocomplete #countryAuto="matAutocomplete"
+                      (optionSelected)="onCountrySelected($event)"
+                      [displayWith]="displayCountry">
+      @for (country of filteredCountries; track country.pseudoCountryCode) {
+        <mat-option [value]="country">
+          {{ country.countryName }}
+        </mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+</div>

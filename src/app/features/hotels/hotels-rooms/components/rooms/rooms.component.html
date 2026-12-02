@@ -46,11 +46,9 @@
                 </p>
             }
 
-            @if (getCancellationRules(room); as rules) {
-                <p class="tag blue cursor-pointer" (click)="openCancellationModal(rules)" style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
-                    <span class="text-decoration-underline">{{ ("hotelRooms.Cancellation Policy" | translate) }}</span>
-                </p>
-            }
+            <p class="tag blue cursor-pointer" (click)="openCancellationModal(room)" style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+                <span class="text-decoration-underline">{{ ("hotelRooms.Cancellation Policy" | translate) }}</span>
+            </p>
             <div>
                 <p>{{ currency | exchange: 'code' | currencyLabel }} <span class="price">{{ room.TotalSellPrice | exchange: 'value' | number: '1.0-2' | arabicNumber }}</span></p>
                 <p>{{ ("hotelCheckout.Includes" | translate) }} {{ room.Paxs || (room.Adult + room.Child) }} {{ ("hotelCheckout.guests" | translate) }}</p>
