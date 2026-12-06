@@ -1,8 +1,8 @@
 <div class="mobile-guest-selector">
-  <header>
-    <span>{{ 'searchBox.Location' | translate }}</span>
-    <button (click)="closeDialog()">{{ 'searchBox.close' | translate }}</button>
-  </header>
+  <app-input-header
+    [headerTitle]="'searchBox.guestsRooms' | translate"
+    (onClickClose)="closeDialog()"
+  />
 
   <div class="configuration-panel">
     <div class="summary-display">

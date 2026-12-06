@@ -722,3 +722,17 @@ html.dark ngb-datepicker {
     color: #ffffff !important;
   }
 }
+
+/* Browser autofill paints inputs light blue/white; keep them dark in dark mode */
+html.dark input:-webkit-autofill,
+html.dark input:-webkit-autofill:hover,
+html.dark input:-webkit-autofill:focus,
+html.dark input:-webkit-autofill:active,
+html.dark textarea:-webkit-autofill,
+html.dark select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #0a0814 inset !important;
+  box-shadow: 0 0 0 1000px #0a0814 inset !important;
+  -webkit-text-fill-color: #f4f2ff !important;
+  caret-color: #f4f2ff;
+  transition: background-color 9999s ease-out 0s;
+}

@@ -3,10 +3,16 @@
   overflow-anchor: none;
 }
 
+:host {
+  display: block;
+  width: 100%;
+}
+
 .payment-card-container {
   position: relative;
+  width: 100%;
+  box-sizing: border-box;
   scroll-margin-top: 88px;
-  margin-top: 24px;
   padding: 24px;
   background: #ffffff;
   border: 1px solid #e0deec;
@@ -433,6 +439,18 @@
   .amount-box {
     background: #0a0814;
     color: #f4f2ff;
+  }
+
+  // prices and currencies
+  .amount-line,
+  .amount-line span,
+  .amount-value,
+  .amount-value span {
+    color: #ffffff;
+  }
+
+  .amount-total {
+    border-top-color: #2a2545;
   }
 
   .payment-btn {

@@ -582,11 +582,15 @@
     }
 
     @if (sharedService.checkoutSteps >= 2) {
+      <!-- mobile only: the price breakdown is hidden on the payment step, so Previous sits above the payment card -->
+      @if (flowStep >= 2) {
+        <button type="button" class="trip-summary__back payment-back" (click)="previousStep()">{{ 'checkout.previous' | translate }}</button>
+      }
       <app-payment-method [brandedFareId]="sharedService.selectedBrandFareId || brandedFareId" />
     }
     </div>
 
-    <aside class="trip-summary">
+    <aside class="trip-summary" [class.trip-summary--payment]="flowStep >= 2">
       <h2>{{ 'checkout.yourTrip' | translate }}</h2>
       @if (selectedItinerary) {
         <div class="trip-summary__route">
