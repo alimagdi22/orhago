@@ -14,7 +14,6 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./flight-search-box.component.scss'],
 })
 export class FlightSearchBoxComponent implements OnInit {
-  @Input() airlineLogo?: string;
   public flightSearchService = inject(FlightSearchService);
   private flightResultService = inject(FlightResultService);
   private router = inject(Router);
@@ -27,8 +26,6 @@ export class FlightSearchBoxComponent implements OnInit {
   @ViewChild(FlightSearchInputsComponent) flightSearchInputs?: FlightSearchInputsComponent;
 
   ngOnInit(): void {
-    console.log(this.airlineLogo);
-    
     let form: any = null;
     let flightType: string | null = null;
 

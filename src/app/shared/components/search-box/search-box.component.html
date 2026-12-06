@@ -1,10 +1,17 @@
-<div class="search-box-wrapper">
+<div class="search-box-wrapper" [class.has-airline-logo]="airlineLogo">
+  @if (airlineLogo && (isFlightResults || (!isHotelResults && tabIndex === 0))) {
+    <!-- airline page: logo pinned to the search box's end corner (right in English, left in Arabic) -->
+    <div class="airline-logo">
+      <img [src]="airlineLogo" alt="airline logo" />
+    </div>
+  }
+
   @if (!isFlightResults && !isHotelResults) {
     <app-search-box-header (tabChanged)="onTabChanged($event)" />
   }
 
   @if (isFlightResults || (!isHotelResults && tabIndex === 0)) {
-    <app-flight-search-box [airlineLogo]="airlineLogo" />
+    <app-flight-search-box />
   } @else if (isHotelResults || tabIndex === 1) {
     <app-hotel-search-box />
   } @else {

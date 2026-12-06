@@ -5,35 +5,6 @@ form {
   overflow: visible;
 }
 
-.airline-logo{
-  position: absolute;
-  right: 7%;
-
-  @media (max-width:768px) {
-    position: relative;
-    display: none;
-  }
-
-  &.ar{
-    right: auto !important;
-    left: 7%;
-  }
-}
-
-.logo-container{
-  @media (max-width:768px) {
-    display: flex !important;
-  }
-}
-
-.airline-logo img{
-  width: 150px;
-  height: auto;
-  max-height: 75px;
-  object-fit: contain;
-  margin-top: -7px;
-}
-
 .flight-fields {
   margin: 0;
 }
