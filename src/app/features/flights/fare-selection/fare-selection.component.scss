@@ -152,10 +152,15 @@
 }
 
 .fare-heading {
+  scroll-margin-top: 16px;
   display: flex;
   flex-direction: column;
   gap: 4px;
   padding-top: 8px;
+
+  @media (min-width: 1200px) {
+    scroll-margin-top: 96px; // the desktop navbar is fixed
+  }
 
   h1 {
     margin: 0;

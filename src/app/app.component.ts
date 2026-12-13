@@ -5,7 +5,8 @@ import { HttpClient } from '@angular/common/http';
 import { AuthService, EnvironmentService, HomePageService, LOGIN_STATUS, UserProfileService } from 'rp-travel-ui';
 import { EnvironmentService as HotelEnvironmentService } from 'rp-hotels-ui';
 import { TranslateService } from '@ngx-translate/core';
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, PlatformLocation } from '@angular/common';
+import { isArabicPath } from './core/i18n-url';
 import { ToastrService } from 'ngx-toastr';
 import { MostSearchedFlightsService } from './features/home/components/flight-deals/most-searched-flights.service';
 import { EnvironmentService as hotelsEnvironment2 } from 'rp-hotels-ui';
@@ -46,6 +47,7 @@ export class AppComponent implements OnInit {
   platformId = inject(PLATFORM_ID);
   isBrowser = isPlatformBrowser(this.platformId);
   ngZone = inject(NgZone);
+  private platformLocation = inject(PlatformLocation);
 
   http = inject(HttpClient);
   constructor(@Inject(DOCUMENT) private document: Document) {
@@ -157,13 +159,21 @@ export class AppComponent implements OnInit {
     // };
 
     const currentLang = typeof localStorage !== 'undefined' && typeof window !== 'undefined' ? localStorage.getItem('lang') : null;
-    const activeLang = String(currentLang || 'en').toLowerCase().startsWith('ar') ? 'ar' : 'en';
+    // /ar/... is always Arabic (also on the server); other URLs follow the saved choice as before
+    const isArabicUrl = isArabicPath(this.platformLocation.pathname);
+    const activeLang = isArabicUrl || String(currentLang || 'en').toLowerCase().startsWith('ar') ? 'ar' : 'en';
 
     this.translate.use(activeLang);
-    if (typeof localStorage !== 'undefined' && typeof window !== 'undefined' && !currentLang) {
-      localStorage.setItem('lang', 'en');
+    if (typeof localStorage !== 'undefined' && typeof window !== 'undefined') {
+      if (isArabicUrl) {
+        // remembered so the payment gateway's return to /paymentresult also opens in Arabic
+        localStorage.setItem('lang', 'ar');
+      } else if (!currentLang) {
+        localStorage.setItem('lang', 'en');
+      }
     }
 
+    this.document.documentElement.lang = activeLang;
     this.document.dir = activeLang === 'ar' ? 'rtl' : 'ltr';
     if (activeLang === 'ar') {
       this.renderer.addClass(this.document.body, 'ar');

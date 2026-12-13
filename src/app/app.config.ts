@@ -7,7 +7,8 @@ import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 import { provideAuth, getAuth } from '@angular/fire/auth';
 import { environment } from './env/environment';
 import localeAr from '@angular/common/locales/ar-EG';
-import { registerLocaleData, DatePipe } from '@angular/common';
+import { APP_BASE_HREF, PlatformLocation, registerLocaleData, DatePipe } from '@angular/common';
+import { routerBaseHref } from './core/i18n-url';
 
 import {
   HTTP_INTERCEPTORS,
@@ -51,6 +52,12 @@ export const appConfig: ApplicationConfig = {
         deps: [HttpClient],
       },
     }),
+    // Arabic pages live under /ar; the routes themselves are the same in both languages
+    {
+      provide: APP_BASE_HREF,
+      useFactory: (location: PlatformLocation) => routerBaseHref(location.pathname),
+      deps: [PlatformLocation],
+    },
     provideRouter(routes),
     importProvidersFrom([
       ToastrModule.forRoot(),

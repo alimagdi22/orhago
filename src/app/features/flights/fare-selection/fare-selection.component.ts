@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Component, ElementRef, HostListener, inject, OnDestroy, OnInit, PLATFORM_ID, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, inject, OnDestroy, OnInit, PLATFORM_ID, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Brand, FlightResultService, HomePageService, IAirItinerary } from 'rp-travel-ui';
@@ -13,7 +13,7 @@ import { FareFlightView, fareFlightFromItinerary, fareFlightStorageKey } from '.
   templateUrl: './fare-selection.component.html',
   styleUrl: './fare-selection.component.scss',
 })
-export class FareSelectionComponent implements OnInit, OnDestroy {
+export class FareSelectionComponent implements OnInit, AfterViewInit, OnDestroy {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private platformId = inject(PLATFORM_ID);
@@ -26,6 +26,8 @@ export class FareSelectionComponent implements OnInit, OnDestroy {
   translate = inject(TranslateService);
 
   @ViewChild('fareTrack') fareTrack?: ElementRef<HTMLElement>;
+  @ViewChild('fareHeading') private fareHeading?: ElementRef<HTMLElement>;
+  private headingScrollTimer?: ReturnType<typeof setTimeout>;
 
   brands: Brand[] = [];
   flight: FareFlightView | null = null;
@@ -55,6 +57,8 @@ export class FareSelectionComponent implements OnInit, OnDestroy {
           }
           this.waitingForApi = false;
           this.applyBrands(this.flightResultService.currentSelectedBrands || []);
+          // the page was too short to reach the heading while loading; finish the scroll now
+          if (this.isBrowser) this.scrollToHeading(true);
         },
         error: () => {
           if (!this.waitingForApi) {
@@ -83,7 +87,30 @@ export class FareSelectionComponent implements OnInit, OnDestroy {
     );
   }
 
+  ngAfterViewInit(): void {
+    if (this.isBrowser) this.scrollToHeading();
+  }
+
+  // A dialog that is still closing (mobile flight details) restores the old scroll position when
+  // it unlocks the page, so wait for it before scrolling.
+  private scrollToHeading(onlyDown = false): void {
+    if (this.headingScrollTimer) return; // one is already on its way
+    this.headingScrollTimer = setTimeout(() => {
+      this.headingScrollTimer = undefined;
+      if (document.documentElement.classList.contains('cdk-global-scrollblock')) {
+        this.scrollToHeading(onlyDown);
+        return;
+      }
+      const heading = this.fareHeading?.nativeElement;
+      if (!heading) return;
+      const offset = parseFloat(getComputedStyle(heading).scrollMarginTop) || 0;
+      if (onlyDown && heading.getBoundingClientRect().top <= offset) return;
+      heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+
   ngOnDestroy(): void {
+    clearTimeout(this.headingScrollTimer);
     this.subscription.unsubscribe();
   }
 

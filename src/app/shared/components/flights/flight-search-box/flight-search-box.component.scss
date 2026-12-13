@@ -44,7 +44,7 @@ form {
 }
 
 ::ng-deep .radio-buttons .mat-mdc-radio-checked .mdc-label {
-  color: white !important;
+  color: #5029f4 !important;
 }
 
 ::ng-deep .radio-buttons {
@@ -107,25 +107,24 @@ form {
   }
 }
 
-@media (max-width: 1100px) {
-  :host-context(html.dark) ::ng-deep .radio-buttons .mdc-label {
-    color: #c9c4e4 !important;
-  }
+// dark at every width, like the search panel behind it
+:host-context(html.dark) ::ng-deep .radio-buttons .mdc-label {
+  color: #c9c4e4 !important;
+}
 
-  :host-context(html.dark) ::ng-deep .radio-buttons .mat-mdc-radio-checked .mdc-label {
-    color: #f4f2ff !important;
-  }
+:host-context(html.dark) ::ng-deep .radio-buttons .mat-mdc-radio-checked .mdc-label {
+  color: #ffffff !important;
+}
 
-  :host-context(html.dark) ::ng-deep .radio-buttons .mdc-radio__outer-circle {
-    border-color: #524a78 !important;
-  }
+:host-context(html.dark) ::ng-deep .radio-buttons .mdc-radio__outer-circle {
+  border-color: #524a78 !important;
+}
 
-  :host-context(html.dark) ::ng-deep .radio-buttons .mdc-radio--checked .mdc-radio__outer-circle,
-  :host-context(html.dark) ::ng-deep .radio-buttons .mdc-radio--checked .mdc-radio__inner-circle {
-    border-color: #6d4ff8 !important;
-  }
+:host-context(html.dark) ::ng-deep .radio-buttons .mdc-radio--checked .mdc-radio__outer-circle,
+:host-context(html.dark) ::ng-deep .radio-buttons .mdc-radio--checked .mdc-radio__inner-circle {
+  border-color: #6d4ff8 !important;
+}
 
-  :host-context(html.dark) ::ng-deep .radio-buttons .mdc-radio__inner-circle {
-    background-color: #6d4ff8 !important;
-  }
+:host-context(html.dark) ::ng-deep .radio-buttons .mdc-radio__inner-circle {
+  background-color: #6d4ff8 !important;
 }

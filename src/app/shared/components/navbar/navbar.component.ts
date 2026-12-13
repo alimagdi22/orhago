@@ -1,4 +1,4 @@
-import { Component, HostListener, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { Component, HostListener, inject, Injector, OnInit, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -6,14 +6,17 @@ import {
   AuthService,
   currencyModel,
   FlightResultService,
+  FlightSearchService,
   HomePageService,
   RESET_PASSWORD_STATUS,
   TripsService,
   UserProfileService,
 } from 'rp-travel-ui';
+import { HotelSearchService } from 'rp-hotels-ui';
 import { Subscription } from 'rxjs';
 import { SharedService } from '../../shared.service';
 import { ThemeService } from '../../theme.service';
+import { pathForLang, searchUrlForLang } from '../../../core/i18n-url';
 
 @Component({
   standalone: false,
@@ -31,6 +34,7 @@ export class NavbarComponent implements OnInit {
   authService = inject(AuthService);
   userProfileService = inject(UserProfileService);
   tripsService = inject(TripsService);
+  private injector = inject(Injector);
   private platformId = inject(PLATFORM_ID);
   private isBrowser = isPlatformBrowser(this.platformId);
   theme = inject(ThemeService);
@@ -126,7 +130,31 @@ export class NavbarComponent implements OnInit {
     if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
       localStorage.setItem('lang', lang);
     }
-    location.reload();
+
+    // same page in the other language: /hotels <-> /ar/hotels
+    const { pathname, hash } = window.location;
+    let { search } = window.location;
+    const newId = {
+      flight: () => this.injector.get(FlightSearchService).id(),
+      hotel: () => this.injector.get(HotelSearchService).id(),
+    };
+    // on results pages the search itself also runs again in the new language
+    const target = searchUrlForLang(pathForLang(pathname, lang), lang, newId);
+
+    // the fares page remembers the results page it came from ("change flight")
+    const params = new URLSearchParams(search);
+    const returnUrl = params.get('returnUrl');
+    const newReturnUrl = returnUrl && searchUrlForLang(returnUrl, lang, newId);
+    if (newReturnUrl && newReturnUrl !== returnUrl) {
+      params.set('returnUrl', newReturnUrl);
+      search = `?${params}`;
+    }
+
+    if (target === pathname) {
+      window.location.reload();
+    } else {
+      window.location.assign(target + search + hash);
+    }
   }
 
   onClickSignIn() {

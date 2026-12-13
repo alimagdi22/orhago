@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://orhas.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orhas.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orhas.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orhas.com/"/>
+  </url>
+  <url>
+    <loc>https://orhas.com/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orhas.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orhas.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orhas.com/"/>
+  </url>
+  <url>
+    <loc>https://orhas.com/hotels</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orhas.com/hotels"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orhas.com/ar/hotels"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orhas.com/hotels"/>
+  </url>
+  <url>
+    <loc>https://orhas.com/ar/hotels</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orhas.com/hotels"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orhas.com/ar/hotels"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orhas.com/hotels"/>
+  </url>
+  <url>
+    <loc>https://orhas.com/about-us</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orhas.com/about-us"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orhas.com/ar/about-us"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orhas.com/about-us"/>
+  </url>
+  <url>
+    <loc>https://orhas.com/ar/about-us</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orhas.com/about-us"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orhas.com/ar/about-us"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orhas.com/about-us"/>
+  </url>
+  <url>
+    <loc>https://orhas.com/contact-us</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orhas.com/contact-us"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orhas.com/ar/contact-us"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orhas.com/contact-us"/>
+  </url>
+  <url>
+    <loc>https://orhas.com/ar/contact-us</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orhas.com/contact-us"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orhas.com/ar/contact-us"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orhas.com/contact-us"/>
+  </url>
+  <url>
+    <loc>https://orhas.com/privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orhas.com/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orhas.com/ar/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orhas.com/privacy-policy"/>
+  </url>
+  <url>
+    <loc>https://orhas.com/ar/privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orhas.com/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orhas.com/ar/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orhas.com/privacy-policy"/>
+  </url>
+  <url>
+    <loc>https://orhas.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orhas.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orhas.com/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orhas.com/terms"/>
+  </url>
+  <url>
+    <loc>https://orhas.com/ar/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orhas.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orhas.com/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orhas.com/terms"/>
+  </url>
+</urlset>

@@ -673,6 +673,49 @@ $custom-theme: mat.m2-define-light-theme(
   }
 }
 
+/* ===== Travellers & class menu in dark mode (desktop) ===== */
+// The menu opens in an overlay outside its component, so these rules have to be global
+html.dark .cabin-menu.mat-mdc-menu-panel {
+  background-color: #1e1a4f;
+  border: 1px solid #322c6e;
+  color: #f4f2ff;
+
+  hr {
+    border-color: #423b80;
+    opacity: 1;
+  }
+
+  .cabin-menu__guests__list__item__btns__left {
+    background-color: transparent;
+    border-color: #524a78;
+    color: #f4f2ff;
+  }
+
+  .cabin-menu__guests__list__item__btns__right {
+    background-color: #6d4ff8;
+    border-color: #6d4ff8;
+    color: #ffffff;
+  }
+
+  .cabin-menu__options__list__item {
+    border-color: #423b80;
+    color: #f4f2ff;
+
+    &.active,
+    &:hover {
+      background-color: #221566;
+      border-color: #6d4ff8;
+      color: #ffffff;
+    }
+  }
+
+  // the button colour is set inline by app-main-button
+  .cabin-menu__button .gradient-button {
+    background: #6d4ff8 !important;
+    color: #ffffff !important;
+  }
+}
+
 /* ===== Datepickers in dark mode (desktop menu + mobile popups) ===== */
 html.dark .calenderMenu.mat-mdc-menu-panel,
 html.dark .calenderMenu .mat-mdc-menu-content {

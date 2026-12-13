@@ -2,7 +2,9 @@ import { Injectable, inject } from '@angular/core';
 import { Title, Meta } from '@angular/platform-browser';
 import { Router, NavigationEnd, ActivatedRouteSnapshot } from '@angular/router';
 import { filter } from 'rxjs/operators';
-import { SEO_METADATA } from '../constants/seo-metadata.config';
+import { DOCUMENT, PlatformLocation } from '@angular/common';
+import { SEO_METADATA, SEO_METADATA_AR } from '../constants/seo-metadata.config';
+import { isArabicPath, pathForLang, SITE_ORIGIN } from '../i18n-url';
 
 export interface SeoConfig {
   title?: string;
@@ -27,6 +29,8 @@ export class SeoService {
   private titleService = inject(Title);
   private metaService = inject(Meta);
   private router = inject(Router);
+  private document = inject(DOCUMENT);
+  private platformLocation = inject(PlatformLocation);
 
   private defaultSeo: SeoConfig = {
     title: 'orhas - Search & Book Flights and Hotels Worldwide',
@@ -67,6 +71,8 @@ export class SeoService {
       urlSeo = SEO_METADATA['privacyPolicy'] || {};
     } else if (url.includes('/flight-results')) {
       urlSeo = SEO_METADATA['flightResults'] || {};
+    } else if (url.includes('/flight-fares')) {
+      urlSeo = { robots: 'noindex, follow' }; // booking step, not a landing page
     } else if (url.includes('/flight-checkout')) {
       urlSeo = SEO_METADATA['flightCheckout'] || {};
     } else if (url.includes('/user-management')) {
@@ -92,8 +98,36 @@ export class SeoService {
       route = route.firstChild;
     }
 
+    if (isArabicPath(this.platformLocation.pathname)) {
+      const key = Object.keys(SEO_METADATA).find((name) => SEO_METADATA[name] === urlSeo);
+      urlSeo = { ...urlSeo, ...(key ? SEO_METADATA_AR[key] : {}) };
+    }
+
     const mergedSeo: SeoConfig = { ...this.defaultSeo, ...urlSeo, ...routeSeo };
     this.updateSeo(mergedSeo);
+    this.updateLanguageLinks(url || '/', !mergedSeo.robots?.includes('noindex'));
+  }
+
+  /** canonical + hreflang: tells search engines where the English and Arabic versions live */
+  private updateLanguageLinks(path: string, indexable: boolean): void {
+    const head = this.document.head;
+    head.querySelectorAll('link[data-lang-link]').forEach((link) => link.remove());
+    if (!indexable) return;
+
+    const en = SITE_ORIGIN + pathForLang(path, 'en');
+    const ar = SITE_ORIGIN + pathForLang(path, 'ar');
+    const add = (rel: string, href: string, hreflang?: string) => {
+      const link = this.document.createElement('link');
+      link.setAttribute('rel', rel);
+      if (hreflang) link.setAttribute('hreflang', hreflang);
+      link.setAttribute('href', href);
+      link.setAttribute('data-lang-link', '');
+      head.appendChild(link);
+    };
+    add('canonical', isArabicPath(this.platformLocation.pathname) ? ar : en);
+    add('alternate', en, 'en');
+    add('alternate', ar, 'ar');
+    add('alternate', en, 'x-default');
   }
 
   public updateAirlineSeo(routeSlug: string, lang: string = 'en'): void {

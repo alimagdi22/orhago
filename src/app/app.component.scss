@@ -24,7 +24,9 @@
   width: 60%;
 }
 
-
+::ng-deep .mat-mdc-slider {
+  margin: auto !important;
+}
 
 @media (max-width : 768px){
   .custom_modal{
