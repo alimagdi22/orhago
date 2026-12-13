@@ -105,7 +105,7 @@ header {
   }
 
   .ngb-dp-day.selected {
-    background-color: #1a191e !important;
+    background-color: #5029f4 !important;
     color: white;
     border-radius: 4px;
   }
@@ -144,7 +144,7 @@ header {
   transition: all 0.2s;
 
   &.selected {
-    background-color: #1a191e !important;
+    background-color: #5029f4 !important;
     color: white;
   }
 
@@ -195,20 +195,20 @@ header {
   }
 
   ::ng-deep .calendar-view {
-    background-color: #17142a;
-    border-color: #2a2545;
+    background-color: #1e1a4f;
+    border-color: #322c6e;
 
     .ngb-dp-header,
     .ngb-dp-month-name,
     .ngb-dp-weekdays,
     .ngb-dp-week {
-      background-color: #17142a !important;
+      background-color: #1e1a4f !important;
       color: #f4f2ff;
     }
 
     .ngb-dp-header,
     .ngb-dp-weekdays {
-      border-bottom: 1px solid #2a2545;
+      border-bottom: 1px solid #322c6e;
     }
 
     .ngb-dp-weekday,
@@ -222,9 +222,9 @@ header {
     }
 
     .ngb-dp-navigation-select select {
-      background-color: #17142a;
+      background-color: #1e1a4f;
       color: #f4f2ff;
-      border-color: #3a3458;
+      border-color: #423b80;
     }
 
     .ngb-dp-day.disabled {

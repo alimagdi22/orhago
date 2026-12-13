@@ -99,7 +99,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #3f1fd1;
+  color: #5029f4;
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -123,8 +123,8 @@
 
 :host-context(html.dark) {
   .stay-card {
-    background: #17142a;
-    border-color: #3a3458;
+    background: #1e1a4f;
+    border-color: #423b80;
   }
 
   .stay-card__head h3,

@@ -26,7 +26,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: #3f1fd1;
+  color: #5029f4;
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -51,13 +51,13 @@
 }
 
 :host-context(html.dark) {
-  background: #17142a;
-  border-color: #2a2545;
+  background: #1e1a4f;
+  border-color: #322c6e;
   color: #f4f2ff;
 
   .head,
   .group + .group {
-    border-color: #2a2545;
+    border-color: #322c6e;
   }
 
   .group__label {

@@ -13,7 +13,7 @@
 
   <ng-template #dayCalander let-date>
     @if (data.flightType === 'round-trip') {
-      <span class="custom-day" [class.focused]="isSelected(date)" [class.range]="isInside(date)" [class.disabled]="isMobileDayDisabled(date) || (data.isReturnDate && date.before(departingDate))">{{ date.day }}</span>
+      <span class="custom-day" [class.focused]="isSelected(date)" [class.range]="isInside(date)" [class.disabled]="isMobileDayDisabled(date) || (data.isReturnDate && date.before(departingDate))">{{ (date.day) | arabicNumber }}</span>
     } @else if (data.flightType === 'multi-city') {
       <span
         class="custom-day"
@@ -22,9 +22,9 @@
         [class.disabled]="isMobileDayDisabled(date)"
         (mouseenter)="isMobileDayDisabled(date) ? null : hoveredDate = date"
         (mouseleave)="hoveredDate = null"
-      >{{ date.day }}</span>
+      >{{ (date.day) | arabicNumber }}</span>
     } @else {
-      <span class="custom-day" [class.focused]="isSelected(date)" [class.disabled]="isMobileDayDisabled(date)">{{ date.day }}</span>
+      <span class="custom-day" [class.focused]="isSelected(date)" [class.disabled]="isMobileDayDisabled(date)">{{ (date.day) | arabicNumber }}</span>
     }
   </ng-template>
 </div>

@@ -27,7 +27,7 @@
   transition: border-color 0.3s ease;
 
   &.invalid {
-    border-color: red;
+    border-color: #e5484d;
   }
 
   // mobile: the whole field opens the country popup
@@ -126,7 +126,7 @@
 :host-context(html.dark) {
   .country-group {
     border-color: #524a78;
-    background: #0a0814;
+    background: #0e0b2b;
 
     label {
       color: #9c96be;
@@ -147,7 +147,7 @@
 
   .btn-close {
     border-color: #524a78;
-    background: #17142a;
+    background: #1e1a4f;
     color: #c9c4e4;
   }
 }

@@ -165,7 +165,7 @@ export class GuestRoomSelectorComponent implements OnInit {
       rooms === 1 ? 'searchBox.room' : 'searchBox.rooms'
     );
 
-    return `${totalGuests} ${guestText} ${rooms} ${roomText}`;
+    return `${totalGuests} ${guestText} · ${rooms} ${roomText}`;
   }
 
   addRoom() {

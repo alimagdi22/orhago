@@ -10,7 +10,16 @@ export class ThemeService {
 
   constructor() {
     afterNextRender(() => {
-      this.apply(localStorage.getItem(THEME_KEY) === 'dark', false);
+      // a saved choice from the toggle wins; otherwise follow the visitor's system theme
+      const saved = this.readSaved();
+      const media = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      this.apply(saved ? saved === 'dark' : !!media?.matches, false);
+
+      media?.addEventListener?.('change', (event) => {
+        if (!this.readSaved()) {
+          this.apply(event.matches, false);
+        }
+      });
     });
   }
 
@@ -18,12 +27,23 @@ export class ThemeService {
     this.apply(!this.isDark());
   }
 
+  private readSaved(): 'dark' | 'light' | null {
+    try {
+      const value = localStorage.getItem(THEME_KEY);
+      return value === 'dark' || value === 'light' ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
   private apply(dark: boolean, persist = true): void {
     this.isDark.set(dark);
     document.documentElement.classList.toggle('dark', dark);
 
     if (persist) {
-      localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+      try {
+        localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+      } catch {}
     }
   }
 }

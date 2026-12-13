@@ -6,7 +6,7 @@
       <p class="fare-card__price">
         <span>{{ 'results.fares.total' | translate }}</span>
         <strong>
-          <bdi>{{ brand.itinTotalFare.amount | exchange: 'value' : brand.itinTotalFare.currencyCode | number: '1.0-2' }}</bdi>
+          <bdi>{{ brand.itinTotalFare.amount | exchange: 'value' : brand.itinTotalFare.currencyCode | number: '1.0-2' | arabicNumber }}</bdi>
           {{ brand.itinTotalFare.currencyCode | exchange: 'code' | currencyLabel }}
         </strong>
       </p>

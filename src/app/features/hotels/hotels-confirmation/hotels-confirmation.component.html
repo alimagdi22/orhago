@@ -14,7 +14,7 @@
 } @else {
   <section class="booked">
     <header class="success-hero">
-      <div class="d-flex gap-1">
+      <div class="d-flex gap-1 brand-lockup">
         <img src="assets/images/home/logo-mark.svg" alt="" width="23" height="17" />
         <img src="assets/images/home/logo-word.svg" alt="Orhas" width="39" height="11" />
       </div>      <span class="success-hero__tick" aria-hidden="true">✓</span>
@@ -35,7 +35,7 @@
         <div class="card__head">
           <h2>{{ 'hotelFlow.yourStay' | translate }}</h2>
           @if (hotel?.CheckIn) {
-            <p>{{ hotel.CheckIn | date: 'EEE d MMM y' : undefined : dateLocale }}</p>
+            <p>{{ (hotel.CheckIn | date: 'EEE d MMM y' : undefined : dateLocale) | arabicNumber }}</p>
           }
         </div>
 
@@ -62,9 +62,9 @@
 
             <div class="journey">
               <div class="place">
-                <p class="place__time">{{ hotel?.CheckIn | date: 'EEE d MMM' : undefined : dateLocale }}</p>
+                <p class="place__time">{{ (hotel?.CheckIn | date: 'EEE d MMM' : undefined : dateLocale) | arabicNumber }}</p>
                 <p class="place__code">{{ 'hotelCheckout.Check In' | translate }}</p>
-                <p class="place__city">{{ hotel?.CheckIn | date: 'y' : undefined : dateLocale }}</p>
+                <p class="place__city">{{ (hotel?.CheckIn | date: 'y' : undefined : dateLocale) | arabicNumber }}</p>
               </div>
               <div class="route">
                 @if (nights) {
@@ -79,9 +79,9 @@
                 </span>
               </div>
               <div class="place">
-                <p class="place__time">{{ hotel?.CheckOut | date: 'EEE d MMM' : undefined : dateLocale }}</p>
+                <p class="place__time">{{ (hotel?.CheckOut | date: 'EEE d MMM' : undefined : dateLocale) | arabicNumber }}</p>
                 <p class="place__code">{{ 'hotelCheckout.Check Out' | translate }}</p>
-                <p class="place__city">{{ hotel?.CheckOut | date: 'y' : undefined : dateLocale }}</p>
+                <p class="place__city">{{ (hotel?.CheckOut | date: 'y' : undefined : dateLocale) | arabicNumber }}</p>
               </div>
             </div>
 
@@ -96,7 +96,7 @@
             @if (rooms[0]?.RoomMeal) {
               <span class="badge badge--neutral">{{ mealLabel(rooms[0].RoomMeal) | translate }}</span>
             }
-            <button type="button" (click)="showPaymentSummary()">{{ 'hotelPayment.Payment Summary' | translate }} ›</button>
+            <button type="button" (click)="showPaymentSummary()">{{ 'hotelPayment.Payment Summary' | translate }} <span class="dir-chevron" aria-hidden="true">›</span></button>
           </div>
         </div>
       </article>

@@ -7,14 +7,14 @@
 
       @if (checkInDate) {
         <div dir="ltr">
-          <span> - {{ checkInDate | date: 'dd MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }} </span>
+          <span> - {{ (checkInDate | date: 'dd MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }} </span>
         </div>
       }
 
       @if (checkOutDate) {
         <span class="arrow" [ngClass]="{ 'flip-horizontal': translate.currentLang === 'ar' }">➔</span>
         <div dir="ltr">
-          <span> {{ checkOutDate | date: 'dd MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }} </span>
+          <span> {{ (checkOutDate | date: 'dd MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }} </span>
         </div>
       }
     </div>

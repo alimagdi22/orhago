@@ -57,8 +57,6 @@
   .hero-wrapper {
     background: linear-gradient(129deg, rgba(34, 21, 102, 0.8) 2%, rgba(21, 17, 63, 0.9) 38%);
 
-    &__photo,
-    &__scrim,
     &__ribbon {
       display: none;
     }
@@ -190,18 +188,18 @@ mat-expansion-panel-body{
   .table {
     --bs-table-bg: transparent;
     --bs-table-color: #ffffff;
-    --bs-table-border-color: #3a3458;
+    --bs-table-border-color: #423b80;
     color: #ffffff;
 
     th,
     td {
       background-color: transparent;
       color: #ffffff;
-      border-color: #3a3458;
+      border-color: #423b80;
     }
 
     th {
-      background-color: #17142a;
+      background-color: #1e1a4f;
     }
   }
 
@@ -210,19 +208,19 @@ mat-expansion-panel-body{
   }
 
   .custom-border {
-    border-color: #3a3458;
+    border-color: #423b80;
   }
 
   mat-expansion-panel {
-    --mat-expansion-container-background-color: #17142a;
+    --mat-expansion-container-background-color: #1e1a4f;
     --mat-expansion-container-text-color: #ffffff;
     --mat-expansion-header-text-color: #ffffff;
     --mat-expansion-header-indicator-color: #ffffff;
-    background-color: #17142a;
+    background-color: #1e1a4f;
     color: #ffffff;
 
     hr {
-      border-color: #3a3458;
+      border-color: #423b80;
       opacity: 1;
     }
   }

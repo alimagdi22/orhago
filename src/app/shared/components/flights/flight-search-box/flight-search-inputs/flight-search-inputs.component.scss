@@ -160,7 +160,7 @@
 
   > .is-invalid app-date-input,
   > .is-invalid .calander__to {
-    border-color: red;
+    border-color: #e5484d;
   }
 }
 
@@ -193,7 +193,7 @@
 }
 
 app-dest-input.is-invalid {
-  border-color: red !important;
+  border-color: #e5484d !important;
 }
 
 @media (max-width: 1199px) {
@@ -263,9 +263,32 @@ app-dest-input.is-invalid {
   .calander__to,
   .cabin,
   .dest__devider {
-    background: #0a0814;
+    background: #0e0b2b;
     border-color: #524a78;
     color: #f4f2ff;
+  }
+
+  // multi-city (desktop): the date box is the .calander itself and the dest inputs are styled by a
+  // more specific light rule above, so match those selectors here
+  .inputs-container:not(.inputs-container--trip) > .calander,
+  .inputs-container:not(.inputs-container--trip) > .dest app-dest-input {
+    background: #0e0b2b;
+    border-color: #524a78;
+    color: #f4f2ff;
+  }
+
+  .inputs-container:not(.inputs-container--trip) > .calander.is-invalid,
+  .inputs-container:not(.inputs-container--trip) > .dest app-dest-input.is-invalid {
+    border-color: #e5484d !important;
+  }
+
+  .multi-city-action .add-flight-info {
+    color: #c9c4e4;
+  }
+
+  .remove-icon img {
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
   }
 
   .button ::ng-deep .gradient-button {
@@ -361,7 +384,7 @@ app-dest-input.is-invalid {
   outline: none; /* Remove outline on focus */
   padding: 0;
   font-size: 13px; /* Set font size */
-  color: #000; /* Optional: Set font color */
+  color: #1a191e; /* Optional: Set font color */
   background: transparent; /* Optional: Set background to transparent */
   width: 100%; /* Optional: Adjust width */
 }

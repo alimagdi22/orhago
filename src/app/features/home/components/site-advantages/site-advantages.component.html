@@ -9,10 +9,10 @@
             padding: card[lang]?.image === 'shield-icon.svg' ? '10px' : '0'
           }"
           [src]="'assets/icons/home-icons/' + (card[lang]?.image || 'world-icon.svg')"
-          [title]="card[lang]?.title"
+          alt=""
           class="advantage__icon"
         />
-        <span class="advantage__title">{{ card[lang]?.title }}</span>
+        <h3 class="advantage__title">{{ card[lang]?.title }}</h3>
         <p class="advantage__paragraph">{{ card[lang]?.description }}</p>
       </div>
     </swiper-slide>

@@ -115,7 +115,7 @@ export class MobileGuestRoomSelectorComponent implements OnInit {
       rooms === 1 ? 'searchBox.room' : 'searchBox.rooms'
     );
 
-    return `${totalGuests} ${guestText} ${rooms} ${roomText}`;
+    return `${totalGuests} ${guestText} · ${rooms} ${roomText}`;
   }
 
   addRoom() {

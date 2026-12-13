@@ -1,3 +1,10 @@
 <div class="schedule-option" [ngClass]="{ active: scheduleOption.isActive }">
-  <span class="schedule-option__title">{{ labelKey | translate }}</span>
+  <!-- ranges are isolated LTR so the bidi algorithm can't flip "06:00–12:00" into "12:00–06:00" -->
+  <span class="schedule-option__title">
+    @if (labelKey === 'results.filter.range0612' || labelKey === 'results.filter.range1218') {
+      <bdi dir="ltr">{{ labelKey | translate | arabicNumber }}</bdi>
+    } @else {
+      {{ labelKey | translate | arabicNumber }}
+    }
+  </span>
 </div>

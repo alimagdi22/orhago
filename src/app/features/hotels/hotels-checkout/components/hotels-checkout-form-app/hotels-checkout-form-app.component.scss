@@ -140,7 +140,7 @@ label {
 
 .custom-input-container:has(input.ng-invalid.ng-touched),
 .custom-input-container:has(textarea.ng-invalid.ng-touched) {
-  border-color: red;
+  border-color: #e5484d;
 }
 
 .radio-btn:has(input.ng-invalid.ng-touched) {

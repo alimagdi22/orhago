@@ -23,14 +23,14 @@
             <div class="rule-text">
               @if(rule.FromDate || rule.fromDate){
                 {{'hotelRooms.From' | translate}}
-                {{ (rule.FromDate || rule.fromDate) | date: 'dd/MM/yyyy' }} 
+                {{ ((rule.FromDate || rule.fromDate) | date: 'dd/MM/yyyy') | arabicNumber }} 
               }
               @if(rule.ToDate || rule.toDate){
                 @if(rule.FromDate || rule.fromDate){
                   - 
                 } 
                 {{'hotelRooms.To' | translate}}
-                {{ (rule.ToDate || rule.toDate) | date: 'dd/MM/yyyy' }}
+                {{ ((rule.ToDate || rule.toDate) | date: 'dd/MM/yyyy') | arabicNumber }}
               }
             </div>
             @if (rule.CanellationRuleText) {

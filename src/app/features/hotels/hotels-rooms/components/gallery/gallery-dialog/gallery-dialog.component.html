@@ -5,7 +5,7 @@
     <button class="arrow left" (click)="prevImage()" *ngIf="images.length > 1" aria-label="Previous">‹</button>
     <button class="arrow right" (click)="nextImage()" *ngIf="images.length > 1" aria-label="Next">›</button>
     <div class="counter" *ngIf="images.length > 0">
-      {{ currentIndex + 1 }} / {{ images.length }}
+      {{ (currentIndex + 1) | arabicNumber }} / {{ (images.length) | arabicNumber }}
     </div>
   </div>
 </div>

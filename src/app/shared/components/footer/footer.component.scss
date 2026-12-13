@@ -157,7 +157,7 @@
     font-size: 13px;
 
     a {
-      color: #3f1fd1;
+      color: #5029f4;
       text-decoration: none;
 
       &:hover {
@@ -214,9 +214,9 @@ html[dir='rtl'] .phone-link {
 
 :host-context(html.dark) {
   .footer {
-    background: #0f0d1c;
+    background: #15113f;
     color: #c9c4e4;
-    border-top-color: #2a2545;
+    border-top-color: #322c6e;
   }
 
   .footer-left p,
@@ -247,7 +247,7 @@ html[dir='rtl'] .phone-link {
   }
 
   .footer-bottom {
-    border-top-color: #2a2545;
+    border-top-color: #322c6e;
 
     p a {
       color: #8e7aff;

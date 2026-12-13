@@ -1,7 +1,7 @@
 :host {
   display: block;
   margin-bottom: 20px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
 }
 
 .sort-cards {
@@ -90,9 +90,14 @@
     color: #9c96be;
   }
 
+  // Ultraviolet is too dark on the dark base: step up to Soft Ultraviolet
+  .sort-menu__button {
+    color: #8e7aff;
+  }
+
   .sort-menu__list {
-    background: #17142a;
-    border-color: #3a3458;
+    background: #1e1a4f;
+    border-color: #423b80;
 
     button {
       color: #f4f2ff;

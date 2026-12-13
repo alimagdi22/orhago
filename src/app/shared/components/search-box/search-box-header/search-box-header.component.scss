@@ -24,7 +24,7 @@
       white-space: nowrap;
 
       &.active {
-        background: #1a191e;
+        background: #5029f4;
         color: #ffffff;
       }
     }
@@ -44,13 +44,11 @@
   background: #6d4ff8;
 }
 
-@media (max-width: 1100px) {
-  :host-context(html.dark) .search-box-header__list__item {
-    color: #c9c4e4;
+:host-context(html.dark) .search-box-header__list__item {
+  color: #c9c4e4;
 
-    &.active {
-      background: #6d4ff8;
-      color: #ffffff !important;
-    }
+  &.active {
+    background: #6d4ff8;
+    color: #ffffff !important;
   }
 }

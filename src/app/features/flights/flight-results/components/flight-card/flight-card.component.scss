@@ -95,7 +95,7 @@
     display: inline-block;
     background-color: #daedfe;
     color: #213567;
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'Satoshi', 'Onest', sans-serif;
     font-size: 13px;
     font-weight: 600;
     padding: 6px 14px;
@@ -155,7 +155,7 @@
     box-shadow: 0 4px 14px rgba(33, 53, 103, 0.22), 0 1px 3px rgba(0, 0, 0, 0.08);
     border: 1.5px solid #ffffff;
     cursor: pointer;
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'Satoshi', 'Onest', sans-serif;
     font-size: 13px;
     font-weight: 600;
     line-height: 1.2;
@@ -202,7 +202,7 @@
   font-family: 'Satoshi', 'Onest', sans-serif;
   font-size: 14px;
   font-weight: 600;
-  color: #3f1fd1;
+  color: #5029f4;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
@@ -244,7 +244,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #0f0d1c;
+  background: #15113f;
   transform: translateY(-50%);
 }
 
@@ -267,7 +267,7 @@
 }
 
 :host-context(html.dark) .refundable-badge {
-  background: #241c45;
+  background: #2b2563;
   color: #b7a6ff;
 
   &.non-refundable {
@@ -414,13 +414,13 @@
   }
 
   :host-context(html.dark) .card {
-    background: #17142a;
-    border-color: #3a3458;
+    background: #1e1a4f;
+    border-color: #423b80;
     color: #f4f2ff;
   }
 
   :host-context(html.dark) .deal-chip {
-    background: #1f1b36;
+    background: #27225e;
     color: #2fbf74;
   }
 }

@@ -3,12 +3,13 @@
     <img class="w-100 h-100" [src]="flight.flightAirline.airlineLogo" [alt]="flight.flightAirline.airlineName" />
   </span>
   <span class="airline__copy">
-    <span class="airline__name">{{ flight.flightAirline.airlineName }}</span>
+    <span class="airline__name">{{ flight.flightAirline.airlineName | airlineName }}</span>
     @if (flightNo) {
       <span class="airline__meta">
-        {{ flightNo | arabicNumber }}
+        <!-- identifiers stay Latin/Western and isolated from RTL reordering -->
+        <bdi>{{ flightNo }}</bdi>
         @if (equipment) {
-          <span class="airline__equip"> · {{ equipment }}</span>
+          <span class="airline__equip"> · <bdi>{{ equipment }}</bdi></span>
         }
       </span>
     }

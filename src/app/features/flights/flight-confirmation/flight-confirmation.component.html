@@ -14,7 +14,7 @@
 } @else {
   <section class="booked">
     <header class="success-hero">
-      <div class="d-flex gap-1">
+      <div class="d-flex gap-1 brand-lockup">
         <img src="assets/images/home/logo-mark.svg" alt="" width="23" height="17" />
         <img src="assets/images/home/logo-word.svg" alt="Orhas" width="39" height="11" />
       </div>
@@ -33,10 +33,8 @@
           <h2>{{ 'confirmation.yourItinerary' | translate }}</h2>
           @if (flights[0]?.flightDTO?.[0]?.departureDate) {
             <p>
-              {{
-                flights[0].flightDTO[0].departureDate
-                  | date: 'EEE d MMM y' : undefined : dateLocale
-              }}
+              {{ (flights[0].flightDTO[0].departureDate
+                  | date: 'EEE d MMM y' : undefined : dateLocale) | arabicNumber }}
             </p>
           }
         </div>
@@ -92,7 +90,7 @@
               @if (baggageLabel) {
                 <span class="badge badge--neutral">{{ baggageLabel }}</span>
               }
-              <button type="button" (click)="showFareDetails()">{{ 'confirmation.fareDetailsLink' | translate }} ›</button>
+              <button type="button" (click)="showFareDetails()">{{ 'confirmation.fareDetailsLink' | translate }} <span class="dir-chevron" aria-hidden="true">›</span></button>
             </div>
           </div>
         }

@@ -228,12 +228,12 @@
 }
 
 :host-context(html.dark) {
-  background: #0f0d1c;
+  background: #15113f;
   color: #f4f2ff;
 
   .checkout-stepper {
-    background: #0f0d1c;
-    border-bottom-color: #2a2545;
+    background: #15113f;
+    border-bottom-color: #322c6e;
   }
 
   .checkout-stepper > p,
@@ -267,7 +267,7 @@
   }
 
   .connector {
-    background: #3a3458;
+    background: #423b80;
   }
 
   .connector.is-done {
@@ -280,8 +280,8 @@
   }
 
   .trip-summary {
-    background: #17142a;
-    border-color: #3a3458;
+    background: #1e1a4f;
+    border-color: #423b80;
     box-shadow: none;
     color: #f4f2ff;
   }
@@ -292,7 +292,7 @@
   }
 
   .trip-summary__rule {
-    background: #2a2545;
+    background: #322c6e;
   }
 
   .trip-summary__total {

@@ -1,3 +1,5 @@
-<p class="price__value" [attr.aria-label]="title">
-  {{ homePageService.selectedCurrency?.Currency_Code | currencyLabel }} {{ price | number: '1.0-2' | arabicNumber }}
+<!-- same format as the flight cards: amount then currency, each end bidi-isolated so both ends read alike -->
+<p class="price__value" [attr.aria-label]="title" [attr.dir]="translate.currentLang === 'ar' ? 'rtl' : 'ltr'">
+  <bdi>{{ price | number: '1.0-2' | arabicNumber }}</bdi>
+  <bdi>{{ homePageService.selectedCurrency?.Currency_Code | currencyLabel }}</bdi>
 </p>

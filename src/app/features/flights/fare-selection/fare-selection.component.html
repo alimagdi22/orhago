@@ -28,9 +28,9 @@
     <article class="selected-flight">
       <span class="selected-flight__mark">{{ flight.airlineCode }}</span>
       <div class="selected-flight__info">
-        <p>{{ flight.airlineName }}  ·  {{ flight.flightNo }}</p>
+        <p>{{ flight.airlineName }}  ·  <bdi>{{ flight.flightNo }}</bdi></p>
         <p>
-          {{ flight.departAt | date: 'EEE d MMM' : undefined : dateLocale }}
+          {{ (flight.departAt | date: 'EEE d MMM' : undefined : dateLocale) | arabicNumber }}
           ·
           {{ (flight.departAt | date: 'HH:mm' : undefined : dateLocale) | arabicNumber }}
           {{ flight.departCode }}
@@ -47,7 +47,7 @@
           }
         </p>
       </div>
-      <button type="button" (click)="changeFlight()">{{ 'results.fares.changeFlight' | translate }} ›</button>
+      <button type="button" (click)="changeFlight()">{{ 'results.fares.changeFlight' | translate }} <span class="dir-chevron" aria-hidden="true">›</span></button>
     </article>
   }
 

@@ -34,7 +34,7 @@
                 [disabled]="room.get('adult')?.value === 1"
                 [attr.aria-label]="'searchBox.decreaseAdults' | translate"
               >−</button>
-              <span class="count">{{ room.get('adult')?.value }}</span>
+              <span class="count">{{ (room.get('adult')?.value) | arabicNumber }}</span>
               <button
                 (click)="incrementAdult(i)"
                 [disabled]="room.get('adult')?.value === 6"
@@ -51,7 +51,7 @@
                 [disabled]="room.get('child')?.value === 0"
                 [attr.aria-label]="'searchBox.decreaseChildren' | translate"
               >−</button>
-              <span class="count">{{ room.get('child')?.value }}</span>
+              <span class="count">{{ (room.get('child')?.value) | arabicNumber }}</span>
               <button
                 (click)="incrementChild(i)"
                 [disabled]="room.get('child')?.value === 2"

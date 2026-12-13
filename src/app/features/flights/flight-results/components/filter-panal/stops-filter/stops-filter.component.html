@@ -2,12 +2,17 @@
   <ng-container [formGroup]="flightResultService.filterForm">
     <ng-container formGroupName="stopsForm">
       @for (stop of stopsFilter; track stop.title) {
-        <div class="check-row">
+        <!-- an option with no flights can't be picked (it would only empty the list) -->
+        <div
+          class="check-row"
+          [class.is-empty]="count(stop.formControlName) === 0 && !flightResultService.filterForm.get('stopsForm')?.get(stop.formControlName)?.value"
+          [attr.aria-disabled]="count(stop.formControlName) === 0 ? true : null"
+        >
           <mat-checkbox color="primary" [formControlName]="stop.formControlName">
             {{ 'results.filter.' + stop.title | translate }}
           </mat-checkbox>
           @if (count(stop.formControlName) !== null) {
-            <span class="check-row__count">{{ count(stop.formControlName) }}</span>
+            <span class="check-row__count">{{ count(stop.formControlName) | arabicNumber }}</span>
           }
         </div>
       }

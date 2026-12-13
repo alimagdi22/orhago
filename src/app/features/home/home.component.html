@@ -1,15 +1,17 @@
 <main>
   <section class="hero" #hero>
     <div class="hero__media">
-      <img class="hero__photo" src="assets/images/home/hero-istanbul.png" alt="" />
+      <img class="hero__photo" src="assets/images/home/hero-istanbul.png" srcset="assets/images/home/hero-istanbul-900.webp 900w, assets/images/home/hero-istanbul.webp 2000w" sizes="100vw" alt="" fetchpriority="high" />
       <div class="hero__scrim"></div>
       <img class="hero__ribbon" src="assets/images/home/ribbon.svg" alt="" />
       <div class="hero__copy">
         <p class="hero__eyebrow">{{ 'home.heroEyebrow' | translate }}</p>
         <h1>{{ 'home.heroTitle' | translate }}</h1>
-        <p class="hero__subtitle">{{ 'home.heroSubtitle' | translate }}</p>
+        <p class="hero__subtitle">{{ (isHotelsPage ? 'home.heroSubtitleHotels' : 'home.heroSubtitle') | translate }}</p>
       </div>
-      <p class="hero__chip">{{ 'home.heroChip' | translate }}</p>
+      @if (!isHotelsPage) {
+        <p class="hero__chip">{{ 'home.heroChip' | translate }}</p>
+      }
     </div>
 
     @if (sharedService.isCitiesLoading) {

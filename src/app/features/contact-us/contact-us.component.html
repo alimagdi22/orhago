@@ -15,20 +15,20 @@
       <ul>
         <li>
           <a href="tel:{{ 'footer.contact.phone' | translate }}">
-            <img src="assets/icons/contact-us/call-icon.svg" />
+            <img src="assets/icons/contact-us/call-icon.svg" alt="" />
             <span>+971 55 914 6282</span>
           </a>
         </li>
         <li>
           <a href="https://wa.me/971559146282" target="_blank">
-            <img src="assets/icons/contact-us/whatsapp-icon.svg" />
+            <img src="assets/icons/contact-us/whatsapp-icon.svg" alt="" />
             <span>WhatsApp</span>
           </a>
         </li>
         <li>
           <a href="mailto:support@orhas.com">
-            <img src="assets/icons/contact-us/mail-icon.svg" />
-            <span>info&commat;orhas.com</span>
+            <img src="assets/icons/contact-us/mail-icon.svg" alt="" />
+            <span>support&commat;orhas.com</span>
           </a>
         </li>
       </ul>
@@ -38,14 +38,12 @@
       <p>{{ 'contact.socialMedia' | translate }}</p>
 
       <div class="links">
-        <a href="https://www.facebook.com">
-          <img src="assets/icons/contact-us/facebook-icon.svg" />
+        <!-- Facebook hidden until the Orhas page URL is confirmed -->
+        <a href="https://x.com/orhasInfo" target="_blank" rel="noopener" aria-label="Orhas on X">
+          <img src="assets/icons/contact-us/x-icon.svg" alt="" />
         </a>
-        <a href="https://x.com/orhasInfo">
-          <img src="assets/icons/contact-us/linkedin-icon.svg" />
-        </a>
-        <a href="https://www.instagram.com/orhasinfo/">
-          <img src="assets/icons/contact-us/insta-icon.svg" />
+        <a href="https://www.instagram.com/orhasinfo/" target="_blank" rel="noopener" aria-label="Orhas on Instagram">
+          <img src="assets/icons/contact-us/insta-icon.svg" alt="" />
         </a>
       </div>
 
@@ -71,44 +69,44 @@
         <form>
           <div class="custom-radio-group">
             <div>
-              <label>{{ 'contact.firstName' | translate }}</label>
+              <label for="contact-first-name">{{ 'contact.firstName' | translate }}</label>
 
               <div class="custom-input-container">
-                <input type="text" [placeholder]="'contact.firstName' | translate" />
+                <input id="contact-first-name" name="firstName" type="text" autocomplete="given-name" required [placeholder]="'contact.firstName' | translate" />
               </div>
             </div>
 
             <div>
-              <label>{{ 'contact.lastName' | translate }}</label>
+              <label for="contact-last-name">{{ 'contact.lastName' | translate }}</label>
 
               <div class="custom-input-container">
-                <input type="text" [placeholder]="'contact.lastName' | translate" />
+                <input id="contact-last-name" name="lastName" type="text" autocomplete="family-name" required [placeholder]="'contact.lastName' | translate" />
               </div>
             </div>
 
             <div>
-              <label>{{ 'contact.phoneNumber' | translate }}</label>
+              <label for="contact-phone">{{ 'contact.phoneNumber' | translate }}</label>
 
               <div class="custom-input-container">
-                <input type="text" [placeholder]="'contact.phoneNumber' | translate" />
+                <input id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" [placeholder]="'contact.phoneNumber' | translate" />
               </div>
             </div>
 
             <div>
-              <label>{{ 'contact.email' | translate }}</label>
+              <label for="contact-email">{{ 'contact.email' | translate }}</label>
               <div class="custom-input-container">
                 <span class="input-icon">
-                  <img src="assets/icons/email-icon.svg" alt="icon" />
+                  <img src="assets/icons/email-icon.svg" alt="" />
                 </span>
 
-                <input type="text" [placeholder]="'contact.email' | translate" />
+                <input id="contact-email" name="email" type="email" inputmode="email" autocomplete="email" required [placeholder]="'contact.email' | translate" />
               </div>
             </div>
 
             <div>
-              <label>{{ 'contact.howCanWeHelp' | translate }}</label>
+              <label for="contact-message">{{ 'contact.howCanWeHelp' | translate }}</label>
               <div class="custom-input-container">
-                <textarea rows="10"></textarea>
+                <textarea id="contact-message" name="message" rows="10" required></textarea>
               </div>
             </div>
           </div>

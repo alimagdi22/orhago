@@ -1,4 +1,10 @@
 {
+  "notFound": {
+    "title": "We couldn't find that page",
+    "text": "The link may be broken or the page may have moved. Start a new search instead.",
+    "searchFlights": "Search flights",
+    "searchHotels": "Search hotels"
+  },
   "navbar": {
     "signIn": "Sign in",
     "manageBooking": "Manage booking",
@@ -31,7 +37,7 @@
       "phone": "+971559146282",
       "address": "UAE - Dubai"
     },
-    "copyright": "&copy; 2025 orhas. All rights reserved."
+    "copyright": "&copy; 2026 Orhas. All rights reserved."
   },
 
     "searchBox": {
@@ -83,7 +89,7 @@
     "rooms": "Rooms",
     "Location": "Location",
     "hotels":"Hotels",
-    "searchHotels":"Search Hotels",
+    "searchHotels":"Search hotels",
     "guest" : "Guest",
     "guests" : "Guests",
     "dateSelection":"Select a date"
@@ -93,11 +99,12 @@
 
   "home": {
     "bannarTitle": "Plan your imagination and book it",
-    "heroEyebrow": "Flights · Hotels · Cars · Transfers",
+    "heroEyebrow": "Flights · Hotels",
     "heroTitle": "Go Boundless.",
     "heroTitle1": "Go Boundless.",
     "heroTitle2": "",
     "heroSubtitle": "Compare 450+ airlines, 1.4 million properties, chauffeur transfers and car hire — priced in your currency, booked in one checkout.",
+    "heroSubtitleHotels": "Compare 1.4 million hotels and properties worldwide — priced in your currency, booked in one checkout.",
     "heroChip": "Istanbul  ·  from AED 890",
     "search": {
       "flights": "Flights",
@@ -115,14 +122,14 @@
       "goingTo": "Going To",
       "depart": "Depart",
       "returnLabel": "Return",
-      "arrive": "Arrive",
+      "arrive": "Return",
       "popularDest": "Popular destinations",
       "passenger": "Travellers",
       "guest": "Travellers",
       "selectDate": "Select a date",
       "adult": "Adult",
-      "child": "child",
-      "infant": "infant",
+      "child": "Child",
+      "infant": "Infant",
       "Economy": "Economy",
       "Premium Economy": "Premium Economy",
       "Business": "Business",
@@ -132,7 +139,7 @@
       "addFlight": "Add Flight",
       "addFlightNote": "Maximum of 4 different flights can be added",
       "searchTicket": "Search flights",
-      "enterDestination": "Enter your destination city",
+      "enterDestination": "Choose a city or airport from the list",
       "sameDestination": "Departure and arrival can't be the same"
     },
     "promises": {
@@ -207,7 +214,7 @@
       "infants": "Infants"
     },
     "availableFlights": "Available Flights",
-    "loadingMessage": "Loading Search results, Please wait.",
+    "loadingMessage": "Loading search results, please wait…",
 
     "filter": {
       "price": "Price",
@@ -509,9 +516,9 @@
   "about": {
     "title": "Redefining Travel Experiences",
     "gateway": "Your Gateway to memorable journeys",
-    "description": "orhas is a trusted online travel platform that connects travelers with the best flight and hotel options worldwide. Our mission is to make travel planning effortless and enjoyable.",
+    "description": "Orhas is a trusted online travel platform that connects travelers with the best flight and hotel options worldwide. Our mission is to make travel planning effortless and enjoyable.",
     "storyTitle": "Our Story",
-    "storyDescription": "orhas was founded in 2020 with the goal of making travel a comfortable and enjoyable experience for everyone. We believe that journeys begin with a simple step, and we’re here to be your first partner in that step.",
+    "storyDescription": "Orhas was founded in 2020 with the goal of making travel a comfortable and enjoyable experience for everyone. We believe that journeys begin with a simple step, and we’re here to be your first partner in that step.",
     "advantages": {
       "exclusiveDeals": "Exclusive Deals",
       "exclusiveDealsDesc": "Access to unbeatable prices on flights, hotels and vacation packages.",
@@ -789,7 +796,7 @@
     "noBrandedFares": "No Branded Fares To Show",
     "showMoreFlights": "Show More Flights",
     "showLessFlights": "Show Less Flights",
-    "moreFlightsSamePrice": "More flights at same price",
+    "moreFlightsSamePrice": "more at the same price",
     "noResultsTitle": "No results",
     "noResultsParagraph": "Sorry, there are no results for your search. Please try a new set of dates.",
     "goBack": "Go Back"
@@ -820,7 +827,7 @@
   "terms": {
     "title": "Terms And Conditions",
     "sectionTitle": "Information collection and use",
-    "description": "By using orhas, you agree to our Terms of Service. We are not responsible for any issues arising from third-party services. Please read our Privacy Policy for more details."
+    "description": "By using Orhas, you agree to our Terms of Service. We are not responsible for any issues arising from third-party services. Please read our Privacy Policy for more details."
   },
 
   "hotelFlow": {

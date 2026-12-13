@@ -16,7 +16,7 @@
     </p>
   </div>
   <div class="time">
-    {{sharedService.selectedFlightItinerary.allJourney.flights[0].flightDTO[0].departureDate | date: 'dd MMM'}} /
+    {{ (sharedService.selectedFlightItinerary.allJourney.flights[0].flightDTO[0].departureDate | date: 'dd MMM') | arabicNumber }} /
     {{sharedService.selectedFlightItinerary.allJourney.flights[0].flightDTO[0].departureDate | date: 'shortTime' | arabicNumber }} -
     {{sharedService.selectedFlightItinerary.allJourney.flights[0].flightDTO[0].arrivalDate | date: 'shortTime' | arabicNumber }}
 

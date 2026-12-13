@@ -300,7 +300,7 @@ app-flight-info {
 .extra-card__badge {
   display: inline-block;
   margin-bottom: 6px;
-  color: #3f1fd1;
+  color: #5029f4;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12px;
@@ -654,7 +654,7 @@ label {
 
 .passenger-card__head span {
   margin-inline-start: auto;
-  color: #3f1fd1;
+  color: #5029f4;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12px;
@@ -813,7 +813,7 @@ label {
       }
 
       &.is-selected {
-        color: #3f1fd1;
+        color: #5029f4;
         font-weight: 600;
       }
 
@@ -841,8 +841,8 @@ label {
   }
 
   .title-select__menu {
-    border-color: #3a3458;
-    background: #17142a;
+    border-color: #423b80;
+    background: #1e1a4f;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 
     button {
@@ -966,12 +966,12 @@ label {
 }
 
 :host-context(html.dark) {
-  background: #0f0d1c;
+  background: #15113f;
   color: #f4f2ff;
 
   .checkout-stepper {
-    background: #0f0d1c;
-    border-bottom-color: #2a2545;
+    background: #15113f;
+    border-bottom-color: #322c6e;
   }
 
   .checkout-stepper > p,
@@ -1007,7 +1007,7 @@ label {
   }
 
   .connector {
-    background: #3a3458;
+    background: #423b80;
   }
 
   .connector.is-done {
@@ -1028,8 +1028,8 @@ label {
   .contact-card,
   .trip-summary,
   .extra-card {
-    background: #17142a;
-    border-color: #3a3458;
+    background: #1e1a4f;
+    border-color: #423b80;
     box-shadow: none;
     color: #f4f2ff;
   }
@@ -1043,7 +1043,7 @@ label {
   input,
   select,
   textarea {
-    background: #0a0814;
+    background: #0e0b2b;
     border-color: #524a78;
     color: #f4f2ff;
   }
@@ -1055,14 +1055,14 @@ label {
 
   ::ng-deep #checkout-contact-group {
     .custom-input-container {
-      background: #0a0814 !important;
+      background: #0e0b2b !important;
       border-color: #524a78 !important;
     }
 
     .iti,
     .iti__flag-container,
     .iti__selected-flag {
-      background: #0a0814 !important;
+      background: #0e0b2b !important;
       border-color: #524a78 !important;
     }
 
@@ -1070,7 +1070,7 @@ label {
     .custom-phone-container,
     .iti__tel-input,
     .email-input {
-      background: #0a0814 !important;
+      background: #0e0b2b !important;
       border-color: #524a78 !important;
       color: #f4f2ff !important;
     }
@@ -1085,9 +1085,9 @@ label {
 
     .iti__country-list,
     .dropdown-menu {
-      background: #17142a !important;
+      background: #1e1a4f !important;
       color: #f4f2ff !important;
-      border-color: #3a3458 !important;
+      border-color: #423b80 !important;
     }
 
     .iti__country.iti__highlight,
@@ -1114,7 +1114,7 @@ label {
   }
 
   .trip-summary__rule {
-    background: #2a2545;
+    background: #322c6e;
   }
 
   .trip-summary__continue {

@@ -30,6 +30,7 @@
 
             <app-destination-info
               [flightDTO]="flight.flightDTO[flight.flightDTO.length - 1]"
+              [departDate]="flight.flightDTO[0]?.departureDate"
               [dest]="'land'"
               class="leg-col col-land"
             />
@@ -50,10 +51,10 @@
       }
 
       @if (flightResultService.isBrandedFaresLoading) {
-        <span class="footer-link disabled-link">{{ 'results.card.fareDetails' | translate }} ›</span>
+        <span class="footer-link disabled-link">{{ 'results.card.fareDetails' | translate }} <span class="dir-chevron" aria-hidden="true">›</span></span>
       } @else {
         <span class="footer-link" (click)="showFlightDetails(itinerary, $event)">
-          {{ 'results.card.fareDetails' | translate }} ›
+          {{ 'results.card.fareDetails' | translate }} <span class="dir-chevron" aria-hidden="true">›</span>
         </span>
       }
     </div>

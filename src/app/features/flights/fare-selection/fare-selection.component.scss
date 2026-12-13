@@ -141,7 +141,7 @@
     padding: 0;
     border: 0;
     background: transparent;
-    color: #3f1fd1;
+    color: #5029f4;
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
@@ -287,18 +287,18 @@
 }
 
 :host-context(html.dark) {
-  background: #0f0d1c;
+  background: #15113f;
   color: #f4f2ff;
 
   .stepper-bar,
   .selected-flight {
-    background: #17142a;
-    border-color: #3a3458;
+    background: #1e1a4f;
+    border-color: #423b80;
   }
 
   .stepper span,
   .selected-flight__mark {
-    background: #0a0814;
+    background: #0e0b2b;
   }
 
   .stepper .is-current {
@@ -310,8 +310,8 @@
   }
 
   .fare-arrow {
-    background: #17142a;
-    border-color: #3a3458;
+    background: #1e1a4f;
+    border-color: #423b80;
     color: #f4f2ff;
   }
 }

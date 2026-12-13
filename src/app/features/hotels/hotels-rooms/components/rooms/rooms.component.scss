@@ -69,7 +69,7 @@
 
     &--brand {
       background: #f4f2ff;
-      color: #3f1fd1;
+      color: #5029f4;
     }
 
     &--deal {
@@ -144,8 +144,8 @@
 }
 
 :host-context(html.dark) .room-row {
-  border-color: #2a2545;
-  background: #17142a;
+  border-color: #322c6e;
+  background: #1e1a4f;
   box-shadow: none;
   color: #f4f2ff;
 
@@ -155,7 +155,7 @@
   }
 
   .room-row__room + .room-row__room {
-    border-color: #2a2545;
+    border-color: #322c6e;
   }
 
   .meta,
@@ -164,7 +164,7 @@
   }
 
   .chip {
-    background: #2a2545;
+    background: #322c6e;
     color: #f4f2ff;
 
     &--brand {
@@ -173,7 +173,7 @@
     }
 
     &--deal {
-      background: #1f1b36;
+      background: #27225e;
       color: #2fbf74;
     }
   }

@@ -603,7 +603,7 @@
             <p>
               @if (selectedBrandName) { {{ selectedBrandName }} }
               @if (selectedBrandName && adultCount) { · }
-              @if (adultCount) { {{ adultCount }} {{ 'checkout.Adult' | translate }} }
+              @if (adultCount) { {{ (adultCount) | arabicNumber }} {{ 'checkout.Adult' | translate }} }
             </p>
           }
         </div>

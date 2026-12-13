@@ -153,8 +153,8 @@ label:not(.radio-btn) {
 :host-context(html.dark) {
   .contact-card,
   .passenger-card {
-    background: #17142a;
-    border-color: #3a3458;
+    background: #1e1a4f;
+    border-color: #423b80;
   }
 
   .section-title,
@@ -167,7 +167,7 @@ label:not(.radio-btn) {
   }
 
   .radio-btn {
-    background: #0a0814;
+    background: #0e0b2b;
     border-color: #524a78;
     color: #f4f2ff;
   }
@@ -179,7 +179,7 @@ label:not(.radio-btn) {
   }
 
   .custom-input-container {
-    background: #0a0814;
+    background: #0e0b2b;
     border-color: #524a78;
   }
 
@@ -197,7 +197,7 @@ label:not(.radio-btn) {
     .iti,
     .custom-phone-container,
     input {
-      background: #0a0814 !important;
+      background: #0e0b2b !important;
       border-color: #524a78 !important;
       color: #f4f2ff !important;
     }

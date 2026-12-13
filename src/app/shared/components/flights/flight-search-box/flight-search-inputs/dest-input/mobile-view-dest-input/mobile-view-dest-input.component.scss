@@ -126,12 +126,12 @@
 :host-context(html.dark) {
   .form-control {
     color: #f4f2ff;
-    background-color: #0f0d1c;
-    border-color: #3a3458;
+    background-color: #15113f;
+    border-color: #423b80;
 
     &:focus {
       color: #f4f2ff;
-      background-color: #0f0d1c;
+      background-color: #15113f;
       border-color: #6d4ff8;
       box-shadow: 0 0 0 0.2rem rgba(109, 79, 248, 0.25);
     }
@@ -142,7 +142,7 @@
   }
 
   hr {
-    border-color: #3a3458;
+    border-color: #423b80;
     opacity: 1;
   }
 
@@ -155,7 +155,7 @@
   }
 
   .airport-option-item {
-    border-bottom-color: #2a2545;
+    border-bottom-color: #322c6e;
 
     &:hover,
     &:active {
@@ -171,14 +171,14 @@
     }
 
     .badge {
-      background-color: #2a2545 !important;
+      background-color: #322c6e !important;
       color: #c9c4e4 !important;
     }
   }
 
   .skeleton {
     animation: none;
-    background-color: #2a2545;
+    background-color: #322c6e;
   }
 
   .no-search-results {
@@ -213,7 +213,7 @@
   }
 
   .badge {
-    background-color: #2a2545 !important;
+    background-color: #322c6e !important;
     color: #c9c4e4 !important;
   }
 

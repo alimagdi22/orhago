@@ -17,6 +17,35 @@
 
 :root {
   @include foundation-custom-properties;
+
+  // Bootstrap defaults mapped to the brand (no stock #0d6efd blue or pure black)
+  --bs-primary: #5029f4;
+  --bs-primary-rgb: 80, 41, 244;
+  --bs-link-color: #5029f4;
+  --bs-link-color-rgb: 80, 41, 244;
+  --bs-link-hover-color: #3f1fd1;
+  --bs-link-hover-color-rgb: 63, 31, 209;
+  --bs-body-color: #1a191e;
+  --bs-body-color-rgb: 26, 25, 30;
+  --bs-emphasis-color: #1a191e;
+  --bs-emphasis-color-rgb: 26, 25, 30;
+  --bs-danger: #e5484d;
+  --bs-danger-rgb: 229, 72, 77;
+  --bs-form-invalid-color: #e5484d;
+  --bs-form-invalid-border-color: #e5484d;
+}
+
+html.dark {
+  // dark mode: base text flips with the theme; links step up to Soft Ultraviolet for contrast
+  --bs-body-color: #f4f2ff;
+  --bs-body-color-rgb: 244, 242, 255;
+  --bs-emphasis-color: #f4f2ff;
+  --bs-emphasis-color-rgb: 244, 242, 255;
+  --bs-link-color: #8e7aff;
+  --bs-link-color-rgb: 142, 122, 255;
+  --bs-link-hover-color: #b8a9ff;
+  --bs-link-hover-color-rgb: 184, 169, 255;
+  --bs-primary-rgb: 142, 122, 255;
 }
 
 * {
@@ -38,13 +67,14 @@ h1 {
 
 html.dark,
 html.dark body {
-  background-color: #0f0d1c;
+  background-color: #15113f;
+  color: #f4f2ff;
 }
 
 html.dark .iti__country-list {
-  background: #17142a;
+  background: #1e1a4f;
   color: #f4f2ff;
-  border-color: #3a3458;
+  border-color: #423b80;
 }
 
 html.dark .iti__country-list .iti__country.iti__highlight,
@@ -58,7 +88,7 @@ html.dark .iti__country-list .iti__country-name {
 }
 
 html.dark .user-nav-menu.mat-mdc-menu-panel {
-  background: #17142a;
+  background: #1e1a4f;
 }
 
 html.dark .user-nav-menu .mat-mdc-menu-item {
@@ -75,24 +105,24 @@ html.dark .overlay {
 }
 
 html.dark .custom_modal {
-  background-color: #17142a;
+  background-color: #1e1a4f;
   color: #f4f2ff;
-  border: 1px solid #2a2545;
+  border: 1px solid #322c6e;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 
   &::-webkit-scrollbar-track {
-    background: #0f0d1c;
+    background: #15113f;
   }
 
   &::-webkit-scrollbar-thumb,
   &::-webkit-scrollbar-thumb:hover {
-    background: #3a3458;
+    background: #423b80;
     border-radius: 10px;
   }
 }
 
 html.dark .mat-mdc-dialog-container {
-  --mdc-dialog-container-color: #17142a;
+  --mdc-dialog-container-color: #1e1a4f;
   --mdc-dialog-subhead-color: #f4f2ff;
   --mdc-dialog-supporting-text-color: #f4f2ff;
   color: #f4f2ff;
@@ -211,8 +241,8 @@ img {
     }
 
     .ngb-dp-arrow-btn {
-      color: black;
-      font-family: 'Lato';
+      color: #1a191e;
+      font-family: 'Satoshi', 'Onest', sans-serif;
     }
 
     .ngb-dp-month {
@@ -225,9 +255,9 @@ img {
 
     .ngb-dp-month-name {
       background-color: transparent;
-      color: black;
+      color: #1a191e;
       font-size: 20px;
-      font-family: 'Lato';
+      font-family: 'Satoshi', 'Onest', sans-serif;
     }
 
     .ngb-dp-weekdays {
@@ -240,8 +270,8 @@ img {
     }
 
     .ngb-dp-weekday {
-      color: black;
-      font-family: Open Sans;
+      color: #1a191e;
+      font-family: 'Satoshi', 'Onest', sans-serif;
       font-size: 18px;
       margin: 0 0.2rem;
     }
@@ -262,7 +292,7 @@ img {
     width: 2rem;
 
     border: none;
-    font-family: 'Lato';
+    font-family: 'Satoshi', 'Onest', sans-serif;
     font-size: 18px;
     border-radius: 8px;
   }
@@ -272,7 +302,7 @@ img {
   }
 
   .custom-day.focused {
-    background-color: #1a191e;
+    background-color: #5029f4;
     color: #ffffff;
   }
 
@@ -646,29 +676,29 @@ $custom-theme: mat.m2-define-light-theme(
 /* ===== Datepickers in dark mode (desktop menu + mobile popups) ===== */
 html.dark .calenderMenu.mat-mdc-menu-panel,
 html.dark .calenderMenu .mat-mdc-menu-content {
-  background-color: #17142a !important;
+  background-color: #1e1a4f !important;
   color: #f4f2ff;
 }
 
 html.dark ngb-datepicker {
-  --bs-body-bg: #17142a;
-  --bs-tertiary-bg: #17142a;
-  --bs-border-color: #2a2545;
-  background-color: #17142a !important;
-  border-color: #2a2545 !important;
+  --bs-body-bg: #1e1a4f;
+  --bs-tertiary-bg: #1e1a4f;
+  --bs-border-color: #322c6e;
+  background-color: #1e1a4f !important;
+  border-color: #322c6e !important;
   color: #f4f2ff;
 
   .ngb-dp-header,
   .ngb-dp-month-name,
   .ngb-dp-weekdays,
   .ngb-dp-week {
-    background-color: #17142a !important;
+    background-color: #1e1a4f !important;
     color: #f4f2ff !important;
   }
 
   .ngb-dp-header,
   .ngb-dp-weekdays {
-    border-color: #2a2545 !important;
+    border-color: #322c6e !important;
   }
 
   .ngb-dp-weekday {
@@ -681,9 +711,9 @@ html.dark ngb-datepicker {
   }
 
   .ngb-dp-navigation-select select {
-    background-color: #0f0d1c;
+    background-color: #15113f;
     color: #f4f2ff;
-    border-color: #3a3458;
+    border-color: #423b80;
   }
 
   .ngb-dp-day,
@@ -730,9 +760,36 @@ html.dark input:-webkit-autofill:focus,
 html.dark input:-webkit-autofill:active,
 html.dark textarea:-webkit-autofill,
 html.dark select:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 1000px #0a0814 inset !important;
-  box-shadow: 0 0 0 1000px #0a0814 inset !important;
+  -webkit-box-shadow: 0 0 0 1000px #0e0b2b inset !important;
+  box-shadow: 0 0 0 1000px #0e0b2b inset !important;
   -webkit-text-fill-color: #f4f2ff !important;
   caret-color: #f4f2ff;
   transition: background-color 9999s ease-out 0s;
+}
+
+/* Datepickers use the brand typeface; ngb's default weekday labels are italic */
+ngb-datepicker,
+ngb-datepicker * {
+  font-family: 'Satoshi', 'Onest', sans-serif;
+}
+
+body.ar ngb-datepicker,
+body.ar ngb-datepicker * {
+  font-family: 'Noto Sans Arabic', sans-serif;
+}
+
+.ngb-dp-weekday {
+  font-style: normal !important;
+}
+
+/* The Orhas lockup is fixed artwork: never reorder the mark and wordmark in RTL */
+.brand__logo,
+.brand-lockup {
+  direction: ltr;
+}
+
+/* Directional chevrons point the reading direction in Arabic */
+[dir='rtl'] .dir-chevron {
+  display: inline-block;
+  transform: scaleX(-1);
 }

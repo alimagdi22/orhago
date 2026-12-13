@@ -10,7 +10,7 @@
       <span>
         {{ 'results.filter.title' | translate }}
         @if (activeFilterCount > 0) {
-          <span> · {{ activeFilterCount }}</span>
+          <span> · {{ (activeFilterCount) | arabicNumber }}</span>
         }
       </span>
     </button>
@@ -42,7 +42,7 @@
   </div>
 
   <p class="count">
-    {{ flightCount }}
+    {{ (flightCount) | arabicNumber }}
     {{ 'results.sort.flights' | translate }}
     <span aria-hidden="true"> · </span>
     {{ 'results.sort.taxesShort' | translate }}

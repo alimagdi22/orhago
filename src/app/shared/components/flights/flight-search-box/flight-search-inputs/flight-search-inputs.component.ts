@@ -192,7 +192,26 @@ export class FlightSearchInputsComponent implements AfterViewInit, OnInit {
     this.addReturnClicked.emit(null);
   }
 
+  // A destination the user picked (city "All airports" or airport) can lose its "selected" flag
+  // (e.g. a stray input event), which made Search fail silently. Re-confirm it from the picked place.
+  private syncSelectedFlags(): void {
+    this.flightSearchService.flightsArray.controls.forEach((group, i) => {
+      const picked = this.sharedService.selectedDestions[i];
+      if (!picked) return;
+      ([['departing', 'departingCity', 'isDepartingSelected'], ['landing', 'landingCity', 'isLandingSelected']] as const)
+        .forEach(([control, key, flag]) => {
+          const place: any = picked[key];
+          if (!place?.cityName || group.get(flag)?.value) return;
+          const code = place.isCitySelection ? place.cityCode : place.airportCode;
+          if (code && String(group.get(control)?.value || '') === `${place.cityName},${code}`) {
+            group.get(flag)?.setValue(true);
+          }
+        });
+    });
+  }
+
   onSubmit() {
+    this.syncSelectedFlags();
     this.flightSearchService.flightsArray.at(0)?.markAllAsTouched();
     this.flightSearchService.searchFlight?.get('returnDate')?.markAsTouched();
     if (this.hasSameEndpoints()) {

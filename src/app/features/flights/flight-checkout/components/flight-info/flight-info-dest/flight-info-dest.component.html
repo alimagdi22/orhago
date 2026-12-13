@@ -6,11 +6,9 @@
         {{ (isDepart ? (flightSegment.departureDate | date: 'shortTime' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') : (flightSegment.arrivalDate | date: 'shortTime' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US')) | arabicNumber }}
       </p>
       <p class="info__date">
-        {{
-          isDepart
+        {{ (isDepart
             ? (flightSegment.departureDate | date: 'dd MMM yyyy' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US')
-            : (flightSegment.arrivalDate | date: 'dd MMM yyyy' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US')
-        }}
+            : (flightSegment.arrivalDate | date: 'dd MMM yyyy' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US')) | arabicNumber }}
       </p>
     </div>
     <span class="info__airport">{{

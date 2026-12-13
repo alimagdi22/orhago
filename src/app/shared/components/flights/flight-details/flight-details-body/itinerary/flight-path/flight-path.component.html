@@ -9,7 +9,7 @@
       <img [src]="airlineLogo" title="Airport Logo" class="flight-path__right__airport__logo" />
       <div class="flight-path__right__airport__text">
         <p class="flight-path__right__airport__text__title">{{ airlineName }}</p>
-        <P class="flight-path__right__airport__text__class">{{flightSegment.flightAirline.airlineCode}} - {{flightSegment.flightInfo.flightNumber}}</P>
+        <P class="flight-path__right__airport__text__class"><bdi>{{flightSegment.flightAirline.airlineCode}} {{flightSegment.flightInfo.flightNumber}}</bdi></P>
         <p class="flight-path__right__airport__text__class">
           {{ 'flightDetails.itinerary.' + cabinClass | translate }}
         </p>

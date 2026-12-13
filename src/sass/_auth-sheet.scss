@@ -152,8 +152,8 @@ $auth-accent-dark: #8e7aff;
     }
 
     div input:not([type='checkbox']) {
-      border-color: #3a3458;
-      background: #0f0d1c;
+      border-color: #423b80;
+      background: #15113f;
       color: #f4f2ff;
 
       &::placeholder {
@@ -173,7 +173,7 @@ $auth-accent-dark: #8e7aff;
     }
 
     button.google {
-      border-color: #3a3458;
+      border-color: #423b80;
       background-color: transparent;
       color: #f4f2ff;
 
@@ -205,12 +205,12 @@ $auth-accent-dark: #8e7aff;
     --mdc-checkbox-selected-hover-icon-color: #{$auth-accent-dark};
     --mdc-checkbox-selected-focus-icon-color: #{$auth-accent-dark};
     --mdc-checkbox-selected-pressed-icon-color: #{$auth-accent-dark};
-    --mdc-checkbox-selected-checkmark-color: #0f0d1c;
+    --mdc-checkbox-selected-checkmark-color: #15113f;
   }
 
   :host-context(html.dark) #{$root} ::ng-deep .otp-input {
-    border-color: #3a3458;
-    background: #0f0d1c;
+    border-color: #423b80;
+    background: #15113f;
     color: #f4f2ff;
 
     &:focus {

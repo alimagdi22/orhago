@@ -125,7 +125,7 @@ export class AirlineInfoComponent implements OnInit, OnDestroy {
   }
 
   fetchAllAirlines(): void {
-    this.http.get<any>('https://cms.travasky.com/api/GetAllAirLines').subscribe({
+    this.http.get<any>('https://cms.orhas.com/api/GetAllAirLines').subscribe({
       next: (res) => {
         if (res && res.returnObject) {
           this.allAirlines = res.returnObject.map((item: any) => ({
@@ -152,7 +152,7 @@ export class AirlineInfoComponent implements OnInit, OnDestroy {
 
   fetchAirlineInfo(iataCode: string): void {
     this.isLoading = true;
-    this.http.get<any>(`https://cms.travasky.com/api/GetAirLineInfo?code=${iataCode}`).subscribe({
+    this.http.get<any>(`https://cms.orhas.com/api/GetAirLineInfo?code=${iataCode}`).subscribe({
       next: (res) => {
         if (res && res.returnObject) {
           this.airlineInfo = res.returnObject;

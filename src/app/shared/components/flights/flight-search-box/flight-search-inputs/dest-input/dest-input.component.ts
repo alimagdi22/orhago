@@ -258,7 +258,7 @@ export class DestInputComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   getFullAirportText(city: IAirPort): string {
-    return `${city.airportName} - ${city.countryName} (${city.airportCode})`;
+    return `${city.airportName}, ${city.countryName} (${city.airportCode})`;
   }
 
   private closeRecommendedMenu(): void {
@@ -505,7 +505,8 @@ export class DestInputComponent implements OnInit, OnChanges, OnDestroy {
     const group = this.flightSearchService.flightsArray.at(index);
     const selected = group.get(this.destination === 'departing' ? 'isDepartingSelected' : 'isLandingSelected')?.value;
     const control = group.get(this.destination);
-    return !selected && !String(control?.value || '').trim() && !!control?.touched;
+    // also when text is typed but nothing was picked from the list: never fail silently
+    return !selected && !!control?.touched;
   }
 
   ngOnDestroy(): void {

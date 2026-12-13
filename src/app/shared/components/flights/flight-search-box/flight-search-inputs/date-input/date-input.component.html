@@ -12,10 +12,10 @@ class="calander"
     <p class="calander__date">{{ 'home.search.selectDate' | translate }}</p>
     } @else {
     <p class="calander__date">
-        {{ flightSearchService.searchFlight.get('returnDate')?.value | date: 'EEE d MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }}
+        {{ (flightSearchService.searchFlight.get('returnDate')?.value | date: 'EEE d MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}
     </p>
     <p class="calander__day">
-        {{ flightSearchService.searchFlight.get('returnDate')?.value | date: 'EEEE' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }}
+        {{ (flightSearchService.searchFlight.get('returnDate')?.value | date: 'EEEE' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}
     </p>
     }
 } @else {
@@ -23,10 +23,10 @@ class="calander"
     <p class="calander__date">{{ 'home.search.selectDate' | translate }}</p>
   } @else {
     <p class="calander__date">
-      {{ flightSearchService.flightsArray.at(index).get('departingD')?.value | date: 'EEE d MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }}
+      {{ (flightSearchService.flightsArray.at(index).get('departingD')?.value | date: 'EEE d MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}
     </p>
     <p class="calander__day">
-      {{ flightSearchService.flightsArray.at(index).get('departingD')?.value | date: 'EEEE' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }}
+      {{ (flightSearchService.flightsArray.at(index).get('departingD')?.value | date: 'EEEE' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}
     </p>
   }
 }
@@ -42,7 +42,7 @@ class="calander"
       >
         <p class="date-summary__departing__title">{{ 'home.search.depart' | translate }}</p>
         <p class="date-summary__departing__date">
-          {{ flightSearchService.flightsArray.at(index).get('departingD')?.value | date: 'EEE, d MMM y' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }}
+          {{ (flightSearchService.flightsArray.at(index).get('departingD')?.value | date: 'EEE, d MMM y' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}
         </p>
       </div>
 
@@ -50,7 +50,7 @@ class="calander"
         <div class="date-summary__landing">
           <p class="date-summary__landing__title">{{ 'home.search.arrive' | translate }}</p>
           <p class="date-summary__landing__date">
-            {{ flightSearchService.searchFlight.get('returnDate')?.value | date: 'EEE, d MMM y' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }}
+            {{ (flightSearchService.searchFlight.get('returnDate')?.value | date: 'EEE, d MMM y' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}
           </p>
         </div>
       }
@@ -81,7 +81,7 @@ class="calander"
         (mouseenter)="isDayDisabled(date) ? null : hoveredDate = date"
         (mouseleave)="hoveredDate = null"
       >
-        {{ date.day }}
+        {{ (date.day) | arabicNumber }}
       </span>
     </ng-template>
   </mat-menu>

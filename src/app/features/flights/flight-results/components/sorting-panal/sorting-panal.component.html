@@ -7,7 +7,7 @@
 
   <div class="sort-foot">
     <p>
-      {{ flightResultService.response?.airItineraries.length }}
+      {{ (flightResultService.response?.airItineraries.length) | arabicNumber }}
       {{ 'results.sort.flights' | translate }}
       <span aria-hidden="true"> · </span>
       {{ 'results.sort.taxes' | translate }}

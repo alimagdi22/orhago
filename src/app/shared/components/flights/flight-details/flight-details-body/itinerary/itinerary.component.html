@@ -64,7 +64,7 @@
                 title="Calander Icon"
                 class="flight-info__path__date__calander"
               />
-              <p class="flight-info__path__date__text mb-0">{{ flight.flightDTO[0].departureDate | date: 'EEEE dd MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }}</p>
+              <p class="flight-info__path__date__text mb-0">{{ (flight.flightDTO[0].departureDate | date: 'EEEE dd MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}</p>
             </div>
 
             @for (flightSegment of flight.flightDTO; track flightSegment; let i = $index) {
@@ -95,7 +95,7 @@
                     <p *ngIf="getDayDiffBetweenSegments(flight.flightDTO[i].arrivalDate, flight.flightDTO[i + 1].departureDate) > 0">
                       +{{ getDayDiffBetweenSegments(flight.flightDTO[i].arrivalDate, flight.flightDTO[i + 1].departureDate) }}
                       {{translate.currentLang === 'en' ? 'Day' : 'يوم'}}{{ getDayDiffBetweenSegments(flight.flightDTO[i].arrivalDate, flight.flightDTO[i + 1].departureDate) > 1 ? 's' : '' }}</p>
-                    <p class="mb-0">{{ flight.flightDTO[i + 1].departureDate | date: 'EEEE dd MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }}</p>
+                    <p class="mb-0">{{ (flight.flightDTO[i + 1].departureDate | date: 'EEEE dd MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}</p>
                   </div>
                 </div>
               }

@@ -20,9 +20,13 @@
     width: 80px;
   }
 
+  // a real heading for screen readers / SEO, styled exactly like the old span
   &__title {
+    margin: 0;
     font-family: 'Satoshi', 'Onest', sans-serif;
+    font-size: inherit;
     font-weight: 600;
+    line-height: inherit;
   }
 
   &__paragraph {
@@ -32,8 +36,8 @@
 }
 
 :host-context(html.dark) .advantage {
-  background: #17142a;
-  border-color: #3a3458;
+  background: #1e1a4f;
+  border-color: #423b80;
   color: #f4f2ff;
 
   .advantage__paragraph {

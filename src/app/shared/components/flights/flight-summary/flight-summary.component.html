@@ -16,19 +16,19 @@
           </p>
           <p class="trip-bar__meta">
             @if (departDate) {
-              <span>{{ departDate | date: 'EEE d MMM' : undefined : dateLocale }}</span>
+              <span>{{ (departDate | date: 'EEE d MMM' : undefined : dateLocale) | arabicNumber }}</span>
             }
             @if (returnDate) {
-              <span> — {{ returnDate | date: 'EEE d MMM' : undefined : dateLocale }}</span>
+              <span> — {{ (returnDate | date: 'EEE d MMM' : undefined : dateLocale) | arabicNumber }}</span>
             }
             @if (adults) {
-              <span>  ·  {{ adults }} {{ (adults === 1 ? 'results.summary.adult' : 'results.summary.adults') | translate }}</span>
+              <span>  ·  {{ (adults) | arabicNumber }} {{ (adults === 1 ? 'results.summary.adult' : 'results.summary.adults') | translate }}</span>
             }
             @if (children) {
-              <span>{{ adults ? ', ' : '  ·  ' }}{{ children }} {{ (children === 1 ? 'results.summary.child' : 'results.summary.children') | translate }}</span>
+              <span>{{ adults ? ', ' : '  ·  ' }}{{ (children) | arabicNumber }} {{ (children === 1 ? 'results.summary.child' : 'results.summary.children') | translate }}</span>
             }
             @if (infants) {
-              <span>{{ adults || children ? ', ' : '  ·  ' }}{{ infants }} {{ (infants === 1 ? 'results.summary.infant' : 'results.summary.infants') | translate }}</span>
+              <span>{{ adults || children ? ', ' : '  ·  ' }}{{ (infants) | arabicNumber }} {{ (infants === 1 ? 'results.summary.infant' : 'results.summary.infants') | translate }}</span>
             }
             @if (cabinKey) {
               <span>  ·  {{ cabinKey | translate }}</span>

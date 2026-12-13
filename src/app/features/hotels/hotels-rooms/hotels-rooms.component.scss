@@ -300,7 +300,7 @@ nav {
 
 :host-context(html.dark) {
   display: block;
-  background: #0f0d1c;
+  background: #15113f;
   color: #f4f2ff;
 
   .search-box {
@@ -316,12 +316,12 @@ nav {
   }
 
   .details {
-    background: #17142a;
+    background: #1e1a4f;
     color: #f4f2ff;
   }
 
   .extra-links button {
-    background: #17142a;
+    background: #1e1a4f;
     border-color: #524a78;
     color: #f4f2ff;
   }

@@ -10,7 +10,7 @@
   transition: all 0.2s;
 
   &.focused {
-    background-color: #1a191e;
+    background-color: #5029f4;
     color: white;
   }
 
@@ -61,24 +61,24 @@
 :host-context(html.dark) {
   ::ng-deep .calenderMobile_datepicker {
     ngb-datepicker {
-      background-color: #17142a;
-      border-color: #2a2545;
+      background-color: #1e1a4f;
+      border-color: #322c6e;
     }
 
     .ngb-dp-header,
     .ngb-dp-month-name,
     .ngb-dp-weekdays,
     .ngb-dp-week {
-      background-color: #17142a !important;
+      background-color: #1e1a4f !important;
       color: #f4f2ff;
     }
 
     .ngb-dp-header {
-      border-bottom: 1px solid #2a2545;
+      border-bottom: 1px solid #322c6e;
     }
 
     .ngb-dp-weekdays {
-      border-bottom: 1px solid #2a2545;
+      border-bottom: 1px solid #322c6e;
     }
 
     .ngb-dp-weekday {
@@ -91,9 +91,9 @@
     }
 
     .ngb-dp-navigation-select select {
-      background-color: #17142a;
+      background-color: #1e1a4f;
       color: #f4f2ff;
-      border-color: #3a3458;
+      border-color: #423b80;
     }
 
     .ngb-dp-day.disabled {

@@ -18,14 +18,14 @@
   &.is-on {
     border-color: #5029f4;
     background: #f4f2ff;
-    color: #3f1fd1;
+    color: #5029f4;
     font-weight: 600;
   }
 }
 
 :host-context(html.dark) .sortedBox {
   background: transparent;
-  border-color: #3a3458;
+  border-color: #423b80;
   color: #f4f2ff;
 
   &.is-on {

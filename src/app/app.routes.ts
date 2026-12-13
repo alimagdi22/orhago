@@ -3,6 +3,7 @@ import { AboutUsComponent } from './features/about-us/about-us.component';
 import { ContactUsComponent } from './features/contact-us/contact-us.component';
 import { PrivacyPolicyComponent } from './features/privacy-policy/privacy-policy.component';
 import { TermsAndConditionsComponent } from './features/terms-and-conditions/terms-and-conditions.component';
+import { NotFoundComponent } from './features/not-found/not-found.component';
 
 export const routes: Routes = [
   {
@@ -51,11 +52,19 @@ export const routes: Routes = [
     path: 'terms',
     component: TermsAndConditionsComponent,
   },
+  {
+    path: 'terms-and-conditions',
+    component: TermsAndConditionsComponent,
+  },
   { path: 'hotels-results', loadChildren: () => import('./features/hotels/hotels-results/hotels-results.module').then(m => m.HotelsResultsModule) },
   { path: 'hotels-rooms', loadChildren: () => import('./features/hotels/hotels-rooms/hotels-rooms.module').then(m => m.HotelsRoomsModule) },
   { path: 'hotels-checkout', loadChildren: () => import('./features/hotels/hotels-checkout/hotels-checkout.module').then(m => m.HotelsCheckoutModule) },
   { path: 'paymentresult/hotel', loadChildren: () => import('./features/hotels/hotels-confirmation/hotels-confirmation.module').then(m => m.HotelsConfirmationModule) },
   { path: 'flights', loadChildren: () => import('./features/home/home.module').then((m) => m.HomeModule) },
   { path: 'hotels', loadChildren: () => import('./features/home/home.module').then((m) => m.HomeModule) },
-  { path: '**', redirectTo: '' },
+  {
+    path: '**',
+    component: NotFoundComponent,
+    data: { seo: { title: 'Page not found - Orhas', description: 'This page does not exist.', robots: 'noindex, follow' } },
+  },
 ];

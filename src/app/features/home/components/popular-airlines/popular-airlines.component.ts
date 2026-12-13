@@ -39,7 +39,7 @@ export class PopularAirlinesComponent implements OnInit {
 
   fetchAirlines(): void {
     this.isLoading = true;
-    this.http.get<any>('https://cms.travasky.com/api/GetAllAirLines').subscribe({
+    this.http.get<any>('https://cms.orhas.com/api/GetAllAirLines').subscribe({
       next: (res) => {
         if (res && res.returnObject) {
           this.popularAirlines = res.returnObject.map((item: any) => ({

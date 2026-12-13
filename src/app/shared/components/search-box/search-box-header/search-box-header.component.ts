@@ -19,9 +19,10 @@ export class SearchBoxHeaderComponent implements OnInit, OnDestroy {
   readonly tabs = [
     { index: 0, label: 'home.search.flights' },
     { index: 1, label: 'home.search.hotels' },
-    { index: 2, label: 'home.search.cars' },
-    { index: 3, label: 'home.search.transfers' },
-    { index: 4, label: 'home.search.packages' },
+    // Cars, Transfers and Packages come back here once those searches are built (QA F04):
+    // { index: 2, label: 'home.search.cars' },
+    // { index: 3, label: 'home.search.transfers' },
+    // { index: 4, label: 'home.search.packages' },
   ];
 
   constructor(private router: Router) {}

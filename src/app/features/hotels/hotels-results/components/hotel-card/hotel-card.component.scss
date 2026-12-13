@@ -132,7 +132,7 @@
 
     &--brand {
       background: #f4f2ff;
-      color: #3f1fd1;
+      color: #5029f4;
     }
 
     &--deal {
@@ -236,8 +236,8 @@
 }
 
 :host-context(html.dark) .hotel-card {
-  border-color: #2a2545;
-  background: #17142a;
+  border-color: #322c6e;
+  background: #1e1a4f;
   box-shadow: none;
   color: #f4f2ff;
 
@@ -266,7 +266,7 @@
   }
 
   .chip {
-    background: #2a2545;
+    background: #322c6e;
     color: #f4f2ff;
 
     &--brand {
@@ -275,7 +275,7 @@
     }
 
     &--deal {
-      background: #1f1b36;
+      background: #27225e;
       color: #2fbf74;
     }
   }
@@ -350,7 +350,7 @@
   }
 
   :host-context(html.dark) .hotel-card__aside {
-    border-top-color: #2a2545;
+    border-top-color: #322c6e;
   }
 }
 

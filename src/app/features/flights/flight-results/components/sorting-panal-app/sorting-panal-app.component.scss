@@ -129,7 +129,7 @@
 :host-context(html.dark) {
   .mobile-tools {
     padding-bottom: 12px;
-    border-bottom: 1px solid #2a2545;
+    border-bottom: 1px solid #322c6e;
   }
 
   .count {
@@ -137,7 +137,7 @@
   }
 
   .chip {
-    background: #17142a;
+    background: #1e1a4f;
     border-color: #524a78;
     color: #f4f2ff;
 
@@ -149,8 +149,8 @@
   }
 
   .sort-menu__list {
-    background: #17142a;
-    border-color: #3a3458;
+    background: #1e1a4f;
+    border-color: #423b80;
 
     button {
       color: #f4f2ff;
@@ -163,6 +163,6 @@
   }
 
   .mobile-sidebar-panel {
-    background: #17142a;
+    background: #1e1a4f;
   }
 }

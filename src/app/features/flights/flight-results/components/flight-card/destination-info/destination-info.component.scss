@@ -81,3 +81,15 @@
     }
   }
 }
+
+.dest__day-offset {
+  top: -0.7em;
+  margin-inline-start: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #e5484d;
+}
+
+:host-context(html.dark) .dest__day-offset {
+  color: #ff8a8f;
+}

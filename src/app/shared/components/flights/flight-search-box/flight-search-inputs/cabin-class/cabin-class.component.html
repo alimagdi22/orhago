@@ -2,7 +2,7 @@
   <p class="cabin__placeholder">{{ 'home.search.passenger' | translate }}</p>
   <p class="cabin__guests">
     @if ((flightSearchService.searchFlight.get('passengers.child')?.value || 0) + (flightSearchService.searchFlight.get('passengers.infant')?.value || 0) === 0) {
-      {{ flightSearchService.searchFlight.get('passengers.adults')?.value }} {{ 'home.search.adult' | translate }}
+      {{ (flightSearchService.searchFlight.get('passengers.adults')?.value) | arabicNumber }} {{ 'home.search.adult' | translate }}
     } @else {
       {{ getTotalPassenger }} {{ 'home.search.guest' | translate }}
     }
@@ -20,7 +20,7 @@
         <div class="cabin-menu__guests__list__item__btns">
           <button class="cabin-menu__guests__list__item__btns__left" (click)="changeAdultValue('decrease')">-</button>
           <span class="cabin-menu__guests__list__item__btns__counter">
-            {{ flightSearchService.searchFlight.get('passengers')?.get('adults')?.value }}
+            {{ (flightSearchService.searchFlight.get('passengers')?.get('adults')?.value) | arabicNumber }}
           </span>
           <button class="cabin-menu__guests__list__item__btns__right" (click)="changeAdultValue('increase')">+</button>
         </div>
@@ -31,7 +31,7 @@
         <div class="cabin-menu__guests__list__item__btns">
           <button class="cabin-menu__guests__list__item__btns__left" (click)="changeChildValue('decrease')">-</button>
           <span class="cabin-menu__guests__list__item__btns__counter">
-            {{ flightSearchService.searchFlight.get('passengers')?.get('child')?.value }}
+            {{ (flightSearchService.searchFlight.get('passengers')?.get('child')?.value) | arabicNumber }}
           </span>
           <button class="cabin-menu__guests__list__item__btns__right" (click)="changeChildValue('increase')">+</button>
         </div>
@@ -42,7 +42,7 @@
         <div class="cabin-menu__guests__list__item__btns">
           <button class="cabin-menu__guests__list__item__btns__left" (click)="changeInfantValue('decrease')">-</button>
           <span class="cabin-menu__guests__list__item__btns__counter">
-            {{ flightSearchService.searchFlight.get('passengers')?.get('infant')?.value }}
+            {{ (flightSearchService.searchFlight.get('passengers')?.get('infant')?.value) | arabicNumber }}
           </span>
           <button class="cabin-menu__guests__list__item__btns__right" (click)="changeInfantValue('increase')">+</button>
         </div>

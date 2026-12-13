@@ -1,5 +1,5 @@
 import { afterNextRender, Component, ElementRef, inject, NgZone, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { AuthService, FlightSearchService, UserProfileService, VERIFY_TOKEN_STATUS } from 'rp-travel-ui';
 import { MostSearchedFlightsService } from './components/flight-deals/most-searched-flights.service';
@@ -23,6 +23,12 @@ export class HomeComponent implements OnInit, OnDestroy {
   private zone = inject(NgZone);
 
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
+
+  /** /hotels reuses this page: give it hotel copy instead of the flights pitch */
+  get isHotelsPage(): boolean {
+    return this.router.url.split('?')[0].toLowerCase() === '/hotels';
+  }
   private authService = inject(AuthService);
   private userProfileService = inject(UserProfileService);
   public flightSearchService = inject(FlightSearchService);
@@ -56,7 +62,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     const isMobile = window.matchMedia('(max-width: 1100px)').matches;
     const maxMedia = isMobile ? 232 : 560; // design heights
-    const minMedia = isMobile ? 190 : 420; // keep room for the hero copy
+    const minMedia = isMobile ? 190 : 420; // keep room for the hero copy (mobile: CSS min-height, grows with the copy)
 
     const mediaRect = media.getBoundingClientRect();
     const heroTop = mediaRect.top + window.scrollY;

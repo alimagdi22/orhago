@@ -59,7 +59,9 @@ export class SeoService {
       urlSeo = SEO_METADATA['aboutUs'] || {};
     } else if (url.includes('/contact-us')) {
       urlSeo = SEO_METADATA['contactUs'] || {};
-    } else if (url.includes('/terms-and-conditions')) {
+    } else if (url === '/hotels') {
+      urlSeo = SEO_METADATA['hotelsHome'] || {};
+    } else if (url.includes('/terms-and-conditions') || url === '/terms') {
       urlSeo = SEO_METADATA['terms'] || {};
     } else if (url.includes('/privacy-policy')) {
       urlSeo = SEO_METADATA['privacyPolicy'] || {};

@@ -28,7 +28,7 @@
   transition: box-shadow 0.2s;
 
   :host-context(html.dark) & {
-    background: #0f0d1c;
+    background: #15113f;
   }
 }
 
@@ -56,6 +56,8 @@
   &__logo {
     display: inline-flex;
     align-items: center;
+    // the lockup is fixed artwork: mark stays left of the wordmark in Arabic too
+    direction: ltr;
     width: 76px;
     height: 28px;
     gap: 4px;
@@ -263,7 +265,7 @@
   font-family: 'Satoshi', 'Onest', sans-serif;
 
   :host-context(html.dark) & {
-    background: #0f0d1c;
+    background: #15113f;
     color: #f4f2ff;
   }
 
@@ -363,7 +365,15 @@
         gap: 12px;
 
         .menu-icon {
-          font-size: 18px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 22px;
+          color: #646081;
+
+          svg {
+            display: block;
+          }
         }
 
         .flag-icon {
@@ -808,7 +818,7 @@
     color: #9c96be;
 
     & + button::before {
-      background: #3a3458;
+      background: #423b80;
     }
 
     &.active {
@@ -822,11 +832,11 @@
   }
 
   .sidebar-drawer {
-    background: #17142a;
+    background: #1e1a4f;
     box-shadow: 0 0 25px rgba(0, 0, 0, 0.45);
 
     .sidebar-header {
-      border-bottom-color: #3a3458;
+      border-bottom-color: #423b80;
     }
 
     .close-btn {
@@ -838,10 +848,10 @@
     }
 
     .sidebar-menu li {
-      border-bottom-color: #2a2545;
+      border-bottom-color: #322c6e;
 
       &:hover {
-        background: #221c45;
+        background: #29235f;
       }
 
       .menu-label {
@@ -856,56 +866,56 @@
   }
 
   .popup-card {
-    background: #17142a;
-    border-color: #3a3458;
+    background: #1e1a4f;
+    border-color: #423b80;
 
     .header-title h3 {
       color: #f4f2ff;
     }
 
     .popup-close-btn {
-      background: #221c45;
+      background: #29235f;
       color: #c9c4e4;
 
       &:hover {
-        background: #2a2545;
+        background: #322c6e;
         color: #f4f2ff;
       }
     }
 
     .popup-tabs {
-      background: #221c45;
+      background: #29235f;
 
       .tab-btn {
         color: #9c96be;
 
         &.active {
-          background: #17142a;
+          background: #1e1a4f;
           color: #f4f2ff;
         }
       }
     }
 
     .search-input {
-      border-color: #3a3458;
-      background: #1f1b36;
+      border-color: #423b80;
+      background: #27225e;
       color: #f4f2ff;
 
       &:focus {
-        background: #17142a;
+        background: #1e1a4f;
         border-color: #6d4ff8;
       }
     }
 
     .popup-option {
       &:hover {
-        background: #221c45;
-        border-color: #3a3458;
+        background: #29235f;
+        border-color: #423b80;
       }
 
       &.selected {
         background: #221566;
-        border-color: #3a3458;
+        border-color: #423b80;
 
         .currency-code,
         .option-name,
@@ -922,7 +932,7 @@
 
     .currency-list {
       &::-webkit-scrollbar-track {
-        background: #221c45;
+        background: #29235f;
       }
 
       &::-webkit-scrollbar-thumb {
@@ -930,4 +940,14 @@
       }
     }
   }
+}
+
+:host-context(html.dark) .menu-icon {
+  color: #c9c4e4 !important;
+}
+
+// directional chevrons mirror in Arabic
+:host-context([dir='rtl']) .arrow-icon {
+  display: inline-block;
+  transform: scaleX(-1);
 }

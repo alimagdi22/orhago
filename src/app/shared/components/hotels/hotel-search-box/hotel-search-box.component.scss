@@ -33,7 +33,7 @@
 
     label {
       margin-bottom: 8px;
-      font-family: Open Sans;
+      font-family: 'Satoshi', 'Onest', sans-serif;
       font-weight: 600;
       font-size: 14px;
       line-height: 100%;
@@ -43,7 +43,7 @@
 
     input, select {
       border: none;
-      font-family: Open Sans;
+      font-family: 'Satoshi', 'Onest', sans-serif;
       font-weight: 700;
       font-size: 14px;
       line-height: 100%;
@@ -304,7 +304,7 @@
 }
 
 .head{
-  font-family: Open Sans;
+  font-family: 'Satoshi', 'Onest', sans-serif;
   font-weight: 600;
   font-size: 14px;
   line-height: 100%;
@@ -334,7 +334,7 @@
   ::ng-deep .location-group,
   ::ng-deep .date-group .form-group,
   ::ng-deep .selector-summary {
-    background: #0a0814 !important;
+    background: #0e0b2b !important;
     border-color: #524a78 !important;
     color: #f4f2ff;
   }

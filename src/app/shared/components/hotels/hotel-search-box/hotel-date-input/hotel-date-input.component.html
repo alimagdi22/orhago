@@ -9,7 +9,7 @@
 
     <div class="input-group">
       <div class="date-display">
-        {{ checkInControl.value | date: 'EEE d MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }}
+        {{ (checkInControl.value | date: 'EEE d MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}
       </div>
     </div>
   </div>
@@ -24,7 +24,7 @@
 
     <div class="input-group">
       <div class="date-display">
-        {{ checkOutControl.value | date: 'EEE d MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }}
+        {{ (checkOutControl.value | date: 'EEE d MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}
       </div>
     </div>
   </div>
@@ -44,14 +44,14 @@
     <button type="button" class="date-summary__departing" (click)="switchCalendar('checkIn', $event)">
       <p class="date-summary__departing__title">{{ 'searchBox.checkIn' | translate }}</p>
       <p class="date-summary__departing__date">
-        {{ checkInControl.value | date: 'EEE, d MMM y' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }}
+        {{ (checkInControl.value | date: 'EEE, d MMM y' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}
       </p>
     </button>
 
     <button type="button" class="date-summary__landing" (click)="switchCalendar('checkOut', $event)">
       <p class="date-summary__landing__title">{{ 'searchBox.checkOut' | translate }}</p>
       <p class="date-summary__landing__date">
-        {{ checkOutControl.value | date: 'EEE, d MMM y' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US' }}
+        {{ (checkOutControl.value | date: 'EEE, d MMM y' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}
       </p>
     </button>
   </div>
@@ -93,7 +93,7 @@
       [class.range]="isInRange(date)"
       [class.disabled]="isDisabled(date)"
     >
-      {{ date.day }}
+      {{ (date.day) | arabicNumber }}
     </span>
   </ng-template>
 </mat-menu>

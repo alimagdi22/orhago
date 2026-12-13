@@ -11,7 +11,7 @@
       <div class="cabin-menu__guests__list__item__btns">
         <button class="cabin-menu__guests__list__item__btns__left" (click)="changeAdultValue('decrease')">-</button>
         <span class="cabin-menu__guests__list__item__btns__counter">
-          {{ flightSearchService.searchFlight.get('passengers')?.get('adults')?.value }}
+          {{ (flightSearchService.searchFlight.get('passengers')?.get('adults')?.value) | arabicNumber }}
         </span>
         <button class="cabin-menu__guests__list__item__btns__right" (click)="changeAdultValue('increase')">
           +
@@ -24,7 +24,7 @@
       <div class="cabin-menu__guests__list__item__btns">
         <button class="cabin-menu__guests__list__item__btns__left" (click)="changeChildValue('decrease')">-</button>
         <span class="cabin-menu__guests__list__item__btns__counter">
-          {{ flightSearchService.searchFlight.get('passengers')?.get('child')?.value }}
+          {{ (flightSearchService.searchFlight.get('passengers')?.get('child')?.value) | arabicNumber }}
         </span>
         <button class="cabin-menu__guests__list__item__btns__right" (click)="changeChildValue('increase')">
           +
@@ -39,7 +39,7 @@
           -
         </button>
         <span class="cabin-menu__guests__list__item__btns__counter">
-          {{ flightSearchService.searchFlight.get('passengers')?.get('infant')?.value }}
+          {{ (flightSearchService.searchFlight.get('passengers')?.get('infant')?.value) | arabicNumber }}
         </span>
         <button class="cabin-menu__guests__list__item__btns__right" (click)="changeInfantValue('increase')">
           +

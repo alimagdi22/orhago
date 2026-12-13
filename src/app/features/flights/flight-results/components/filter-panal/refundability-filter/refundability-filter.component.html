@@ -3,11 +3,11 @@
     <ng-container formGroupName="flexibleTickets">
       <div class="check-row">
         <mat-checkbox color="primary" formControlName="refund">{{ 'results.filter.refundable' | translate }}</mat-checkbox>
-        <span class="check-row__count">{{ flightResultService.refundedItineries }}</span>
+        <span class="check-row__count">{{ flightResultService.refundedItineries | arabicNumber }}</span>
       </div>
       <div class="check-row">
         <mat-checkbox color="primary" formControlName="nonRefund">{{ 'results.filter.nonRefundable' | translate }}</mat-checkbox>
-        <span class="check-row__count">{{ flightResultService.nonRefundedItieneries }}</span>
+        <span class="check-row__count">{{ flightResultService.nonRefundedItieneries | arabicNumber }}</span>
       </div>
     </ng-container>
   </ng-container>

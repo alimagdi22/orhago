@@ -80,7 +80,7 @@
 }
 
 :host-context(html.dark) .trip-bar {
-  background: #17142a;
+  background: #1e1a4f;
   color: #f4f2ff;
 
   .trip-bar__meta {
@@ -88,7 +88,7 @@
   }
 
   .trip-bar__modify {
-    background: #0a0814;
+    background: #0e0b2b;
     border-color: #524a78;
     color: #f4f2ff;
   }
@@ -147,7 +147,7 @@
 
 :host-context(html.dark) .trip-bar__inner {
   @media (max-width: 1000px) {
-    background: #17142a;
+    background: #1e1a4f;
   }
 }
 

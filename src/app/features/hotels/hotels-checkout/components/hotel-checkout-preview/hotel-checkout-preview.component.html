@@ -24,11 +24,11 @@
     <div class="stay-card__meta">
       <div>
         <span class="label">{{ 'hotelCheckout.Check In' | translate }}</span>
-        <strong>{{ checkInDate | date: 'EEE d MMM y' }}</strong>
+        <strong>{{ (checkInDate | date: 'EEE d MMM y') | arabicNumber }}</strong>
       </div>
       <div>
         <span class="label">{{ 'hotelCheckout.Check Out' | translate }}</span>
-        <strong>{{ checkOutDate | date: 'EEE d MMM y' }}</strong>
+        <strong>{{ (checkOutDate | date: 'EEE d MMM y') | arabicNumber }}</strong>
       </div>
       <div>
         <span class="label">{{ 'hotelCheckout.Stay' | translate }}</span>

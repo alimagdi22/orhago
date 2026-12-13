@@ -76,9 +76,9 @@
       height: 40px;
       width: 40px;
       border-radius: 50%;
-      border: 1px solid #213567;
+      border: 1px solid #5029f4;
       background: transparent;
-      color: #213567;
+      color: #5029f4;
       font-size: 16px;
       line-height: 1;
       cursor: pointer;
@@ -86,8 +86,8 @@
 
       &:last-child {
         color: #ffffff;
-        border-color: #1a191e;
-        background-color: #1a191e;
+        border-color: #5029f4;
+        background-color: #5029f4;
       }
 
       &:hover:not(:disabled) {
@@ -154,7 +154,7 @@
 
     .save-btn {
       height: 48px;
-      background-color: #1a191e;
+      background-color: #5029f4;
       color: #ffffff;
       border: none;
       border-radius: 10px;
@@ -176,12 +176,12 @@
   color: #f4f2ff;
 
   .summary-display {
-    border-color: #3a3458;
+    border-color: #423b80;
     background: #221566;
   }
 
   .room-configuration {
-    border-bottom-color: #2a2545;
+    border-bottom-color: #322c6e;
   }
 
   .counter button {
@@ -196,14 +196,14 @@
   }
 
   .age-selector select {
-    background-color: #0f0d1c;
-    border-color: #3a3458;
+    background-color: #15113f;
+    border-color: #423b80;
     color: #f4f2ff;
   }
 
   .panel-footer {
     .add-room-btn {
-      border-color: #3a3458;
+      border-color: #423b80;
 
       &:hover {
         border-color: #8e7aff;

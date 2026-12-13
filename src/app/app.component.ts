@@ -411,16 +411,18 @@ export class AppComponent implements OnInit {
 
   }
 
+  // One Tap must be initialised once per page load; it was being set up from two places
+  private static googleOneTapStarted = false;
+
   private initializeGoogleOneTap() {
     if (typeof window === 'undefined') return;
 
-    let prompted = false;
     const loadScriptAndPrompt = () => {
-      if (prompted) return;
+      if (AppComponent.googleOneTapStarted) return;
       if (typeof google === 'undefined' || !google?.accounts?.id) {
         return;
       }
-      prompted = true;
+      AppComponent.googleOneTapStarted = true;
 
       try {
         google.accounts.id.initialize({

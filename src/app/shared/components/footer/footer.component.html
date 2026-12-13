@@ -18,9 +18,7 @@
         <li>
           <a routerLink="about-us" (click)="onNavigate()">{{ 'footer.links.aboutUs' | translate }}</a>
         </li>
-        <li>
-          <a routerLink="#" (click)="onNavigate()">{{ 'footer.links.application' | translate }}</a>
-        </li>
+        <!-- "Application" removed: it linked to a dead route (/%23). Restore with the real app-store link. -->
         <li>
           <a routerLink="contact-us" (click)="onNavigate()">{{ 'footer.links.contactUs' | translate }}</a>
         </li>
@@ -68,9 +66,10 @@
   <div class="container footer-bottom">
     <p [innerHTML]="'footer.copyright' | translate"></p>
     <div class="social-icons">
-      <a href="https://www.facebook.com"><img src="assets/icons/facebook-icon.svg" alt="Facebook" /></a>
-      <a href="https://x.com/orhasInfo"><img src="assets/icons/linkedin-icon.svg" alt="LinkedIn" /></a>
-      <a href="https://www.instagram.com/orhasinfo/"><img src="assets/icons/instagram-icon.svg" alt="Instagram" /></a>
+      <!-- Facebook hidden until the Orhas page URL is confirmed (it pointed at facebook.com):
+      <a href="https://www.facebook.com/ORHAS_PAGE" target="_blank" rel="noopener" aria-label="Orhas on Facebook"><img src="assets/icons/facebook-icon.svg" alt="" /></a> -->
+      <a href="https://x.com/orhasInfo" target="_blank" rel="noopener" aria-label="Orhas on X"><img src="assets/icons/x-icon-social.svg" alt="" /></a>
+      <a href="https://www.instagram.com/orhasinfo/" target="_blank" rel="noopener" aria-label="Orhas on Instagram"><img src="assets/icons/instagram-icon.svg" alt="" /></a>
     </div>
   </div>
 </footer>

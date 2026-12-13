@@ -44,6 +44,6 @@
        [class.check-in]="date.month === currentMonth && isCheckInDate(date)"
        [class.check-out]="date.month === currentMonth && isCheckOutDate(date)"
        [class.outside]="date.month !== currentMonth">
-    {{ date.day }}
+    {{ (date.day) | arabicNumber }}
   </div>
 </ng-template>

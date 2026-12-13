@@ -12,7 +12,7 @@
 
   &__media {
     height: 148px;
-    background: linear-gradient(160deg, #ffba26 0%, #5029f4 55%, #15113f 100%);
+    background: linear-gradient(160deg, #ffac00 0%, #5029f4 55%, #15113f 100%);
 
     img {
       display: block;
@@ -57,8 +57,8 @@
 }
 
 :host-context(html.dark) .fare-card {
-  background: #17142a;
-  border-color: #3a3458;
+  background: #1e1a4f;
+  border-color: #423b80;
   color: #f4f2ff;
 
   .fare-card__meta,

@@ -423,8 +423,8 @@
 
 :host-context(html.dark) {
   .payment-card-container {
-    background: #17142a;
-    border-color: #3a3458;
+    background: #1e1a4f;
+    border-color: #423b80;
     color: #f4f2ff;
   }
 
@@ -437,7 +437,7 @@
   }
 
   .amount-box {
-    background: #0a0814;
+    background: #0e0b2b;
     color: #f4f2ff;
   }
 
@@ -450,16 +450,16 @@
   }
 
   .amount-total {
-    border-top-color: #2a2545;
+    border-top-color: #322c6e;
   }
 
   .payment-btn {
-    background: #0a0814;
+    background: #0e0b2b;
     border-color: #524a78;
     color: #c9c4e4;
 
     &:hover {
-      background: #17142a;
+      background: #1e1a4f;
     }
 
     &.selected {
@@ -472,7 +472,7 @@
   .custom-payment-input,
   input,
   select {
-    background: #0a0814;
+    background: #0e0b2b;
     border-color: #524a78;
     color: #f4f2ff;
   }

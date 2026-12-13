@@ -34,9 +34,11 @@
         <div class="product-nav">
           <a routerLink="/" [class.is-current]="isFlightsRoute">{{ 'navbar.flights' | translate }}</a>
           <a routerLink="/hotels" [class.is-current]="isHotelsRoute">{{ 'navbar.hotels' | translate }}</a>
+          <!-- Cars, Transfers and Deals are hidden until those sections exist (QA F06):
           <button type="button">{{ 'navbar.cars' | translate }}</button>
           <button type="button">{{ 'navbar.transfers' | translate }}</button>
           <button type="button">{{ 'navbar.deals' | translate }}</button>
+          -->
         </div>
       <!-- } -->
 
@@ -160,24 +162,10 @@
             <span class="menu-label">{{ 'navbar.hotels' | translate }}</span>
           </div>
         </li>
-        <li>
-          <div class="menu-item-content">
-            <span class="menu-label">{{ 'navbar.cars' | translate }}</span>
-          </div>
-        </li>
-        <li>
-          <div class="menu-item-content">
-            <span class="menu-label">{{ 'navbar.transfers' | translate }}</span>
-          </div>
-        </li>
-        <li>
-          <div class="menu-item-content">
-            <span class="menu-label">{{ 'navbar.deals' | translate }}</span>
-          </div>
-        </li>
+        <!-- Cars, Transfers and Deals are hidden until those sections exist (QA F06) -->
         <li (click)="onManageBookingMobile()">
           <div class="menu-item-content">
-            <span class="menu-icon">📋</span>
+            <span class="menu-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h4"/></svg></span>
             <span class="menu-label">{{ 'navbar.manageBooking' | translate }}</span>
           </div>
           <span class="arrow-icon">›</span>
@@ -185,7 +173,7 @@
 
         <li class="lang-menu-item">
           <div class="menu-item-content">
-            <span class="menu-icon">🌐</span>
+            <span class="menu-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span>
             <span class="menu-label">{{ translate.currentLang === 'en' ? 'Language' : 'اللغة' }}</span>
           </div>
           <div class="lang-switch" role="group" [attr.aria-label]="translate.currentLang === 'en' ? 'Language' : 'اللغة'">
@@ -202,7 +190,7 @@
                 width="22"
                 height="16"
                 [src]="this.homePageService.selectedCurrency['Image_Url']"
-                title="Flag Icon"
+                alt=""
               />
             }
             <span class="menu-label">{{ translate.currentLang === 'en' ? 'Currency' : 'العملة' }}</span>
@@ -220,7 +208,7 @@
         } @else {
           <li (click)="onClickSignInMobile()">
             <div class="menu-item-content">
-              <span class="menu-icon">👤</span>
+              <span class="menu-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
               <span class="menu-label">{{ 'navbar.signIn' | translate }}</span>
             </div>
             <span class="arrow-icon">›</span>
@@ -233,7 +221,7 @@
 <!-- Desktop Mat-Menus (Kept for backward safety) -->
 <mat-menu #currencyMenu="matMenu">
   <button mat-menu-item *ngFor="let currency of this.homePageService.allCurrency" (click)="updateCurrency(currency)">
-    <img width="25" height="25" [src]="currency.Image_Url" title="Currency Icon" />
+    <img width="25" height="25" [src]="currency.Image_Url" alt="" />
     {{ currency['Currency_Code'] | currencyLabel }}
   </button>
 </mat-menu>

@@ -1,3 +1,8 @@
 :host {
   display: block;
 }
+
+.check-row.is-empty {
+  opacity: 0.45;
+  pointer-events: none;
+}

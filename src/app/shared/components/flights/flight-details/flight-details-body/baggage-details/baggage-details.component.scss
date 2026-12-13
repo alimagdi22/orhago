@@ -194,17 +194,17 @@
   }
 
   hr.desktop-only-hr {
-    border-color: #3a3458;
+    border-color: #423b80;
     opacity: 1;
   }
 
   @media (max-width: 768px) {
     .baggage-line {
-      background-color: #1f1b36;
-      border-color: #2a2545;
+      background-color: #27225e;
+      border-color: #322c6e;
 
       .baggage-type {
-        background-color: #2a2545;
+        background-color: #322c6e;
         color: #c9c4e4;
       }
 
@@ -214,7 +214,7 @@
 
       .baggage-entry,
       .hand-baggage {
-        border-top-color: #2a2545;
+        border-top-color: #322c6e;
       }
 
       .baggage-entry,
@@ -224,7 +224,7 @@
     }
 
     .baggage-note {
-      background-color: #1f1b36;
+      background-color: #27225e;
       color: #9c96be;
     }
   }

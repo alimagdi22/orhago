@@ -56,7 +56,7 @@
 
 .partners__eyebrow {
   margin: 0 0 10px;
-  color: #ffba26;
+  color: #ffac00;
   font-size: 11px;
   font-weight: 700;
   line-height: 1.2;
@@ -225,16 +225,20 @@
     min-width: 0;
   }
 
+  // full airline names: wrap to two lines on a smaller step instead of truncating
   &__name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1.25;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
   }
 
   &__meta {
+    white-space: nowrap;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -247,7 +251,7 @@
     padding: 2px 6px;
     border-radius: 6px;
     background: #f4f2ff;
-    color: #3f1fd1;
+    color: #5029f4;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.4px;
@@ -261,7 +265,7 @@
     height: 32px;
     border-radius: 50%;
     background: #f4f2ff;
-    color: #3f1fd1;
+    color: #5029f4;
     transition:
       background-color 0.2s,
       color 0.2s;
@@ -327,22 +331,22 @@
 /* ---------- Dark mode ---------- */
 :host-context(html.dark) {
   .partners__panel {
-    border: 1px solid #2a2545;
+    border: 1px solid #322c6e;
   }
 
   .airline-tile {
-    border-color: #2a2545;
-    background: #17142a;
+    border-color: #322c6e;
+    background: #1e1a4f;
     color: #f4f2ff;
 
     &:hover {
       border-color: #524a78;
-      background: #1f1b36;
+      background: #27225e;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 
       .airline-tile__arrow {
         background: #8e7aff;
-        color: #0f0d1c;
+        color: #15113f;
       }
     }
 
@@ -356,19 +360,19 @@
     }
 
     &__code {
-      background: #241c45;
+      background: #2b2563;
       color: #b7a6ff;
     }
 
     &__arrow {
-      background: #241c45;
+      background: #2b2563;
       color: #b7a6ff;
     }
 
     &--skeleton {
       .airline-tile__logo,
       .airline-tile__lines span {
-        background: linear-gradient(90deg, #1f1b36 0%, #2a2545 50%, #1f1b36 100%);
+        background: linear-gradient(90deg, #27225e 0%, #322c6e 50%, #27225e 100%);
         background-size: 200% 100%;
       }
     }

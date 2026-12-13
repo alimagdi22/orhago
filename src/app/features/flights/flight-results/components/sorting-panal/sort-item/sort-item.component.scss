@@ -13,7 +13,7 @@
   border-radius: 16px;
   background: #ffffff;
   color: #1a191e;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Satoshi', 'Onest', sans-serif;
   text-align: start;
   cursor: pointer;
 }
@@ -58,8 +58,8 @@
 
 :host-context(html.dark) {
   .sort-card {
-    background: #17142a;
-    border-color: #3a3458;
+    background: #1e1a4f;
+    border-color: #423b80;
     color: #f4f2ff;
   }
 

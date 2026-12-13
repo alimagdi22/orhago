@@ -5,7 +5,7 @@
         <div class="dest__placeholder">
           <span>{{ (destination === 'departing' ? 'home.search.from' : 'home.search.to') | translate }}</span>
           @if (hasValue()) {
-            <div (click)="clearInput(destination === 'departing' ? 'departingCity' : 'landingCity', index); $event.stopPropagation()" class="dest__placeholder__clear">x</div>
+            <div (click)="clearInput(destination === 'departing' ? 'departingCity' : 'landingCity', index); $event.stopPropagation()" class="dest__placeholder__clear" role="button" [attr.aria-label]="'searchBox.close' | translate">&times;</div>
           }
         </div>
 
@@ -17,10 +17,10 @@
           <p class="dest__airport-id">
             @if (isCitySelected()) {
               {{ sharedService.selectedDestions[index][destination === 'departing' ? 'departingCity' : 'landingCity']?.airportCode }}
-              . {{ 'searchBox.allAirports' | translate }}
+              · {{ 'searchBox.allAirports' | translate }}
             } @else {
               {{ sharedService.selectedDestions[index][destination === 'departing' ? 'departingCity' : 'landingCity']?.airportCode }}
-              . {{ sharedService.selectedDestions[index][destination === 'departing' ? 'departingCity' : 'landingCity']?.airportName }}
+              · {{ sharedService.selectedDestions[index][destination === 'departing' ? 'departingCity' : 'landingCity']?.airportName }}
             }
           </p>
           <input
@@ -28,7 +28,9 @@
             [formControlName]="destination"
             class="custom-input sr-only-input"
             type="text"
-            aria-label="City"
+            [attr.aria-label]="(destination === 'departing' ? 'home.search.from' : 'home.search.to') | translate"
+            [attr.aria-invalid]="isDestNotValid(index) || samePlaceError"
+            [attr.aria-describedby]="isDestNotValid(index) || samePlaceError ? destination + '-error-' + index : null"
             matInput
             [matAutocomplete]="autoa"
             [placeholder]="(destination === 'departing' ? 'home.search.leavingFrom' : 'home.search.goingTo') | translate"
@@ -44,7 +46,9 @@
               [readonly]="sharedService.screenWidth < 1200"
               class="custom-input w-100"
               type="text"
-              aria-label="City"
+              [attr.aria-label]="(destination === 'departing' ? 'home.search.from' : 'home.search.to') | translate"
+            [attr.aria-invalid]="isDestNotValid(index) || samePlaceError"
+            [attr.aria-describedby]="isDestNotValid(index) || samePlaceError ? destination + '-error-' + index : null"
               matInput
               [matAutocomplete]="autoa"
               [placeholder]="(destination === 'departing' ? 'home.search.leavingFrom' : 'home.search.goingTo') | translate"
@@ -76,7 +80,7 @@
                   <div class="dropdown-list__item__text-container d-flex justify-content-between align-items-center w-100 me-2 ms-2">
                     <p class="dropdown-list__item__text mb-0 fw-bold">
                       <span class="truncate-text">{{ group.city }}</span>
-                      <span class="separator">, </span>
+                      <span class="separator">,&nbsp;</span>
                       <span class="truncate-text">{{ group.country }}</span>
                     </p>
                     @if (group.airports.length > 1) {
@@ -102,9 +106,9 @@
                     <div class="dropdown-list__item__text-container">
                       <p class="dropdown-list__item__text" matTooltip="{{getFullAirportText(airport[sharedService.lang])}}">
                         <span class="truncate-text">{{ airport[sharedService.lang].airportName }}</span>
-                        <span class="separator"> - </span>
+                        <span class="separator">,&nbsp;</span>
                         <span class="truncate-text">{{ airport[sharedService.lang].countryName }}</span>
-                        <span class="airport-code">({{ airport[sharedService.lang].airportCode }})</span>
+                        <span class="airport-code">&nbsp;({{ airport[sharedService.lang].airportCode }})</span>
                       </p>
                     </div>
                   </div>
@@ -127,9 +131,9 @@
                   <div class="dropdown-list__item__text-container">
                     <p class="dropdown-list__item__text" matTooltip="{{getFullAirportText(airport[sharedService.lang])}}">
                       <span class="truncate-text">{{ airport[sharedService.lang].airportName }}</span>
-                      <span class="separator"> - </span>
+                      <span class="separator">,&nbsp;</span>
                       <span class="truncate-text">{{ airport[sharedService.lang].countryName }}</span>
-                      <span class="airport-code">({{ airport[sharedService.lang].airportCode }})</span>
+                      <span class="airport-code">&nbsp;({{ airport[sharedService.lang].airportCode }})</span>
                     </p>
                   </div>
                 </div>
@@ -139,12 +143,12 @@
         </mat-autocomplete>
 
         @if(isDestNotValid(index) && !samePlaceError) {
-          <p class="error-message">
+          <p class="error-message" role="alert" [id]="destination + '-error-' + index">
             {{ 'home.search.enterDestination' | translate }}
           </p>
         }
         @if (samePlaceError) {
-          <p class="error-message">
+          <p class="error-message" role="alert" [id]="destination + '-error-' + index">
             {{ 'home.search.sameDestination' | translate }}
           </p>
         }

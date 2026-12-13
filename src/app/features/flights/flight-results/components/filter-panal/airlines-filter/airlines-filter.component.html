@@ -4,9 +4,9 @@
       <ng-container formArrayName="airlines">
         @for (airline of flightResultService.airlinesA; track airline; let i = $index) {
           <div class="check-row">
-            <mat-checkbox color="primary" [formControlName]="i">{{ airline }}</mat-checkbox>
+            <mat-checkbox color="primary" [formControlName]="i">{{ airline | airlineName }}</mat-checkbox>
             @if (count(airline) !== null) {
-              <span class="check-row__count">{{ count(airline) }}</span>
+              <span class="check-row__count">{{ count(airline) | arabicNumber }}</span>
             }
           </div>
         }

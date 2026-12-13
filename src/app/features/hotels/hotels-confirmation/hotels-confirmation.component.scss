@@ -294,7 +294,7 @@ h2 {
 
 .badge--trust {
   background: #f4f2ff;
-  color: #3f1fd1;
+  color: #5029f4;
 }
 
 .badge--neutral {
@@ -352,7 +352,7 @@ h2 {
     padding: 0;
     border: 0;
     background: transparent;
-    color: #3f1fd1;
+    color: #5029f4;
     font: inherit;
     font-size: 14px;
     font-weight: 600;
@@ -456,7 +456,7 @@ h2 {
 }
 
 :host-context(html.dark) {
-  background: #0f0d1c;
+  background: #15113f;
   color: #f4f2ff;
 
   .pre-confirmation h1,
@@ -504,8 +504,8 @@ h2 {
   }
 
   .card:not(.card--ticket) {
-    background: #17142a;
-    border-color: #3a3458;
+    background: #1e1a4f;
+    border-color: #423b80;
   }
 
   .card--ticket {
@@ -544,7 +544,7 @@ h2 {
 
     .badge--trust {
       background: #f4f2ff;
-      color: #3f1fd1;
+      color: #5029f4;
     }
 
     .badge--neutral {
@@ -557,17 +557,17 @@ h2 {
 
       &::before,
       &::after {
-        background: #0f0d1c;
+        background: #15113f;
       }
 
       button {
-        color: #3f1fd1;
+        color: #5029f4;
       }
     }
   }
 
   .card__head {
-    border-bottom-color: #2a2545;
+    border-bottom-color: #322c6e;
   }
 
   .airline__mark {
@@ -586,7 +586,7 @@ h2 {
   }
 
   .badge--neutral {
-    background: #1f1b36;
+    background: #27225e;
     color: #c9c4e4;
   }
 
@@ -599,7 +599,7 @@ h2 {
   }
 
   .btn--secondary {
-    background: #17142a;
+    background: #1e1a4f;
     border-color: #524a78;
   }
 }
@@ -756,12 +756,12 @@ h2 {
   }
 
   .badge--deal {
-    background: #1f1b36;
+    background: #27225e;
     color: #2fbf74;
   }
 
   .row-item {
-    border-top-color: #2a2545;
+    border-top-color: #322c6e;
   }
 
   .row-item__meta,
@@ -779,6 +779,6 @@ h2 {
   }
 
   .fare__line--total {
-    border-top-color: #2a2545;
+    border-top-color: #322c6e;
   }
 }
