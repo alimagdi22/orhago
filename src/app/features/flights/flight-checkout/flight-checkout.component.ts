@@ -9,6 +9,7 @@ import { Subscription } from 'rxjs';
 import { IMainButton } from '../../../shared/models/flights/mainButton.model';
 import { SharedService } from '../../../shared/shared.service';
 import { TranslateService } from '@ngx-translate/core';
+import { itineraryWithBrand } from '../../../shared/utils/itinerary-with-brand';
 import { CheckoutDateAdapter } from './checkout-date-ltr.directive';
 
 @Component({
@@ -72,6 +73,7 @@ export class FlightCheckoutComponent implements OnInit, AfterViewChecked, OnDest
   selectedFlight: selectedFlight | null = null;
   /** the selected flight, as the list the result card expects */
   flightCardItineraries: IAirItinerary[] = [];
+  private brandedItineraries: { base: IAirItinerary; brandId: string; list: IAirItinerary[] } | null = null;
   private platformId = inject(PLATFORM_ID);
   private loadedFlightKey = '';
   private scrolledToContact = false;
@@ -557,6 +559,22 @@ export class FlightCheckoutComponent implements OnInit, AfterViewChecked, OnDest
     const match = inMemory.find((brand) => Number(brand.brandId) === Number(id));
     if (match) return match;
     return this.brandsFromCache().find((brand) => Number(brand.brandId) === Number(id)) || null;
+  }
+
+  /** the flight with the chosen brand's price, baggage and rules; the plain flight when no brand is chosen */
+  get shownItineraries(): IAirItinerary[] {
+    const base = this.flightCardItineraries[0];
+    const brandId = this.activeBrandFareId;
+    if (!base || brandId == null) return this.flightCardItineraries;
+
+    // the template reads this on every check, so the same list has to come back until something changes
+    const built = this.brandedItineraries;
+    if (built?.base === base && built.brandId === String(brandId)) return built.list;
+
+    const brand = this.selectedBrand;
+    if (!brand) return this.flightCardItineraries;
+    this.brandedItineraries = { base, brandId: String(brandId), list: [itineraryWithBrand(base, brand)] };
+    return this.brandedItineraries.list;
   }
 
   get fareSource() {

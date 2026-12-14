@@ -1,6 +1,6 @@
 <div class="row between wrapper gap-4">
   <div class="airline col-12 col-md-5 col-xl-3">
-    <img [src]="flight.flightAirline.airlineLogo" title="Airline Logo" class="airline__logo" />
+    <img [alt]="flight.flightAirline.airlineName || ''" [src]="flight.flightAirline.airlineLogo" title="Airline Logo" class="airline__logo" />
     <div class="airline__info">
       <span class="airline__info__name">{{
         flight.flightAirline.airlineName ? flight.flightAirline.airlineName : 'N/A'

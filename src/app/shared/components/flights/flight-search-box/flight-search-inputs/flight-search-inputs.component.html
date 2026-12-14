@@ -75,7 +75,7 @@
                 [ngStyle]="{ justifyContent: 'center', fontWeight: '600' }"
                 (click)="onClickAddReturn()"
               >
-                <p>+ {{ 'home.search.addReturn' | translate }}</p>
+                <p class="mb-0 ms-3">+ {{ 'home.search.addReturn' | translate }}</p>
               </div>
             } @else if (flightType === 'round-trip') {
               <app-date-input
@@ -104,9 +104,9 @@
                 />
               </section>
             }
-          } @else {
+          } @else if (i > 0) {
             <div class="remove-icon">
-              <img src="assets/icons/exit-icon.svg" title="Remove Icon" (click)="removeFlight(i)" />
+              <img [alt]="'alt.removeFlight' | translate" src="assets/icons/exit-icon.svg" title="Remove Icon" (click)="removeFlight(i)" />
             </div>
           }
           

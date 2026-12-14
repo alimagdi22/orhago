@@ -18,9 +18,9 @@
 
   <div class="checkout-page">
     <div class="checkout-main">
-    <app-flight-info />
+    <app-flight-info [itinerary]="shownItineraries[0]" />
     @if (sharedService.checkoutSteps === 0 && flightCardItineraries.length) {
-      <app-flight-card [airItineraries]="flightCardItineraries" [selectable]="false" [fare]="fareSource ?? null" />
+      <app-flight-card [airItineraries]="shownItineraries" [selectable]="false" />
     }
     @if (wegoClickId && !sharedService.wegoBrandSelected && flightResultService.currentSelectedBrands.length) {
       <div id="checkout-branded-fares" class="checkout-branded-fares">
@@ -606,7 +606,7 @@
             <p>
               @if (selectedBrandName) { {{ selectedBrandName }} }
               @if (selectedBrandName && adultCount) { · }
-              @if (adultCount) { {{ (adultCount) | arabicNumber }} {{ 'checkout.Adult' | translate }} }
+              @if (adultCount) { {{ (adultCount) | arabicNumber }} {{ (adultCount === 1 ? 'checkout.Adult' : 'home.search.adults') | translate }} }
             </p>
           }
         </div>

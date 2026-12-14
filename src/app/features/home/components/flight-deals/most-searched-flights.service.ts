@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { catchError, of, retry, take, timeout } from 'rxjs';
-import { MostSearchedFlightsResponse, SearchCriteria } from './interfaces';
+import { MostSearchedFlightsResponse, SearchCriteria, TerminalAirport } from './interfaces';
 import { Router } from '@angular/router';
 import { FlightSearchService, HomePageService } from 'rp-travel-ui';
 import { SharedService } from '../../../../shared/shared.service';
@@ -198,5 +198,52 @@ export class MostSearchedFlightsService {
 
   get mostSearchedFlights() {
     return this._mostSearchedFlights;
+  }
+
+  /** the flights shown in the home page cards */
+  get featuredFlights(): MostSearchedFlightsResponse[] {
+    return this._mostSearchedFlights.slice(0, 4);
+  }
+
+  /** the cheapest of the featured flights, or null when there are none to show */
+  get cheapestFlight(): MostSearchedFlightsResponse | null {
+    let cheapest: MostSearchedFlightsResponse | null = null;
+    let lowest = Infinity;
+    for (const flight of this.featuredFlights) {
+      const price = this.comparablePrice(flight);
+      if (flight.searchCriteria && price > 0 && price < lowest) {
+        lowest = price;
+        cheapest = flight;
+      }
+    }
+    return cheapest;
+  }
+
+  /** name of the city the flight goes to, in the current language */
+  destinationCity(flight: MostSearchedFlightsResponse | null): string {
+    return this.destinationField(flight, 'cityName') || flight?.searchCriteria?.flights?.[0]?.arrivingTo || '';
+  }
+
+  destinationField(flight: MostSearchedFlightsResponse | null, field: keyof TerminalAirport): string {
+    const legs = flight?.cheapestAirItinerary?.allJourney?.flights?.[0]?.flightDTO;
+    const airport = legs?.[legs.length - 1]?.arrivalTerminalAirport as
+      | (TerminalAirport & { en?: TerminalAirport; ar?: TerminalAirport })
+      | undefined;
+    if (!airport) {
+      return '';
+    }
+
+    const lang = this.translate.currentLang === 'ar' ? 'ar' : 'en';
+    const value = airport[lang]?.[field] || airport[field];
+    return typeof value === 'string' ? value : '';
+  }
+
+  // discounted price in a common currency, so flights priced in different currencies compare correctly
+  private comparablePrice(flight: MostSearchedFlightsResponse): number {
+    const price = flight.originalPrice * ((100 - (flight.discountPercentage || 0)) / 100);
+    const rate = Number(
+      this.homePageService.allCurrency?.find((c) => c.Currency_Code === flight.searchCriteria?.currency)?.rate,
+    );
+    return rate > 0 ? price / rate : price;
   }
 }

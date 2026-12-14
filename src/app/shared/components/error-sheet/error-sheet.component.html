@@ -1,5 +1,5 @@
 <div class="wrapper">
-  <img src="assets/icons/warning-icon.svg" title="Warning" />
+  <img [alt]="'alt.warning' | translate" src="assets/icons/warning-icon.svg" title="Warning" />
   <p>{{ sharedService.errorSheetMessage }}</p>
   <app-main-button
     [title]="'Okay'"

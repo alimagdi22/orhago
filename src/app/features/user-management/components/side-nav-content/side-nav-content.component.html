@@ -1,22 +1,22 @@
 <div class="side-nav-content">
   <ul>
     <li>
-      <img src="assets/icons/userPage/navigation/profile-icon.svg" />
+      <img [alt]="'alt.profile' | translate" src="assets/icons/userPage/navigation/profile-icon.svg" />
       <a mat-button routerLink="user-profile" routerLinkActive="active">{{ 'user.sideNav.profile' | translate }}</a>
     </li>
 
     <li>
-      <img src="assets/icons/userPage/navigation/airplane-icon.svg" />
+      <img [alt]="'alt.plane' | translate" src="assets/icons/userPage/navigation/airplane-icon.svg" />
       <a mat-button routerLink="flight-booking" routerLinkActive="active">{{ 'user.sideNav.flight' | translate }}</a>
     </li>
 
     <li>
-      <img src="assets/icons/userPage/navigation/hotel-icon.svg" />
+      <img [alt]="'alt.hotel' | translate" src="assets/icons/userPage/navigation/hotel-icon.svg" />
       <a mat-button routerLink="hotels-booking" routerLinkActive="active">{{ 'user.sideNav.hotels' | translate }}</a>
     </li>
 
     <li>
-      <img src="assets/icons/userPage/navigation/sign-out-icon.svg" />
+      <img [alt]="'alt.signOut' | translate" src="assets/icons/userPage/navigation/sign-out-icon.svg" />
       <a mat-button (click)="alertTrigger = true">{{ 'user.sideNav.signOut' | translate }}</a>
     </li>
   </ul>

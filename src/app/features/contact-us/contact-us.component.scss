@@ -80,6 +80,36 @@ aside {
     }
   }
 
+  // the files are only used as shapes; the colour comes from here
+  .contact-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background-color: #5029f4;
+    mask: var(--icon) center / contain no-repeat;
+
+    &--phone {
+      --icon: url('/assets/icons/contact-us/call-icon.svg');
+    }
+
+    &--whatsapp {
+      --icon: url('/assets/icons/contact-us/whatsapp-icon.svg');
+    }
+
+    &--email {
+      --icon: url('/assets/icons/contact-us/mail-icon.svg');
+    }
+  }
+
+  :host-context(html.dark) & .contact-icon {
+    background-color: #8e7aff;
+  }
+
+  // the X logo is black: show it white on the dark page
+  :host-context(html.dark) & .links img[src*='x-brand'] {
+    filter: invert(1);
+  }
+
   img {
     border-radius: $base-radius-small;
   }

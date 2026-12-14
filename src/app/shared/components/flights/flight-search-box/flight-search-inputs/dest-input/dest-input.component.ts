@@ -257,6 +257,9 @@ export class DestInputComponent implements OnInit, OnChanges, OnDestroy {
     this.onClickDestBox();
   }
 
+  // the form keeps "London,LON" (the search link is built from it); only the text on screen gets the space
+  displayPlace = (value: string | null): string => String(value ?? '').replace(/,\s*/g, ', ');
+
   getFullAirportText(city: IAirPort): string {
     return `${city.airportName}, ${city.countryName} (${city.airportCode})`;
   }

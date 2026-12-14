@@ -3,7 +3,7 @@
     <div class="footer-left">
       <a class="brand" routerLink="/" (click)="onNavigate()" aria-label="Orhas">
         <span class="brand__logo">
-          <img src="assets/images/home/logo-mark.svg" alt="" width="23" height="17" />
+          <img src="assets/images/home/logo-mark.svg" [alt]="'alt.logo' | translate" width="23" height="17" />
           <img src="assets/images/home/logo-word.svg" alt="Orhas" width="39" height="11" />
         </span>
       </a>
@@ -68,8 +68,8 @@
     <div class="social-icons">
       <!-- Facebook hidden until the Orhas page URL is confirmed (it pointed at facebook.com):
       <a href="https://www.facebook.com/ORHAS_PAGE" target="_blank" rel="noopener" aria-label="Orhas on Facebook"><img src="assets/icons/facebook-icon.svg" alt="" /></a> -->
-      <a href="https://x.com/orhasInfo" target="_blank" rel="noopener" aria-label="Orhas on X"><img src="assets/icons/x-icon-social.svg" alt="" /></a>
-      <a href="https://www.instagram.com/orhasinfo/" target="_blank" rel="noopener" aria-label="Orhas on Instagram"><img src="assets/icons/instagram-icon.svg" alt="" /></a>
+      <a href="https://x.com/orhasInfo" target="_blank" rel="noopener" aria-label="Orhas on X"><img src="assets/icons/x-icon-social.svg" alt="X" /></a>
+      <a href="https://www.instagram.com/orhasinfo/" target="_blank" rel="noopener" aria-label="Orhas on Instagram"><img src="assets/icons/instagram-icon.svg" alt="Instagram" /></a>
     </div>
   </div>
 </footer>

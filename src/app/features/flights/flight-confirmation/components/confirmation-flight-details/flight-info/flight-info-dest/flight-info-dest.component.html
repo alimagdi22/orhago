@@ -1,6 +1,6 @@
 <div class="dest">
   <div class="dest__title">
-    <img
+    <img [alt]="(isDepart ? 'alt.departPlane' : 'alt.arrivePlane') | translate"
       [src]="'assets/icons/' + (isDepart ? 'departure-plane-icon.svg' : 'arrive-plane-icon.svg')"
       title="{{ isDepart ? 'Depart Plane' : 'Arrive Plane' }}"
       class="dest__title__icon"

@@ -1,9 +1,9 @@
 <div class="hero-wrapper">
   <!-- same background layers as the home hero -->
   <div class="hero-wrapper__bg" aria-hidden="true">
-    <img class="hero-wrapper__photo" src="assets/images/home/hero-istanbul.png" srcset="assets/images/home/hero-istanbul-900.webp 900w, assets/images/home/hero-istanbul.webp 2000w" sizes="100vw" alt="" fetchpriority="high" />
+    <img class="hero-wrapper__photo" src="assets/images/home/hero-istanbul.png" srcset="assets/images/home/hero-istanbul-900.webp 900w, assets/images/home/hero-istanbul.webp 2000w" sizes="100vw" [alt]="'alt.hero' | translate" fetchpriority="high" />
     <div class="hero-wrapper__scrim"></div>
-    <img class="hero-wrapper__ribbon" src="assets/images/home/ribbon.svg" alt="" />
+    <img class="hero-wrapper__ribbon" src="assets/images/home/ribbon.svg" [alt]="'alt.ribbon' | translate" />
   </div>
 
   <div class="container hero-wrapper__content py-5">

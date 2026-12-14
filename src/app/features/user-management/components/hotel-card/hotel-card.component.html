@@ -1,11 +1,11 @@
 <article class="hotel-card row justify-content-center gap-0">
   <section class="hotel-card__left col-10 col-lg-5">
     <div class="hotel-card__left__icons">
-      <img src="assets/icons/userPage/hotel-card-icon.svg" title="Flight Icon" />
-      <img src="assets/icons/userPage/checked-card-icon.svg" title="Check Icon" />
+      <img [alt]="'alt.hotel' | translate" src="assets/icons/userPage/hotel-card-icon.svg" title="Flight Icon" />
+      <img [alt]="'alt.check' | translate" src="assets/icons/userPage/checked-card-icon.svg" title="Check Icon" />
     </div>
 
-    <img class="hotel-card__left__img" src="assets/images/mission.jpg" title="Hotel Card Image" />
+    <img [alt]="'alt.hotel' | translate" class="hotel-card__left__img" src="assets/images/mission.jpg" title="Hotel Card Image" />
   </section>
 
   <section class="hotel-card__right col-10 col-lg-5">

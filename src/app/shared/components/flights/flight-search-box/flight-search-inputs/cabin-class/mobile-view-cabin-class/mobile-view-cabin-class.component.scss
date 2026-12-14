@@ -105,6 +105,13 @@
       }
     }
   
+    &__limit {
+      margin: 0 0 15px;
+      color: #c2272d;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
     &__button {
       margin-top: 40px;
       @include custom-button(
@@ -124,6 +131,10 @@
 :host-context(html.dark) {
   .cabin-menu {
     color: #f4f2ff;
+
+    &__limit {
+      color: #ff8a8f;
+    }
 
     &__guests__list__item {
       &__btns__left {

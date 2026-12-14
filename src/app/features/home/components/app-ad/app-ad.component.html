@@ -1,6 +1,6 @@
 <div class="ad-card">
   <div class="ad-card__bannar">
-    <img src="assets/images/mobile-page.png" title="Mobile App Preview" class="ad-card__bannar__mobile-img" />
+    <img [alt]="'alt.appPreview' | translate" src="assets/images/mobile-page.png" title="Mobile App Preview" class="ad-card__bannar__mobile-img" />
   </div>
 
   <div class="ad-card__info">
@@ -9,7 +9,7 @@
     <div class="ad-card__info__paragraphs">
       @for (feature of features; track $index) {
         <div class="ad-card__info__paragraphs__container">
-          <img
+          <img [alt]="'alt.check' | translate"
             src="assets/icons/home-icons/check-icon.svg"
             title="Check Icon"
             class="ad-card__info__paragraphs__container__icon"
@@ -22,19 +22,19 @@
     <div class="ad-card__info__apps">
       <p class="ad-card__info__apps__title">{{ 'home.adContent.scanToDownload' | translate }}</p>
       <div class="ad-card__info__apps__icons">
-        <img src="assets/icons/home-icons/qr-code-icon.svg" title="QR Code" class="ad-card__info__apps__icons__qr" />
+        <img [alt]="'alt.qr' | translate" src="assets/icons/home-icons/qr-code-icon.svg" title="QR Code" class="ad-card__info__apps__icons__qr" />
         <div class="ad-card__info__apps__icons__stores">
-          <img
+          <img alt="Google Play"
             src="assets/icons/home-icons/google-play-icon.svg"
             title="Google Play"
             class="ad-card__info__apps__store-badge"
           />
-          <img
+          <img alt="App Store"
             src="assets/icons/home-icons/app-store-icon.svg"
             title="App Store"
             class="ad-card__info__apps__store-badge"
           />
-          <img
+          <img alt="AppGallery"
             src="assets/icons/home-icons/app-gallery-icon.svg"
             title="App Gallery"
             class="ad-card__info__apps__store-badge"

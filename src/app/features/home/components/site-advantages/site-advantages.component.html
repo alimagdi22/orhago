@@ -9,7 +9,7 @@
             padding: card[lang]?.image === 'shield-icon.svg' ? '10px' : '0'
           }"
           [src]="'assets/icons/home-icons/' + (card[lang]?.image || 'world-icon.svg')"
-          alt=""
+          [alt]="card[lang]?.title || ''"
           class="advantage__icon"
         />
         <h3 class="advantage__title">{{ card[lang]?.title }}</h3>

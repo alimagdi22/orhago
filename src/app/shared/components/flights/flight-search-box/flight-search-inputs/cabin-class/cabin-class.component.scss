@@ -151,6 +151,14 @@
     }
   }
 
+  &__limit {
+    max-width: 17rem;
+    margin: 0 12px 12px;
+    color: #c2272d;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
   &__button {
     margin: 12px;
   }

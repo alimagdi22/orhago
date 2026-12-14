@@ -15,19 +15,19 @@
       <ul>
         <li>
           <a href="tel:{{ 'footer.contact.phone' | translate }}">
-            <img src="assets/icons/contact-us/call-icon.svg" alt="" />
+            <span class="contact-icon contact-icon--phone" aria-hidden="true"></span>
             <span>+971 55 914 6282</span>
           </a>
         </li>
         <li>
           <a href="https://wa.me/971559146282" target="_blank">
-            <img src="assets/icons/contact-us/whatsapp-icon.svg" alt="" />
+            <span class="contact-icon contact-icon--whatsapp" aria-hidden="true"></span>
             <span>WhatsApp</span>
           </a>
         </li>
         <li>
           <a href="mailto:support@orhas.com">
-            <img src="assets/icons/contact-us/mail-icon.svg" alt="" />
+            <span class="contact-icon contact-icon--email" aria-hidden="true"></span>
             <span>support&commat;orhas.com</span>
           </a>
         </li>
@@ -40,10 +40,10 @@
       <div class="links">
         <!-- Facebook hidden until the Orhas page URL is confirmed -->
         <a href="https://x.com/orhasInfo" target="_blank" rel="noopener" aria-label="Orhas on X">
-          <img src="assets/icons/contact-us/x-icon.svg" alt="" />
+          <img src="assets/icons/contact-us/x-brand.svg" alt="X" />
         </a>
         <a href="https://www.instagram.com/orhasinfo/" target="_blank" rel="noopener" aria-label="Orhas on Instagram">
-          <img src="assets/icons/contact-us/insta-icon.svg" alt="" />
+          <img src="assets/icons/contact-us/instagram-brand.svg" alt="Instagram" />
         </a>
       </div>
 
@@ -96,7 +96,7 @@
               <label for="contact-email">{{ 'contact.email' | translate }}</label>
               <div class="custom-input-container">
                 <span class="input-icon">
-                  <img src="assets/icons/email-icon.svg" alt="" />
+                  <img src="assets/icons/email-icon.svg" [alt]="'alt.email' | translate" />
                 </span>
 
                 <input id="contact-email" name="email" type="email" inputmode="email" autocomplete="email" required [placeholder]="'contact.email' | translate" />

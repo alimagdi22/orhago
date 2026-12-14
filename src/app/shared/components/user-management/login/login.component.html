@@ -1,7 +1,7 @@
 <div class="login">
   <header class="login__header">
     <h2 class="login__header__title">{{ 'user.login.title' | translate }}</h2>
-    <img src="assets/icons/x-icon.svg" title="Exit Icon" (click)="sharedService.isLogInSheetShowed = false" />
+    <img [alt]="'alt.close' | translate" src="assets/icons/x-icon.svg" title="Exit Icon" (click)="sharedService.isLogInSheetShowed = false" />
   </header>
 
   <form class="login__form" [formGroup]="authService.loginForm">
@@ -55,7 +55,7 @@
     <button class="google" (click)="googleLoginSubmit()" [disabled]="isLoading">
       @if (!isGoogleLoading) {
         <div class="d-flex">
-          <img src="assets/icons/google-icon.svg" title="Google Icon" class="google-img"/>
+          <img alt="Google" src="assets/icons/google-icon.svg" title="Google Icon" class="google-img"/>
           <span>
             {{ 'user.login.signInWithGoogle' | translate }}
           </span>

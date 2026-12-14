@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { FlightCheckoutService, IAirItinerary } from 'rp-travel-ui';
 import { SharedService } from '../../../../../shared/shared.service';
 
@@ -9,6 +9,8 @@ import { SharedService } from '../../../../../shared/shared.service';
   styleUrl: './flight-info.component.scss',
 })
 export class FlightInfoComponent {
+  /** what the details popup shows: the selected flight with the chosen brand applied */
+  @Input() itinerary?: IAirItinerary;
   flightCheckoutService = inject(FlightCheckoutService);
   sharedService = inject(SharedService);
 

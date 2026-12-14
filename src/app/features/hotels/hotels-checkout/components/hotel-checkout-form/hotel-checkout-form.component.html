@@ -7,7 +7,7 @@
         <label>{{ 'checkout.email' | translate }}</label>
         <div class="custom-input-container" [class.is-invalid]="hotelForm.get('mail')?.invalid && hotelForm.get('mail')?.touched">
           <span class="input-icon">
-            <img src="assets/icons/email-icon.svg" alt="" />
+            <img src="assets/icons/email-icon.svg" [alt]="'alt.email' | translate" />
           </span>
           <input type="text" [placeholder]="'checkout.email' | translate" formControlName="mail" />
         </div>
@@ -41,7 +41,7 @@
     @for (guestController of guestsControllers; track $index) {
       <section class="passenger-card" [id]="$index">
         <div class="passenger-card__head">
-          <h3>{{ 'hotelCheckout.Guest Room' | translate }}{{ $index + 1 }}</h3>
+          <h3>{{ 'hotelCheckout.Guest Room' | translate }} {{ $index + 1 }}</h3>
         </div>
 
         <ng-container [formGroupName]="$index">

@@ -673,6 +673,90 @@ $custom-theme: mat.m2-define-light-theme(
   }
 }
 
+/* ===== Search box dropdowns in dark mode: city, airport and country lists ===== */
+html.dark .mat-mdc-autocomplete-panel {
+  --mat-autocomplete-background-color: #1e1a4f;
+  background-color: #1e1a4f;
+  border: 1px solid #322c6e;
+  color: #f4f2ff;
+
+  .mat-mdc-option {
+    --mat-option-label-text-color: #f4f2ff;
+    color: #f4f2ff;
+
+    .mdc-list-item__primary-text {
+      color: inherit;
+    }
+
+    &:hover,
+    &.mat-mdc-option-active,
+    &.mdc-list-item--selected {
+      background-color: #221566 !important;
+    }
+
+    img {
+      filter: brightness(0) invert(1);
+      opacity: 0.8;
+    }
+  }
+
+  .city-code-option,
+  .airport-code {
+    color: #c9c4e4 !important;
+  }
+}
+
+html.dark .location-group input::placeholder,
+html.dark .country-group input::placeholder {
+  color: #9c96be !important;
+  opacity: 1;
+}
+
+/* ===== Hotel guests & rooms menu in dark mode (desktop) ===== */
+html.dark .guest-menu.mat-mdc-menu-panel {
+  background-color: #1e1a4f;
+  border: 1px solid #322c6e;
+  color: #f4f2ff;
+
+  .configuration-panel {
+    background: transparent;
+  }
+
+  .room-configuration {
+    border-bottom-color: #322c6e;
+  }
+
+  .counter {
+    border-color: #524a78;
+  }
+
+  .counter button {
+    background: #2b2563;
+    color: #f4f2ff;
+  }
+
+  .age-selector select {
+    background: #0e0b2b;
+    border-color: #524a78;
+    color: #f4f2ff;
+  }
+
+  .add-room-btn {
+    border-color: #524a78;
+    color: #f4f2ff;
+
+    &:hover {
+      border-color: #8e7aff;
+      color: #b8a9ff;
+    }
+  }
+
+  .remove-room-btn,
+  .error-message {
+    color: #ff8a8f;
+  }
+}
+
 /* ===== Travellers & class menu in dark mode (desktop) ===== */
 // The menu opens in an overlay outside its component, so these rules have to be global
 html.dark .cabin-menu.mat-mdc-menu-panel {
@@ -683,6 +767,10 @@ html.dark .cabin-menu.mat-mdc-menu-panel {
   hr {
     border-color: #423b80;
     opacity: 1;
+  }
+
+  .cabin-menu__limit {
+    color: #ff8a8f;
   }
 
   .cabin-menu__guests__list__item__btns__left {

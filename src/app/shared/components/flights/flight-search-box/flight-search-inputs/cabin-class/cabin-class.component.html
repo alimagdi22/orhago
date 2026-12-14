@@ -2,9 +2,9 @@
   <p class="cabin__placeholder">{{ 'home.search.passenger' | translate }}</p>
   <p class="cabin__guests">
     @if ((flightSearchService.searchFlight.get('passengers.child')?.value || 0) + (flightSearchService.searchFlight.get('passengers.infant')?.value || 0) === 0) {
-      {{ (flightSearchService.searchFlight.get('passengers.adults')?.value) | arabicNumber }} {{ 'home.search.adult' | translate }}
+      {{ (flightSearchService.searchFlight.get('passengers.adults')?.value) | arabicNumber }} {{ (flightSearchService.searchFlight.get('passengers.adults')?.value === 1 ? 'home.search.adult' : 'home.search.adults') | translate }}
     } @else {
-      {{ getTotalPassenger }} {{ 'home.search.guest' | translate }}
+      {{ totalPassengers | arabicNumber }} {{ 'home.search.guest' | translate }}
     }
   </p>
   <p class="cabin__type">
@@ -48,6 +48,9 @@
         </div>
       </li>
     </ul>
+    @if (limitMessage) {
+      <p class="cabin-menu__limit" dir="auto" role="status">{{ limitMessage | translate | arabicNumber }}</p>
+    }
   </div>
   <hr />
   <div class="cabin-menu__options" (click)="$event.stopPropagation()">

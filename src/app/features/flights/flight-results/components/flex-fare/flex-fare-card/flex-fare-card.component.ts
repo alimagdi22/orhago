@@ -55,8 +55,10 @@ export class FlexFareCardComponent implements OnInit {
     color: 'white',
   };
   get priceDifference(): number {
+    // on checkout the opened itinerary can already carry a brand's price, so compare with the flight's own
+    const onCheckout = this.sharedService.isSegmentPresent(['flight-checkout']);
     const flightFare =
-      this.sharedService.selectedFlightItinerary?.itinTotalFare ||
+      (onCheckout ? null : this.sharedService.selectedFlightItinerary?.itinTotalFare) ||
       this.flightCheckoutService.selectedFlight?.airItineraryDTO?.itinTotalFare;
     const brandFare = this.brand?.itinTotalFare;
     const brandAmount = Number(brandFare?.amount);

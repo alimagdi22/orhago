@@ -35,7 +35,7 @@
         (click)="assignCountriesForMobile(airport[sharedService.lang].cityName + ',' + airport[sharedService.lang].airportCode, data.destination, airport, data.index, false)"
       >
         <div class="airport-item d-flex align-items-center" [dir]="translate.currentLang === 'en' ? 'ltr' : 'rtl'">
-          <img
+          <img [alt]="(data.destination === 'departing' ? 'alt.departPlane' : 'alt.arrivePlane') | translate"
             width="32"
             [src]="
               data.destination === 'departing'
@@ -80,7 +80,7 @@
           (click)="assignCountriesForMobile(airport[sharedService.lang].cityName + ',' + airport[sharedService.lang].airportCode, data.destination, airport, data.index, false)"
         >
           <div class="airport-item d-flex align-items-center" [dir]="translate.currentLang === 'en' ? 'ltr' : 'rtl'">
-            <img
+            <img [alt]="(data.destination === 'departing' ? 'alt.departPlane' : 'alt.arrivePlane') | translate"
               width="32"
               [src]="
                 data.destination === 'departing'

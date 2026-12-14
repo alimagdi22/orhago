@@ -1,7 +1,7 @@
 <div class="baggage-info" [dir]="translate.currentLang === 'ar' ? 'rtl' : 'ltr'">
   <section class="inculded-sec">
     <div class="inculded-sec__header">
-      <img src="assets/icons/checked-icon.svg" title="Checked Icon" />
+      <img [alt]="'alt.check' | translate" src="assets/icons/checked-icon.svg" title="Checked Icon" />
       <span class="baggage">{{ 'flightDetails.baggage.baggage-allowance' | translate }}</span>
     </div>
 
@@ -14,13 +14,13 @@
           </div>
 
           <div class="baggage-entry">
-            <img src="assets/icons/travel-bag-icon.svg" alt="" />
+            <img src="assets/icons/travel-bag-icon.svg" [alt]="'alt.cabinBag' | translate" />
             {{ getBaggageCountOnlyOrRaw(sharedService.selectedFlightItinerary.baggageInformation[0].baggage) | arabicNumber }} {{ 'flightDetails.baggage.cabin' | translate }}
           </div>
 
           <div class="hand-baggage">
             <div class="hand-baggage-top">
-              <img src="assets/icons/hand-bag-icon.svg" alt="" />
+              <img src="assets/icons/hand-bag-icon.svg" [alt]="'alt.handBag' | translate" />
               <span>{{ 1 | arabicNumber }} x {{ 'flightDetails.baggage.hand' | translate }}</span>
             </div>
             <div class="hand-baggage-details">{{ '(55 x 38 x 20) · 7kg' | arabicNumber }}</div>
@@ -37,13 +37,13 @@
             </div>
 
             <div class="baggage-entry">
-              <img src="assets/icons/travel-bag-icon.svg" alt="" />
+              <img src="assets/icons/travel-bag-icon.svg" [alt]="'alt.cabinBag' | translate" />
               {{ getBaggageCountOnlyOrRaw(sharedService.selectedFlightItinerary.baggageInformation[0].childBaggage) | arabicNumber }} x Checked Baggage
             </div>
 
             <div class="hand-baggage">
               <div class="hand-baggage-top">
-                <img src="assets/icons/hand-bag-icon.svg" alt="" />
+                <img src="assets/icons/hand-bag-icon.svg" [alt]="'alt.handBag' | translate" />
                 <span>{{ 1 | arabicNumber }} x Cabin Baggage</span>
               </div>
               <div class="hand-baggage-details">{{ '(55 x 38 x 20) · 7kg' | arabicNumber }}</div>
@@ -61,13 +61,13 @@
             </div>
 
             <div class="baggage-entry">
-              <img src="assets/icons/travel-bag-icon.svg" alt="" />
+              <img src="assets/icons/travel-bag-icon.svg" [alt]="'alt.cabinBag' | translate" />
               {{ getBaggageCountOnlyOrRaw(sharedService.selectedFlightItinerary.baggageInformation[0].infantBaggage) | arabicNumber }} x Checked Baggage
             </div>
 
             <div class="hand-baggage">
               <div class="hand-baggage-top">
-                <img src="assets/icons/hand-bag-icon.svg" alt="" />
+                <img src="assets/icons/hand-bag-icon.svg" [alt]="'alt.handBag' | translate" />
                 <span>{{ 1 | arabicNumber }} x Cabin Baggage</span>
               </div>
               <div class="hand-baggage-details">{{ '(55 x 38 x 20) · 7kg' | arabicNumber }}</div>

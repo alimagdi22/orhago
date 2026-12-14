@@ -47,6 +47,9 @@
       </div>
     </li>
   </ul>
+  @if (limitMessage) {
+    <p class="cabin-menu__limit" dir="auto" role="status">{{ limitMessage | translate | arabicNumber }}</p>
+  }
 </div>
 
 <hr />

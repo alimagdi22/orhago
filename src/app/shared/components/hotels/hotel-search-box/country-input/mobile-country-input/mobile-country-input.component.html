@@ -35,7 +35,7 @@
         (click)="onCountryPicked(country)"
       >
         <div class="city-item d-flex align-items-center">
-          <img src="assets/icons/location-icon.svg" width="24" height="24" class="city-icon" alt="" />
+          <img src="assets/icons/location-icon.svg" width="24" height="24" class="city-icon" [alt]="'alt.airport' | translate" />
           <span class="city-text fw-semibold">{{ country.countryName }}</span>
         </div>
       </div>

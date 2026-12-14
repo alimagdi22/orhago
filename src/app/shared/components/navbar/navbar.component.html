@@ -23,7 +23,7 @@
     <nav class="site-header container">
       <a class="brand" routerLink="/" (click)="sharedService.scrollToTop()">
         <span class="brand__logo">
-          <img src="assets/images/home/logo-mark.svg" alt="" width="23" height="17" />
+          <img src="assets/images/home/logo-mark.svg" [alt]="'alt.logo' | translate" width="23" height="17" />
           <img src="assets/images/home/logo-word.svg" alt="Orhas" width="39" height="11" />
         </span>
       </a>
@@ -100,7 +100,7 @@
   <section class="top-nav">
     <a class="brand" routerLink="/" (click)="sharedService.scrollToTop()">
       <span class="brand__logo brand__logo--mobile">
-        <img src="assets/images/home/logo-mark.svg" alt="" width="21" height="16" />
+        <img src="assets/images/home/logo-mark.svg" [alt]="'alt.logo' | translate" width="21" height="16" />
         <img src="assets/images/home/logo-word.svg" alt="Orhas" width="36" height="10" />
       </span>
     </a>
@@ -144,7 +144,7 @@
       <div class="sidebar-header">
         <a class="brand" routerLink="/" (click)="closeSidebar()" aria-label="Orhas">
           <span class="brand__logo brand__logo--mobile">
-            <img src="assets/images/home/logo-mark.svg" alt="" width="21" height="16" />
+            <img src="assets/images/home/logo-mark.svg" [alt]="'alt.logo' | translate" width="21" height="16" />
             <img src="assets/images/home/logo-word.svg" alt="Orhas" width="36" height="10" />
           </span>
         </a>
@@ -190,7 +190,7 @@
                 width="22"
                 height="16"
                 [src]="this.homePageService.selectedCurrency['Image_Url']"
-                alt=""
+                [alt]="homePageService.selectedCurrency['Currency_Code'] || ''"
               />
             }
             <span class="menu-label">{{ translate.currentLang === 'en' ? 'Currency' : 'العملة' }}</span>
@@ -221,7 +221,7 @@
 <!-- Desktop Mat-Menus (Kept for backward safety) -->
 <mat-menu #currencyMenu="matMenu">
   <button mat-menu-item *ngFor="let currency of this.homePageService.allCurrency" (click)="updateCurrency(currency)">
-    <img width="25" height="25" [src]="currency.Image_Url" alt="" />
+    <img width="25" height="25" [src]="currency.Image_Url" [alt]="currency['Currency_Code'] || ''" />
     {{ currency['Currency_Code'] | currencyLabel }}
   </button>
 </mat-menu>

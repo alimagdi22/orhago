@@ -22,6 +22,8 @@ import { provideClientHydration, withEventReplay, withNoHttpTransferCache } from
 import { ToastrModule } from 'ngx-toastr';
 import { catchError, Observable, of } from 'rxjs';
 import { NgbDatepickerI18n } from '@ng-bootstrap/ng-bootstrap';
+import { FlightSearchService } from 'rp-travel-ui';
+import { AppFlightSearchService } from './core/services/app-flight-search.service';
 import { DatepickerI18nService } from './core/services/datepicker-i18n.service';
 
 registerLocaleData(localeAr);
@@ -43,6 +45,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideAnimations(),
     { provide: NgbDatepickerI18n, useClass: DatepickerI18nService },
+    { provide: FlightSearchService, useClass: AppFlightSearchService },
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideHttpClient(withInterceptors([tokenInterceptor]), withFetch()),
     provideTranslateService({

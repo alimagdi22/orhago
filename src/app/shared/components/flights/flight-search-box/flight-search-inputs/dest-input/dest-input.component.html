@@ -62,7 +62,7 @@
           </div>
         }
 
-        <mat-autocomplete #autoa="matAutocomplete" class="dropdown-list" panelWidth="28rem">
+        <mat-autocomplete #autoa="matAutocomplete" class="dropdown-list" panelWidth="28rem" [displayWith]="displayPlace">
           @if (!isLoading && cities && cities.length) {
             @for (group of getGroupedCities(); track group.city) {
               <!-- City Option (All Airports) -->
@@ -72,7 +72,7 @@
                 class="dropdown-list__item city-option"
               >
                 <div class="dropdown-list__item__wrapper">
-                  <img
+                  <img [alt]="'alt.location' | translate"
                     src="assets/icons/location-icon-active.svg"
                     title="Location Icon"
                     class="dropdown-list__item__icon"
@@ -98,7 +98,7 @@
                   class="dropdown-list__item airport-option"
                 >
                   <div class="dropdown-list__item__wrapper">
-                    <img
+                    <img [alt]="'alt.airport' | translate"
                       src="assets/icons/location-icon.svg"
                       title="Airport Icon"
                       class="dropdown-list__item__icon"
@@ -123,7 +123,7 @@
                 class="dropdown-list__item airport-option"
               >
                 <div class="dropdown-list__item__wrapper">
-                  <img
+                  <img [alt]="'alt.airport' | translate"
                     src="assets/icons/location-icon.svg"
                     title="Airport Icon"
                     class="dropdown-list__item__icon"

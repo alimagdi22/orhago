@@ -39,7 +39,7 @@
       </div>
 
       <footer
-        (click)="showFlightDetails(flightCheckoutService.selectedFlight?.airItineraryDTO ?? null, $event, $index)"
+        (click)="showFlightDetails(itinerary ?? flightCheckoutService.selectedFlight?.airItineraryDTO ?? null, $event, $index)"
       >
         {{ 'checkout.seeMoreDetails' | translate }}
       </footer>

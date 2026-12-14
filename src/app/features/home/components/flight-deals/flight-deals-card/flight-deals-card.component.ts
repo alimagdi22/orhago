@@ -1,5 +1,5 @@
 import { Component, inject, Input, OnChanges, OnInit } from '@angular/core';
-import { MostSearchedFlightsResponse, TerminalAirport } from '../interfaces';
+import { MostSearchedFlightsResponse } from '../interfaces';
 import { MostSearchedFlightsService } from '../most-searched-flights.service';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -44,11 +44,11 @@ export class FlightDealsCardComponent implements OnInit, OnChanges {
   }
 
   get cityName(): string {
-    return this.airportField('cityName') || this.mostSearchedFlight?.searchCriteria?.flights?.[0]?.arrivingTo || '';
+    return this.mostSearchedFlightsService.destinationCity(this.mostSearchedFlight);
   }
 
   get metaLabel(): string {
-    const country = this.airportField('countryName');
+    const country = this.mostSearchedFlightsService.destinationField(this.mostSearchedFlight, 'countryName');
     const duration = this.durationLabel;
     if (country && duration) {
       return `${country}  ·  ${duration}`;
@@ -76,25 +76,5 @@ export class FlightDealsCardComponent implements OnInit, OnChanges {
       return `${hours}${hourUnit}`;
     }
     return `${hours}${hourUnit} ${remainder.toString().padStart(2, '0')}${minuteUnit}`;
-  }
-
-  private airportField(field: keyof TerminalAirport): string {
-    const legs = this.mostSearchedFlight?.cheapestAirItinerary?.allJourney?.flights?.[0]?.flightDTO;
-    const airport = legs?.[legs.length - 1]?.arrivalTerminalAirport as TerminalAirport & {
-      en?: TerminalAirport;
-      ar?: TerminalAirport;
-    };
-    if (!airport) {
-      return '';
-    }
-
-    const lang = this.translate.currentLang === 'ar' ? 'ar' : 'en';
-    const translated = airport[lang]?.[field];
-    if (typeof translated === 'string' && translated) {
-      return translated;
-    }
-
-    const value = airport[field];
-    return typeof value === 'string' ? value : '';
   }
 }

@@ -3,7 +3,7 @@
     {{ 'checkout.selectRoom' | translate }}
   </p>
 
-  <img
+  <img [alt]="'alt.arrow' | translate"
     [src]="'assets/icons/right-arrow-' + (step >= 2 ? 'blue-icon.svg' : 'gray-icon.svg')"
     title="Arrow"
     [class.flip-icon]="translateService.currentLang === 'ar'"
@@ -13,7 +13,7 @@
     {{ 'checkout.guestDetails' | translate }}
   </p>
 
-  <img
+  <img [alt]="'alt.arrow' | translate"
     [src]="'assets/icons/right-arrow-' + (step >= 3 ? 'blue-icon.svg' : 'gray-icon.svg')"
     title="Arrow"
     [class.flip-icon]="translateService.currentLang === 'ar'"

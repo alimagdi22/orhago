@@ -1,16 +1,21 @@
 <main>
   <section class="hero" #hero>
     <div class="hero__media">
-      <img class="hero__photo" src="assets/images/home/hero-istanbul.png" srcset="assets/images/home/hero-istanbul-900.webp 900w, assets/images/home/hero-istanbul.webp 2000w" sizes="100vw" alt="" fetchpriority="high" />
+      <img class="hero__photo" src="assets/images/home/hero-istanbul.png" srcset="assets/images/home/hero-istanbul-900.webp 900w, assets/images/home/hero-istanbul.webp 2000w" sizes="100vw" [alt]="'alt.hero' | translate" fetchpriority="high" />
       <div class="hero__scrim"></div>
-      <img class="hero__ribbon" src="assets/images/home/ribbon.svg" alt="" />
+      <img class="hero__ribbon" src="assets/images/home/ribbon.svg" [alt]="'alt.ribbon' | translate" />
       <div class="hero__copy">
         <p class="hero__eyebrow">{{ 'home.heroEyebrow' | translate }}</p>
         <h1>{{ 'home.heroTitle' | translate }}</h1>
         <p class="hero__subtitle">{{ (isHotelsPage ? 'home.heroSubtitleHotels' : 'home.heroSubtitle') | translate }}</p>
       </div>
-      @if (!isHotelsPage) {
-        <p class="hero__chip">{{ 'home.heroChip' | translate }}</p>
+      @if (!isHotelsPage && mostSearchedFlightsService.cheapestFlight; as deal) {
+        <button type="button" class="hero__chip" (click)="mostSearchedFlightsService.goToSearchResults(deal.searchCriteria)">
+          {{ mostSearchedFlightsService.destinationCity(deal) }}
+          · {{ 'home.fareCard.from' | translate }}
+          {{ deal.searchCriteria.currency | exchange: 'code' | currencyLabel }}
+          {{ deal.originalPrice | discount: deal.discountPercentage | exchange: 'value': deal.searchCriteria.currency | number: '1.0-2' | arabicNumber }}
+        </button>
       }
     </div>
 

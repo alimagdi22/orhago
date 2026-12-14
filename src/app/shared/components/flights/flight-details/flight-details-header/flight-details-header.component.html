@@ -30,7 +30,7 @@
     </div>
 
     @if(sharedService.screenWidth >= 1200) {
-      <img
+      <img [alt]="'alt.close' | translate"
       src="assets/icons/exit-icon.svg"
       title="Exit Icon"
       class="info-action__icon"

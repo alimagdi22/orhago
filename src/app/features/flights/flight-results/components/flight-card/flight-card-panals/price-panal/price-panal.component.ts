@@ -4,9 +4,6 @@ import { IMainButton } from '../../../../../../../shared/models/flights/mainButt
 import { SharedService } from '../../../../../../../shared/shared.service';
 import { Subscription } from 'rxjs';
 
-/** the part of a fare the card shows */
-export type CardFare = Pick<IAirItinerary['itinTotalFare'], 'amount' | 'currencyCode'>;
-
 @Component({
   standalone: false,
   selector: 'app-price-panal',
@@ -17,7 +14,6 @@ export class PricePanalComponent implements OnInit, OnDestroy {
   @Input() airItinerary: IAirItinerary = AIR_ITINERARIES_DEFAULT;
   @Input({ required: true }) isRefundable = false;
   @Input() selectable = true;
-  @Input() fare: CardFare | null = null;
   sharedService = inject(SharedService);
   subscription = new Subscription();
 
@@ -30,10 +26,6 @@ export class PricePanalComponent implements OnInit, OnDestroy {
     width: '100%',
     borderRadius: '12px',
   };
-
-  get shownFare(): CardFare {
-    return this.fare || this.airItinerary.itinTotalFare;
-  }
 
   ngOnInit(): void {
     this.subscription.add(

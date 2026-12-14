@@ -2,6 +2,7 @@ import { Component, ElementRef, Input, ViewChild, OnDestroy, inject, OnInit } fr
 import { MatMenuTrigger } from '@angular/material/menu';
 import { TranslateService } from '@ngx-translate/core';
 import { BAGGAGE_INFORMATION_DEFAULT, IBaggageInformation } from 'rp-travel-ui';
+import { BrandBaggage } from '../../../../../../../../shared/utils/itinerary-with-brand';
 
 @Component({
   standalone: false,
@@ -27,6 +28,11 @@ export class BaggageInfoComponent implements OnInit , OnDestroy {
     if (this.closeTimer) {
       clearTimeout(this.closeTimer);
     }
+  }
+
+  /** cabin bag of the chosen fare brand; undefined when the flight has no brand, '' when none is included */
+  get brandCabinBag(): string | undefined {
+    return (this.baggageInfo as BrandBaggage)?.cabinBaggage?.replace(' Kilograms', ' kg');
   }
 
   normalBaggage() {

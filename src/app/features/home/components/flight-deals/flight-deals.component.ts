@@ -11,6 +11,6 @@ export class FlightDealsComponent {
   private mostSearchedFlightsService = inject(MostSearchedFlightsService);
 
   get flights() {
-    return this.mostSearchedFlightsService.mostSearchedFlights.slice(0, 4);
+    return this.mostSearchedFlightsService.featuredFlights;
   }
 }

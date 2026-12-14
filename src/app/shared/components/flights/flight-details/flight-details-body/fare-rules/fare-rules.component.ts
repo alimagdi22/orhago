@@ -40,10 +40,11 @@ export class FareRulesComponent {
 
   private get fallbackItinerary() {
     if (this.sharedService.isSegmentPresent(['flight-checkout'])) {
-      return (
-        this.flightCheckoutService.selectedFlight?.airItineraryDTO ??
-        this.sharedService.selectedFlightItinerary
-      );
+      // after a reload the brands are only in the cache, and this itinerary already has the chosen one applied
+      const opened = this.sharedService.selectedFlightItinerary;
+      return opened?.passengerFareBreakDownDTOs?.length
+        ? opened
+        : this.flightCheckoutService.selectedFlight?.airItineraryDTO;
     }
 
     return this.sharedService.selectedFlightItinerary;

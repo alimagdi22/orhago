@@ -17,7 +17,7 @@
             <div class="time"><app-destination-info-app [flightDTO]="flight.flightDTO[0]" [dest]="'dept'"/></div>
             <div class="code">{{ flight.flightDTO[0].departureTerminalAirport.cityCode }}</div>
           </div>
-          <div class="plane-icon"><img src="assets/images/Vectorr.svg" alt=""></div>
+          <div class="plane-icon"><img src="assets/images/Vectorr.svg" [alt]="'alt.plane' | translate"></div>
           <div class="arrival">
             <div class="time"><app-destination-info-app [flightDTO]="flight.flightDTO[0]" [dest]="'land'"/></div>
             <div class="code">{{ flight.flightDTO[flight.flightDTO.length - 1].arrivalTerminalAirport.cityCode }}</div>

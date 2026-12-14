@@ -1,7 +1,7 @@
 <div class="register">
   <header class="register__header">
     <h2 class="register__header__title">{{ 'user.register.title' | translate }}</h2>
-    <img src="assets/icons/x-icon.svg" title="Exit Icon" (click)="sharedService.isRegisterSheetShowed = false" />
+    <img [alt]="'alt.close' | translate" src="assets/icons/x-icon.svg" title="Exit Icon" (click)="sharedService.isRegisterSheetShowed = false" />
   </header>
 
   <form class="register__form row between" [formGroup]="authService.registerForm">
@@ -181,7 +181,7 @@
     </button>
 
     <button class="google">
-      <img src="assets/icons/google-icon.svg" title="Google Icon" />
+      <img alt="Google" src="assets/icons/google-icon.svg" title="Google Icon" />
       {{ 'user.register.signUpWithGoogle' | translate }}
     </button>
     <!-- <button class="facebook">Sign Up with facebook</button> -->

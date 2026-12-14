@@ -91,10 +91,14 @@ main {
   &__chip {
     position: absolute;
     z-index: 1;
-    left: 1060px;
+    inset-inline-end: max(32px, calc(50% - 526px)); // anchored at its end so a long city name grows inwards
     bottom: 178px; // anchored to the bottom so it stays clear of the search box when the image shrinks
     margin: 0;
     padding: 9px 14px;
+    border: 0;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: inherit;
     border-radius: 999px;
     background: rgba(0, 0, 0, 0.38);
     color: #ffffff;
@@ -103,6 +107,16 @@ main {
     line-height: 1.2;
     letter-spacing: 0.12px;
     white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      background: rgba(0, 0, 0, 0.62);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
   }
 
   &__search {
@@ -403,6 +417,9 @@ main > .container {
     font-size: 13px;
     font-weight: 400;
     line-height: 1.5;
+  }
+  li{
+    text-align: center;
   }
 }
 
