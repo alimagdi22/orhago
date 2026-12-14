@@ -11,6 +11,7 @@ import { ContactInfoComponent } from './components/contact-info/contact-info.com
 import { ContactNumberComponent } from './components/contact-info/contact-number/contact-number.component';
 import { TravelerComponent } from './components/traveler/traveler.component';
 import { SharedModule } from '../../../shared/shared.module';
+import { FlightCardModule } from '../flight-results/components/flight-card/flight-card.module';
 import { FormsModule } from '@angular/forms';
 import { CheckoutFooterComponent } from './components/checkout-footer/checkout-footer.component';
 import { PaymentModalComponent } from './components/payment-modal/payment-modal.component';
@@ -30,7 +31,7 @@ import { PaymentMethodComponent } from './components/payment-method/payment-meth
     PaymentModalComponent,
     PaymentMethodComponent,
   ],
-  imports: [CommonModule, FormsModule, FlightCheckoutRoutingModule, SharedModule],
+  imports: [CommonModule, FormsModule, FlightCheckoutRoutingModule, SharedModule, FlightCardModule],
 })
 export class FlightCheckoutModule {}
 

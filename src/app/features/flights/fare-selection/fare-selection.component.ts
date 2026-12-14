@@ -276,17 +276,10 @@ export class FareSelectionComponent implements OnInit, AfterViewInit, OnDestroy 
     }
 
     const max = track.scrollWidth - track.clientWidth;
-    const left = track.scrollLeft;
-    const rtl = getComputedStyle(track).direction === 'rtl';
-    if (!rtl || left < 0) {
-      const position = rtl ? -left : left;
-      this.canScrollPrev = position > 2;
-      this.canScrollNext = position < max - 2;
-      return;
-    }
-
-    this.canScrollPrev = left < max - 2;
-    this.canScrollNext = left > 2;
+    // in RTL scrollLeft starts at 0 and goes negative
+    const position = Math.abs(track.scrollLeft);
+    this.canScrollPrev = position > 2;
+    this.canScrollNext = position < max - 2;
   }
 
   private readCachedBrands(): Brand[] | null {

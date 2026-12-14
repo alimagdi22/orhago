@@ -4,7 +4,7 @@ import { AbstractControl, FormArray, FormGroup } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CountryISO, SearchCountryField } from 'ngx-intl-tel-input-gg';
-import { Brand, FlightCheckoutService, FlightResultService, flightOfflineService, HomePageService , selectedFlight } from 'rp-travel-ui';
+import { Brand, FlightCheckoutService, FlightResultService, flightOfflineService, HomePageService, IAirItinerary, selectedFlight } from 'rp-travel-ui';
 import { Subscription } from 'rxjs';
 import { IMainButton } from '../../../shared/models/flights/mainButton.model';
 import { SharedService } from '../../../shared/shared.service';
@@ -70,6 +70,8 @@ export class FlightCheckoutComponent implements OnInit, AfterViewChecked, OnDest
   wegoClickId = '';
 
   selectedFlight: selectedFlight | null = null;
+  /** the selected flight, as the list the result card expects */
+  flightCardItineraries: IAirItinerary[] = [];
   private platformId = inject(PLATFORM_ID);
   private loadedFlightKey = '';
   private scrolledToContact = false;
@@ -201,19 +203,25 @@ export class FlightCheckoutComponent implements OnInit, AfterViewChecked, OnDest
             const flightObj = this.flightCheckoutService.selectedFlight;
 
             if (flightObj) {
-              if (this.wegoClickId && flightObj.airItineraryDTO) {
+              if (flightObj.airItineraryDTO) {
                 const query = this.route.snapshot.queryParams;
                 const itinerary = flightObj.airItineraryDTO;
-                this.sharedService.selectedFlightItinerary = {
+                const withKeys: IAirItinerary = {
                   ...itinerary,
                   sequenceNum: itinerary.sequenceNum || +query['sequenceNum'],
                   pcc: itinerary.pcc || this.flightCheckoutService.pcc,
                   pKey: itinerary.pKey || query['providerKey'] || query['pkey'],
                 };
+                this.flightCardItineraries = [withKeys];
+                if (this.wegoClickId) {
+                  this.sharedService.selectedFlightItinerary = withKeys;
+                }
               }
 
               const flights = flightObj.airItineraryDTO.allJourney.flights;
               const flightType = flightObj.searchCriteria.flightType.toLowerCase();
+              // the details popup reads this; a direct checkout link never visits the results page that sets it
+              this.sharedService.flightType = flightType;
 
               switch (flightType) {
                 case 'roundtrip':

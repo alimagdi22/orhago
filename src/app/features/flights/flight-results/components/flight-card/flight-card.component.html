@@ -1,6 +1,7 @@
 @for (itinerary of airItineraries | slice: 0 : (showMoreFlights ? airItineraries.length : 1); track $index) {
   <div class="card" @flightAnimation
        [class.card--tappable]="isMobile()"
+       [class.card--summary]="!selectable"
        (click)="onCardClick(itinerary, $event)">
     <div class="card-main-content">
       <div class="legs-section">
@@ -39,14 +40,14 @@
       </div>
 
       <div class="price-section">
-        <app-flight-card-panals [airItinerary]="itinerary" />
+        <app-flight-card-panals [airItinerary]="itinerary" [selectable]="selectable" [fare]="fare" />
       </div>
     </div>
 
     <div class="card-foot">
       <app-baggage-panal [baggageInfo]="itinerary.baggageInformation[0]" />
 
-      @if (isCheapest(itinerary)) {
+      @if (selectable && isCheapest(itinerary)) {
         <span class="deal-chip">{{ 'results.sort.Cheapest' | translate }}</span>
       }
 

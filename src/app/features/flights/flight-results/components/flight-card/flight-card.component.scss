@@ -424,3 +424,75 @@
     color: #2fbf74;
   }
 }
+
+/* Checkout: same card without the Select button */
+.card--summary {
+  margin-bottom: 24px;
+}
+
+// the price sidebar makes the checkout column narrower than the results column
+@media (min-width: 1101px) and (max-width: 1240px) {
+  .card--summary .leg-row {
+    grid-template-columns: minmax(120px, 1.15fr) 68px minmax(104px, 1.3fr) 68px;
+  }
+}
+
+// the details link takes the place of the Select button
+@media (max-width: 1000px) {
+  .card--summary .card-foot {
+    padding-inline-end: 0;
+  }
+
+  .card--summary .footer-link {
+    display: inline;
+  }
+}
+
+// on desktop the results page keeps white cards in dark mode; on checkout the card matches the dark cards around it
+:host-context(html.dark) .card.card--summary {
+  background: #1e1a4f;
+  border-color: #423b80;
+  color: #f4f2ff;
+
+  .card-foot {
+    border-top-color: #423b80;
+  }
+
+  .leg-divider {
+    background-color: #322c6e;
+  }
+
+  ::ng-deep {
+    .airline__name,
+    .dest__time,
+    .price-panal__price {
+      color: #f4f2ff;
+    }
+
+    .dest__code {
+      color: #c9c4e4;
+    }
+
+    .airline__meta,
+    .dest__city,
+    .timeline__duration,
+    .price-panal__fare {
+      color: #9c96be;
+    }
+
+    .timeline__line,
+    .timeline__dot {
+      background: #524a78;
+    }
+
+    .timeline__pill {
+      background: #221566;
+      color: #b8a9ff;
+    }
+
+    .bag-chip {
+      background: #0e0b2b;
+      color: #f4f2ff;
+    }
+  }
+}

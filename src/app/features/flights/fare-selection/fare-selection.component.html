@@ -68,7 +68,7 @@
       <button type="button" (click)="continueToCheckout()">{{ 'results.fares.continue' | translate }}</button>
     </div>
   } @else {
-    <div class="fare-scroller">
+    <div class="fare-scroller" [class.has-arrows]="canSlideFares">
       @if (canSlideFares) {
         <button
           type="button"

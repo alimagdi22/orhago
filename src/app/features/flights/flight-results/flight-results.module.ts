@@ -13,16 +13,7 @@ import { ScheduleTabComponent } from './components/filter-panal/schedules/schedu
 import { ScheduleOptionComponent } from './components/filter-panal/schedules/schedule-option/schedule-option.component';
 import { SortingPanalComponent } from './components/sorting-panal/sorting-panal.component';
 import { SortItemComponent } from './components/sorting-panal/sort-item/sort-item.component';
-import { FlightCardComponent } from './components/flight-card/flight-card.component';
-import { FlightMainInfoComponent } from './components/flight-card/flight-main-info/flight-main-info.component';
-import { DestinationInfoComponent } from './components/flight-card/destination-info/destination-info.component';
-import { StopsInfoComponent } from './components/flight-card/stops-info/stops-info.component';
-import { NumberOfStopsComponent } from './components/flight-card/stops-info/number-of-stops/number-of-stops.component';
-import { FlightCardPanalsComponent } from './components/flight-card/flight-card-panals/flight-card-panals.component';
-import { PricePanalComponent } from './components/flight-card/flight-card-panals/price-panal/price-panal.component';
-import { BaggagePanalComponent } from './components/flight-card/flight-card-panals/baggage-panal/baggage-panal.component';
-import { RefundabilityComponent } from './components/flight-card/flight-main-info/refundability/refundability.component';
-import { BaggageInfoComponent } from './components/flight-card/flight-card-panals/baggage-panal/baggage-info/baggage-info.component';
+import { FlightCardModule } from './components/flight-card/flight-card.module';
 import { AirlinesFilterComponent } from './components/filter-panal/airlines-filter/airlines-filter.component';
 import { RefundabilityFilterComponent } from './components/filter-panal/refundability-filter/refundability-filter.component';
 import { StopsFilterComponent } from './components/filter-panal/stops-filter/stops-filter.component';
@@ -46,16 +37,6 @@ import { DestinationInfoAppComponent } from './components/destination-info-app/d
     ScheduleOptionComponent,
     SortingPanalComponent,
     SortItemComponent,
-    FlightCardComponent,
-    FlightMainInfoComponent,
-    DestinationInfoComponent,
-    StopsInfoComponent,
-    NumberOfStopsComponent,
-    FlightCardPanalsComponent,
-    PricePanalComponent,
-    BaggagePanalComponent,
-    RefundabilityComponent,
-    BaggageInfoComponent,
     AirlinesFilterComponent,
     RefundabilityFilterComponent,
     StopsFilterComponent,
@@ -69,7 +50,7 @@ import { DestinationInfoAppComponent } from './components/destination-info-app/d
 
 
   ],
-  imports: [CommonModule, FlightResultsRoutingModule, SharedModule,MatTooltipModule],
+  imports: [CommonModule, FlightResultsRoutingModule, SharedModule, MatTooltipModule, FlightCardModule],
   schemas: [
     CUSTOM_ELEMENTS_SCHEMA
   ]

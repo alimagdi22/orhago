@@ -18,6 +18,7 @@
 .stepper {
   display: flex;
   align-items: center;
+  gap:5px;
   width: min(560px, 100%);
   margin: 0;
   padding: 0;
@@ -181,6 +182,22 @@
 
 .fare-scroller {
   position: relative;
+
+  // the arrows sit beside the cards, never over them: in the page margin when it is
+  // wide enough, otherwise in space reserved here
+  &.has-arrows {
+    padding-inline: 52px;
+
+    @media (min-width: 1310px) {
+      padding-inline: 0;
+    }
+
+    // phones: no room at the sides, so the arrows go under the cards
+    @media (max-width: 767px) {
+      padding-inline: 0;
+      padding-bottom: 56px;
+    }
+  }
 }
 
 .fare-arrow {
@@ -215,11 +232,35 @@
   }
 
   &--prev {
-    inset-inline-start: -8px;
+    inset-inline-start: 0;
   }
 
   &--next {
-    inset-inline-end: -8px;
+    inset-inline-end: 0;
+  }
+
+  @media (min-width: 1310px) {
+    &--prev {
+      inset-inline-start: -52px;
+    }
+
+    &--next {
+      inset-inline-end: -52px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    top: auto;
+    bottom: 0;
+    transform: none;
+
+    &--prev {
+      inset-inline-start: calc(50% - 46px);
+    }
+
+    &--next {
+      inset-inline-end: calc(50% - 46px);
+    }
   }
 }
 

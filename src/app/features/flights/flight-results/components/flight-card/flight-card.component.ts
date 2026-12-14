@@ -1,5 +1,6 @@
 import { Component, inject, Input } from '@angular/core';
 import { FlightResultService, FlightSearchService, IAirItinerary } from 'rp-travel-ui';
+import { CardFare } from './flight-card-panals/price-panal/price-panal.component';
 import { SharedService } from '../../../../../shared/shared.service';
 import { trigger, transition, query, style, stagger, animate } from '@angular/animations';
 import { TranslateService } from '@ngx-translate/core';
@@ -27,6 +28,12 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class FlightCardComponent {
   @Input() airItineraries: IAirItinerary[] = [];
+
+  /** false on checkout: the flight is already chosen, so there is no Select button or price comparison */
+  @Input() selectable = true;
+
+  /** price to show instead of the itinerary's own, e.g. the chosen fare brand */
+  @Input() fare: CardFare | null = null;
 
   sharedService = inject(SharedService);
   translate = inject(TranslateService);

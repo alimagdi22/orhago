@@ -19,6 +19,9 @@
   <div class="checkout-page">
     <div class="checkout-main">
     <app-flight-info />
+    @if (sharedService.checkoutSteps === 0 && flightCardItineraries.length) {
+      <app-flight-card [airItineraries]="flightCardItineraries" [selectable]="false" [fare]="fareSource ?? null" />
+    }
     @if (wegoClickId && !sharedService.wegoBrandSelected && flightResultService.currentSelectedBrands.length) {
       <div id="checkout-branded-fares" class="checkout-branded-fares">
         @if (sharedService.wegoBrandRequiredError) {

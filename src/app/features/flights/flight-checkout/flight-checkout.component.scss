@@ -27,6 +27,7 @@ app-flight-info {
 .stepper {
   display: flex;
   align-items: center;
+  gap:5px;
   width: min(560px, 100%);
   margin: 0;
   padding: 0;
