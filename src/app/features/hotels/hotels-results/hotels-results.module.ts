@@ -17,6 +17,7 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { HotelCardAppComponent } from './components/hotel-card-app/hotel-card-app.component';
 import { HotelsSortAppComponent } from './components/hotels-sort-app/hotels-sort-app.component';
+import { MobileHotelCardComponent } from './components/hotel-card/mobile-hotel-card/mobile-hotel-card.component';
 
 
 @NgModule({
@@ -24,7 +25,7 @@ import { HotelsSortAppComponent } from './components/hotels-sort-app/hotels-sort
     HotelsResultsComponent,
     HotelsFilterComponent,
     HotelsSortComponent,
-    HotelCardComponent,
+    HotelCardComponent, MobileHotelCardComponent,
     HotelsTagsComponent,
     InclusionComponent,
     LocationComponent,

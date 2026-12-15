@@ -1,0 +1,69 @@
+<header class="row between gap-2">
+  <div class="titles col-6 col-md-5 col-xl-3 ">
+    <p class="titles__main">{{ 'flightDetails.title' | translate }}</p>
+    @for(flight of sharedService.selectedFlightItinerary.allJourney.flights; track $index; let i = $index) {
+        <p class="titles__secondayr">
+          {{ flight.flightDTO[0].departureTerminalAirport.cityName }} -
+          {{ flight.flightDTO[flight.flightDTO.length - 1].arrivalTerminalAirport.cityName }} 
+        </p>
+    }
+    {{ flightTypeLabel | translate }}
+  </div>
+
+  @if (sharedService.isSegmentPresent(['flight-checkout'])) {
+    <div class="price col-5">
+      <div class="price-details d-flex flex-row align-items-center justify-content-center gap-2 w-50">
+        <p class="price__text mb-0">
+          @if(translate.currentLang === 'ar') {
+            {{ fareAmount | exchange: 'value': fareCurrency | number: '1.0-2' | arabicNumber }}
+            {{ fareCurrency | exchange: 'code' | currencyLabel }}
+          } @else {
+            {{ fareCurrency | exchange: 'code' | currencyLabel }}
+            {{ fareAmount | exchange: 'value': fareCurrency | number: '1.0-2' | arabicNumber }}
+          }
+        </p>
+        <span class="d-sm-none">
+          -
+        </span>
+        <p class="price__caption  mb-0">{{ 'flightDetails.pricePerAdult' | translate }}</p>
+      </div>
+    </div>
+
+  } @else {
+    <div class="price col-4 align-items-center">
+      <div class="price-details d-flex flex-row align-items-center justify-content-center gap-2 w-50">
+        <p class="price__text mb-0">
+          @if(translate.currentLang === 'ar') {
+            {{ sharedService.selectedFlightItinerary.itinTotalFare.amount | exchange: 'value': sharedService.selectedFlightItinerary.itinTotalFare.currencyCode | number: '1.0-2' | arabicNumber }}
+            {{ sharedService.selectedFlightItinerary.itinTotalFare.currencyCode | exchange: 'code' | currencyLabel }}
+          } @else {
+            {{ sharedService.selectedFlightItinerary.itinTotalFare.currencyCode | exchange: 'code' | currencyLabel }}
+            {{ sharedService.selectedFlightItinerary.itinTotalFare.amount | exchange: 'value': sharedService.selectedFlightItinerary.itinTotalFare.currencyCode | number: '1.0-2' | arabicNumber }}
+          }
+        </p>
+        <span class="d-sm-none">
+          -
+        </span>
+        <p class="price__caption mb-0">{{ 'flightDetails.pricePerAdult' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="info-action col-12 col-md-6 col-xl-4">
+      @if (sharedService.screenWidth < 769) {
+        <app-mobile-main-button
+          [title]="'flightDetails.select' | translate"
+          [mainButtonInfo]="selectButton"
+          (clickMainButton)="onClickSelect()"
+          [isLoading]="flightResultService.isBrandedFaresLoading"
+        />
+      } @else {
+        <app-main-button
+          [title]="'flightDetails.select' | translate"
+          [mainButtonInfo]="selectButton"
+          (clickMainButton)="onClickSelect()"
+          [isLoading]="flightResultService.isBrandedFaresLoading"
+        />
+      }
+    </div>
+  }
+</header>

@@ -17,9 +17,6 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.04em;
-  @media screen and (max-width: 768px) {
-    font-size: 1.35rem;
-  }
 }
 
 .route-arrow {
@@ -41,9 +38,6 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.04em;
-  @media screen and (max-width: 768px) {
-    font-size: 1.35rem;
-  }
 }
 
 :host-context([dir='rtl']) .route-arrow:not(.is-round) svg {
@@ -78,13 +72,6 @@ header {
 
   img{
     max-width: 6%;
-    @media screen and (max-width: 768px) {
-      max-width: 10%;
-    }
-    
-    @media screen and (max-width: 320px) {
-      max-width: 20%;
-    }
   }
 }
 

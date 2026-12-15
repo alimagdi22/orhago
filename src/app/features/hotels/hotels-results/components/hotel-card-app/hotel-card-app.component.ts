@@ -15,7 +15,7 @@ export class HotelCardAppComponent {
   @Input({ required: false }) hotel!: hotel;
 
   private hotelResultsService = inject(HotelResultsService);
-  private sharedService = inject(SharedService);
+  public sharedService = inject(SharedService);
   private route = inject(ActivatedRoute);
 
   public translate = inject(TranslateService);

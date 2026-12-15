@@ -159,9 +159,7 @@
   gap: 4px;
   padding-top: 8px;
 
-  @media (min-width: 1200px) {
-    scroll-margin-top: 96px; // the desktop navbar is fixed
-  }
+  scroll-margin-top: 96px; // the desktop navbar is fixed
 
   h1 {
     margin: 0;
@@ -190,12 +188,6 @@
 
     @media (min-width: 1310px) {
       padding-inline: 0;
-    }
-
-    // phones: no room at the sides, so the arrows go under the cards
-    @media (max-width: 767px) {
-      padding-inline: 0;
-      padding-bottom: 56px;
     }
   }
 }
@@ -246,20 +238,6 @@
 
     &--next {
       inset-inline-end: -52px;
-    }
-  }
-
-  @media (max-width: 767px) {
-    top: auto;
-    bottom: 0;
-    transform: none;
-
-    &--prev {
-      inset-inline-start: calc(50% - 46px);
-    }
-
-    &--next {
-      inset-inline-end: calc(50% - 46px);
     }
   }
 }
@@ -359,63 +337,5 @@
     background: #1e1a4f;
     border-color: #423b80;
     color: #f4f2ff;
-  }
-}
-
-@media (max-width: 1100px) {
-  .stepper-bar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 16px 20px;
-  }
-
-  .stepper-bar__note {
-    margin: 0;
-    white-space: normal;
-  }
-
-  .fare-body {
-    width: calc(100% - 32px);
-    padding-top: 20px;
-  }
-
-  .selected-flight {
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-}
-
-// mobile: label on the first line, its number centred under it — keeps the stepper inside the screen
-@media (max-width: 767px) {
-  .stepper-bar {
-    align-items: stretch;
-  }
-
-  .stepper {
-    width: 100%;
-    align-items: flex-start;
-
-    li:not(.connector) {
-      flex: 0 0 auto;
-      flex-direction: column-reverse;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      text-align: center;
-    }
-
-    span {
-      width: 24px;
-      height: 24px;
-      font-size: 11px;
-    }
-
-    .connector {
-      flex: 1 1 0;
-      min-width: 8px;
-      margin: 7px 6px 0;
-    }
   }
 }

@@ -107,20 +107,6 @@
   cursor: pointer;
 }
 
-@media (max-width: 768px) {
-  .stay-card {
-    grid-template-columns: 1fr;
-  }
-
-  .stay-card__image {
-    height: 180px;
-  }
-
-  .stay-card__meta {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 :host-context(html.dark) {
   .stay-card {
     background: #1e1a4f;

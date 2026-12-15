@@ -1,0 +1,56 @@
+<article class="room-row">
+  <img
+    class="room-row__image"
+    [src]="package?.Rooms?.[0]?.Images?.[0] || 'assets/images/hotels/hotel-replacement.webp'"
+    (error)="$any($event.target).src = 'assets/images/hotels/hotel-replacement.webp'"
+    [alt]="package?.Rooms?.[0]?.RoomType"
+  />
+
+  <div class="room-row__body">
+    @for (room of package?.Rooms; track $index) {
+      <div class="room-row__room">
+        <h3>{{ titleCase(room.RoomType) }}</h3>
+        <p class="meta">
+          {{ 'hotelFlow.sleeps' | translate: { n: ((room.Paxs || (room.Adult + room.Child)) | arabicNumber) } }}
+          @if (room.Adult) { <span class="sep">·</span> {{ room.Adult | arabicNumber }} {{ (room.Adult === 1 ? 'hotelFlow.adult' : 'hotelFlow.adults') | translate }} }
+          @if (room.Child) { <span class="sep">·</span> {{ room.Child | arabicNumber }} {{ (room.Child === 1 ? 'hotelFlow.child' : 'hotelFlow.children') | translate }} }
+        </p>
+        <div class="chips">
+          @if (room.IsRefundable) {
+            <span class="chip chip--deal">{{ 'hotelFlow.freeCancellation' | translate }}</span>
+          } @else {
+            <span class="chip">{{ 'hotelFlow.nonRefundable' | translate }}</span>
+          }
+          @if (room.RoomMeal) {
+            <span class="chip chip--brand">{{ mealLabel(room.RoomMeal) | translate }}</span>
+          }
+        </div>
+        @if (room.IsRefundable && freeUntil(room); as until) {
+          <button type="button" class="cancel" (click)="openCancellationModal(room)">
+            {{ 'hotelFlow.cancelFreeUntil' | translate: { date: until } }}
+          </button>
+        } @else {
+          <button type="button" class="cancel cancel--muted" (click)="openCancellationModal(room)">
+            {{ 'hotelFlow.cancellationPolicy' | translate }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="room-row__aside">
+    <p class="price">
+      {{ currency | exchange: 'code' | currencyLabel }}
+      {{ perNight | exchange: 'value' | number: '1.0-0' | arabicNumber }}
+    </p>
+    <p class="note">{{ 'hotelFlow.perNightInclTaxes' | translate }}</p>
+    <p class="note">
+      {{ currency | exchange: 'code' | currencyLabel }}
+      {{ package.TotalSellPrice | exchange: 'value' | number: '1.0-0' | arabicNumber }}
+      {{ 'hotelFlow.for' | translate }} {{ nightsNumber | arabicNumber }} {{ (nightsNumber === 1 ? 'hotelFlow.night' : 'hotelFlow.nights') | translate }}
+    </p>
+    <button type="button" class="select" (click)="onSelectRoom(package.PackageKey || package.Rooms?.[0]?.PackageNO)">
+      {{ 'hotelFlow.selectRoom' | translate }}
+    </button>
+  </div>
+</article>

@@ -1,0 +1,145 @@
+<div class="container-fluid" [formGroup]="flightSearchService.searchFlight">
+  <div class="inputs-container" [class.inputs-container--trip]="flightType !== 'multi-city'">
+    <ng-container formArrayName="Flights">
+      @for (
+        item of flightType === 'multi-city'
+          ? flightSearchService.flightsArray['controls']
+          : (flightSearchService.flightsArray['controls'] | slice: 0 : 1);
+        track $index;
+        let i = $index
+      ) {
+        @if($index) {
+          <hr/>
+        }
+        <ng-container [formGroupName]="i">
+          <section
+            class="dest"
+            [class.multi-city-sub-dest]="$index && flightType === 'multi-city'"
+            [ngStyle]="{
+              gridColumn: flightType === 'multi-city' ? 'span 5' : 'span 4',
+            }"
+          >
+            <app-mobile-dest-input
+              [index]="i"
+              [flightItem]="item"
+              [destination]="'departing'"
+              class="col-5"
+              [class.is-invalid]="isDepartingNotValid(i)"
+              (focusDestinationInput)="openlandingDestinationInput = openlandingDestinationInput + 1"
+              (destinationTypeChange)="updateDestinationType($event)"
+            />
+
+            <button type="button" class="dest__devider" (click)="switchDestination(item, i)" title="Switch">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 7h11M15 4l3 3-3 3M17 17H6M9 14l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <app-mobile-dest-input
+              [index]="i"
+              [flightItem]="item"
+              [destination]="'landing'"
+              [focus]="openlandingDestinationInput"
+              (focusDateInput)="openDepartingDateCalendar = openDepartingDateCalendar + 1"
+              class="col-5"
+              [class.is-invalid]="isLandingNotValid(i)"
+              (destinationTypeChange)="updateDestinationType($event)"
+            />
+          </section>
+
+          <section
+            class="calander"
+            [class.multi-city-sub-calander]="$index && flightType === 'multi-city'"
+            [class.is-invalid]="isCalanderNotValid(i)"
+            [ngStyle]="{ borderColor: isCalanderNotValid(i) ? 'red' : '' , gridColumn: flightType === 'multi-city' ? 'span 6' : 'span 4'}"
+          >
+            <app-mobile-flight-date-input
+              [index]="i"
+              [flightType]="flightType"
+              [isReturnDateSelected]="false"
+              [class.col-5]="flightType !== 'multi-city'"
+              [class.w-100]="flightType === 'multi-city'"
+              [openCalendar]="openDepartingDateCalendar"
+            />
+            @if (flightType !== 'multi-city') {
+              <div class="calander__devider col-1">
+                <div class="calander__devider__line"></div>
+              </div>
+            }
+
+            @if (flightType === 'one-way') {
+              <div
+                class="calander__to col-5"
+                [ngStyle]="{ justifyContent: 'center', fontWeight: '600' }"
+                (click)="onClickAddReturn()"
+              >
+                <p class="mb-0 ms-3">+ {{ 'home.search.addReturn' | translate }}</p>
+              </div>
+            } @else if (flightType === 'round-trip') {
+              <app-mobile-flight-date-input
+                [index]="i"
+                [flightType]="flightType"
+                [isReturnDateSelected]="true"
+                [openCalendar]="openReturnDateCalendar"
+                class="col-5"
+              />
+            }
+          </section>
+
+          @if (!$index && flightType !== 'multi-city') {
+            <section class="cabin">
+              <app-mobile-cabin-class />
+            </section>
+
+          } @else if (i > 0) {
+            <div class="remove-icon">
+              <img [alt]="'alt.removeFlight' | translate" src="assets/icons/exit-icon.svg" title="Remove Icon" (click)="removeFlight(i)" />
+            </div>
+          }
+          
+        </ng-container>
+      }
+      @if (flightType === 'multi-city') {
+        <div class="multi-city-action" [class.multi-city-action--full]="flightSearchService.flightsArray.length >= 4">
+          @if (flightSearchService.flightsArray.length < 4) {
+            <div class="add-flight-button">
+            <app-secondary-button
+              [title]="'+ ' + ('home.search.addFlight' | translate)"
+              [secondaryButtonInfo]="addFlightButton"
+              (clickSecondaryButton)="addFlight()"
+            />
+            </div>
+            <p class="add-flight-info">{{ 'home.search.addFlightNote' | translate }}</p>
+          }
+          @if (flightType === 'multi-city') {
+            <div class="multi-city-footer">
+            <hr>
+              <section class="cabin multi-city-cabin">
+                <app-mobile-cabin-class />
+              </section>
+    
+            </div>
+          }
+        </div>
+      }
+    </ng-container>
+
+    <section class="button col-12 col-xl-1">
+      @if (sharedService.screenWidth < 769) {
+        <app-mobile-main-button
+          [title]="'home.search.searchTicket' | translate"
+          [mainButtonInfo]="searchButton"
+          [isLoading]="isSelectButtonLoading"
+          (clickMainButton)="onSubmit()"
+        />
+      } @else {
+        <app-main-button
+          [title]="'home.search.searchTicket' | translate"
+          [mainButtonInfo]="searchButton"
+          [isLoading]="isSelectButtonLoading"
+          (clickMainButton)="onSubmit()"
+        />
+      }
+    </section>
+  </div>
+</div>

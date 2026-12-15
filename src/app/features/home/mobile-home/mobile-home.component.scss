@@ -1,0 +1,440 @@
+main {
+  overflow-x: clip;
+}
+
+.hero {
+  position: relative;
+  font-family: 'Satoshi', 'Onest', sans-serif;
+  background: #fbfaff;
+
+  &__media {
+    position: relative;
+    // set from HomeComponent so the search box ends 10px above the fold
+    height: var(--hero-media-h, 560px);
+    overflow: hidden;
+    background: #15113f;
+  }
+
+  &__photo,
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__photo {
+    object-fit: cover;
+  }
+
+  &__scrim {
+    background: linear-gradient(
+      90deg,
+      rgba(21, 17, 63, 0.93) 0%,
+      rgba(21, 17, 63, 0.78) 34%,
+      rgba(21, 17, 63, 0.34) 60%,
+      rgba(21, 17, 63, 0.06) 85%,
+      rgba(21, 17, 63, 0) 100%
+    );
+  }
+
+  &__ribbon {
+    position: absolute;
+    left: -560px;
+    top: 372px;
+    width: 2400px;
+    height: 1400px;
+    transform: rotate(4deg);
+    pointer-events: none;
+  }
+
+  &__copy {
+    position: absolute;
+    z-index: 1;
+    left: 130px;
+    top: 96px;
+    width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    @media (min-width: 1101px) {
+      :host-context([dir='rtl']) & {
+        left: auto;
+        right: 130px;
+      }
+    }
+  }
+
+  &__eyebrow {
+    margin: 0;
+    color: #ffac00;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.88px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0;
+    color: #ffffff;
+    font-family: 'Satoshi', 'Onest', sans-serif;
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -1.28px;
+  }
+
+  &__subtitle {
+    width: 520px;
+    margin: 0;
+    color: #f4f2ff;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  &__chip {
+    position: absolute;
+    z-index: 1;
+    inset-inline-end: max(32px, calc(50% - 526px)); // anchored at its end so a long city name grows inwards
+    bottom: 178px; // anchored to the bottom so it stays clear of the search box when the image shrinks
+    margin: 0;
+    padding: 9px 14px;
+    border: 0;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: inherit;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.38);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.12px;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      background: rgba(0, 0, 0, 0.62);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+  }
+
+  &__search {
+    display: block;
+    position: relative;
+    z-index: 2;
+    width: min(1180px, calc(100% - 260px));
+    margin: -148px auto 34px;
+  }
+}
+
+:host-context(html.dark) .hero {
+  background: transparent !important;
+}
+
+@media (max-width: 1100px) {
+  :host-context(html.dark) .hero__media {
+    background: #15113f;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    &::before {
+      left: 140px;
+      top: -120px;
+      width: 420px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(109, 79, 248, 0.5) 0%, transparent 68%);
+    }
+
+    &::after {
+      left: 190px;
+      top: 40px;
+      width: 300px;
+      height: 230px;
+      background: radial-gradient(circle, rgba(80, 41, 244, 0.28) 0%, transparent 70%);
+    }
+  }
+
+  .hero {
+    &__media {
+      height: auto;
+      min-height: var(--hero-media-h, 232px);
+      background: linear-gradient(129deg, rgba(34, 21, 102, 0.8) 2%, rgba(21, 17, 63, 0.9) 38%);
+    }
+
+    // photography stays on mobile (small WebP from srcset); ribbon and price chip don't fit
+    &__ribbon,
+    &__chip {
+      display: none;
+    }
+
+    &__photo {
+      object-position: 65% center;
+    }
+
+    &__scrim {
+      background: linear-gradient(
+        90deg,
+        rgba(21, 17, 63, 0.92) 0%,
+        rgba(21, 17, 63, 0.75) 55%,
+        rgba(21, 17, 63, 0.35) 100%
+      );
+    }
+
+    &__subtitle {
+      width: 100%;
+      white-space: normal;
+      overflow-wrap: break-word;
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    // copy is in normal flow on mobile so the image grows with it instead of clipping the text;
+    // bottom padding = search box overlap (56px) + 12px breathing room
+    &__copy {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: calc(100% - 40px);
+      margin: 0 20px;
+      padding: 34px 0 68px;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.36px;
+    }
+
+    &__search {
+      width: calc(100% - 40px);
+      margin: -56px auto 20px;
+    }
+  }
+
+  :host-context(html.dark) .hero {
+    background: #15113f;
+  }
+
+  :host-context(html.dark) .hero__media {
+    background: #15113f;
+  }
+}
+
+main > .container {
+  width: min(1180px, calc(100% - 260px));
+  max-width: none;
+  padding-inline: 0;
+}
+
+@media (max-width: 1100px) {
+  main > .container {
+    width: calc(100% - 40px);
+  }
+}
+
+.bannar {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  background-image: url(../../../../assets/images/search-box/2.png);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  object-fit: none;
+  margin: 5%;
+  margin-top: 0;
+  padding: 40px 30px;
+  border-radius: 12px;
+  min-height: 80vh;
+  height: auto;
+
+  &__text {
+    font-size: 40px;
+    font-weight: 800;
+    color: white;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    margin-bottom: 10px;
+
+    font-size: 20px;
+  }
+  @media (max-width: 768px) {
+    margin: 0;
+    border-radius: 0;
+    padding: 10px;
+    gap: 0;
+  }
+}
+
+.explore-section {
+  margin-block: 8px 56px;
+}
+
+.home-promises,
+.home-stats {
+  font-family: 'Satoshi', 'Onest', sans-serif;
+  margin: 0 0 8px;
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.home-promises {
+  ul {
+    padding: 16px 22px;
+    border-radius: 18px;
+    background: #f4f2ff;
+  }
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  svg {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    color: #5029f4;
+  }
+
+  &__title,
+  &__text {
+    margin: 0;
+  }
+
+  &__title {
+    color: #1a191e;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  &__text {
+    margin-top: 2px;
+    color: #646081;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+}
+
+.home-stats {
+  margin-top: 28px;
+  margin-bottom: 12px;
+
+  &__value,
+  &__label {
+    margin: 0;
+  }
+
+  &__value {
+    color: #5029f4;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.11px;
+    line-height: 1.28;
+  }
+
+  &__label {
+    margin-top: 2px;
+    color: #646081;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  li {
+    text-align: center;
+  }
+}
+
+:host-context(html.dark) {
+  .home-promises ul {
+    background: #221566;
+  }
+
+  .home-promises svg {
+    color: #c9c4e4;
+  }
+
+  .home-promises__title {
+    color: #ffffff;
+  }
+
+  .home-promises__text,
+  .home-stats__label {
+    color: #c9c4e4;
+  }
+
+  .home-stats__value {
+    color: #8e7aff;
+  }
+}
+
+@media (max-width: 1100px) {
+  .home-promises,
+  .home-stats {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .home-promises ul,
+  .home-stats ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .home-promises ul {
+    grid-template-columns: 1fr;
+    padding: 14px 16px;
+  }
+}
+
+// Arabic: the copy sits on the right, so the scrim and the decorative ribbon mirror with it
+:host-context([dir='rtl']) .hero__scrim {
+  transform: scaleX(-1);
+}
+
+:host-context([dir='rtl']) .hero__ribbon {
+  left: auto;
+  right: -560px;
+  transform: scaleX(-1) rotate(4deg);
+}
+
+@media (max-width: 1100px) {
+  // copy is in flow on mobile: margin: 0 20px already mirrors, just keep offsets neutral
+  :host-context([dir='rtl']) .hero__copy {
+    left: auto;
+    right: auto;
+  }
+}

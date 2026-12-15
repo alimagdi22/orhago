@@ -6,7 +6,11 @@
         @if (sharedService.isCitiesLoading) {
           <app-skeleton-loader height="200px" />
         } @else {
-          <app-search-box />
+          @if (sharedService.screenWidth < 1200) {
+            <app-mobile-search-box />
+          } @else {
+            <app-search-box />
+          }
         }
       </div>
     </div>
@@ -16,7 +20,11 @@
         @if (sharedService.isCitiesLoading) {
           <app-skeleton-loader height="200px" />
         } @else if (sharedService.screenWidth > 900) {
-          <app-search-box class="regular-search"/>
+          @if (sharedService.screenWidth < 1200) {
+            <app-mobile-search-box class="regular-search" />
+          } @else {
+            <app-search-box class="regular-search" />
+          }
         }
       }
     </div>
@@ -30,18 +38,30 @@
     <div class="error-container">
       <img src="assets/icons/not-found-icon.svg" title="Error Icon" alt="Error Icon" />
       <p class="error-message">{{ 'hotelRooms.errorMessage' | translate }}</p>
-      <app-main-button
-        [title]="'hotelRooms.goHome' | translate"
-        [mainButtonInfo]="goHomeButtonInfo"
-        (clickMainButton)="goHome()"
-      />
+      @if (sharedService.screenWidth < 769) {
+        <app-mobile-main-button
+          [title]="'hotelRooms.goHome' | translate"
+          [mainButtonInfo]="goHomeButtonInfo"
+          (clickMainButton)="goHome()"
+        />
+      } @else {
+        <app-main-button
+          [title]="'hotelRooms.goHome' | translate"
+          [mainButtonInfo]="goHomeButtonInfo"
+          (clickMainButton)="goHome()"
+        />
+      }
     </div>
   } @else {
-    <app-gallery [location]="location" [currency]="currency" [nights]="nightsNum" />
+    @if (sharedService.screenWidth < 901) {
+      <app-mobile-gallery [location]="location" [currency]="currency" [nights]="nightsNum" />
+    } @else {
+      <app-gallery [location]="location" [currency]="currency" [nights]="nightsNum" />
+    }
     @if(sharedService.screenWidth < 900 ){
       <div class="mobile-rooms-container my-3">
         @for(package of packages; track package.PackageKey) {
-          <app-rooms
+          <app-mobile-rooms
             [package]="package"
             [index]="$index"
             [currency]="currency"
@@ -53,7 +73,7 @@
       <!-- <app-review/> -->
       <!-- <app-amenities-mobile/> -->
       <div class="details">
-        <app-details/>
+        <app-mobile-details/>
       </div>
       <div class="details">
         <p class="policies">{{ 'hotelFlow.policies' | translate }}</p>
@@ -77,13 +97,23 @@
         <p>{{ 'hotelFlow.pricesNote' | translate: { count: (nightsNum | arabicNumber), unit: ((nightsNum === 1 ? 'hotelFlow.night' : 'hotelFlow.nights') | translate) } }}</p>
       </section>
       @for(package of packages; track package.PackageKey) {
-        <app-rooms
-          [package]="package"
-          [index]="$index"
-          [currency]="currency"
-          [nightsNumber]="nightsNum"
-          (selectRoom)="goToCheckout($event)"
-        />
+        @if (sharedService.screenWidth < 901) {
+          <app-mobile-rooms
+            [package]="package"
+            [index]="$index"
+            [currency]="currency"
+            [nightsNumber]="nightsNum"
+            (selectRoom)="goToCheckout($event)"
+          />
+        } @else {
+          <app-rooms
+            [package]="package"
+            [index]="$index"
+            [currency]="currency"
+            [nightsNumber]="nightsNum"
+            (selectRoom)="goToCheckout($event)"
+          />
+        }
       }
       <div class="extra-links">
         <button type="button" (click)="showMap = !showMap">{{ 'hotelFlow.map' | translate }}</button>
@@ -93,7 +123,11 @@
         <app-map [location]="location" />
       }
       @if (showDetails) {
-        <app-details />
+        @if (sharedService.screenWidth < 901) {
+          <app-mobile-details />
+        } @else {
+          <app-details />
+        }
       }
     }
   }
@@ -122,13 +156,23 @@
 
       <div class="popup-body">
         @for(package of packages; track package.PackageKey) {
-          <app-rooms
-            [package]="package"
-            [index]="$index"
-            [currency]="currency"
-            [nightsNumber]="nightsNum"
-            (selectRoom)="goToCheckout($event)"
-          />
+          @if (sharedService.screenWidth < 901) {
+            <app-mobile-rooms
+              [package]="package"
+              [index]="$index"
+              [currency]="currency"
+              [nightsNumber]="nightsNum"
+              (selectRoom)="goToCheckout($event)"
+            />
+          } @else {
+            <app-rooms
+              [package]="package"
+              [index]="$index"
+              [currency]="currency"
+              [nightsNumber]="nightsNum"
+              (selectRoom)="goToCheckout($event)"
+            />
+          }
         }
       </div>
     </div>

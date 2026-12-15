@@ -49,6 +49,13 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 import { PaginatorComponent } from './components/paginator/paginator.component';
 import { SearchBoxHeaderComponent } from './components/search-box/search-box-header/search-box-header.component';
 import { SearchBoxComponent } from './components/search-box/search-box.component';
+import { MobileSearchBoxComponent } from './components/search-box/mobile-search-box/mobile-search-box.component';
+import { MobileSearchBoxHeaderComponent } from './components/search-box/search-box-header/mobile-search-box-header/mobile-search-box-header.component';
+import { MobileFlightSearchBoxComponent } from './components/flights/flight-search-box/mobile-flight-search-box/mobile-flight-search-box.component';
+import { MobileFlightSearchInputsComponent } from './components/flights/flight-search-box/flight-search-inputs/mobile-flight-search-inputs/mobile-flight-search-inputs.component';
+import { MobileCabinClassComponent } from './components/flights/flight-search-box/flight-search-inputs/cabin-class/mobile-cabin-class/mobile-cabin-class.component';
+import { MobileFlightDateInputComponent } from './components/flights/flight-search-box/flight-search-inputs/date-input/mobile-flight-date-input/mobile-flight-date-input.component';
+import { MobileDestInputComponent } from './components/flights/flight-search-box/flight-search-inputs/dest-input/mobile-dest-input/mobile-dest-input.component';
 import { SecondaryButtonComponent } from './components/secondary-button/secondary-button.component';
 import { SessionTimeoutComponent } from './components/session-timeout/session-timeout.component';
 import { SkeletonLoaderComponent } from './components/skeleton-loader/skeleton-loader.component';
@@ -113,6 +120,30 @@ import { CheckoutStepsComponent } from './components/flights/checkout-steps/chec
 
 import { HotelSummaryComponent } from './components/hotels/hotel-summary/hotel-summary.component';
 import { HotelCheckoutStepsComponent } from './components/hotels/hotel-checkout-steps/hotel-checkout-steps.component';
+import { MobileFlexFareCardComponent } from '../features/flights/flight-results/components/flex-fare/flex-fare-card/mobile-flex-fare-card/mobile-flex-fare-card.component';
+import { MobileFlexFareComponent } from '../features/flights/flight-results/components/flex-fare/mobile-flex-fare/mobile-flex-fare.component';
+import { MobileBaggageDetailsComponent } from './components/flights/flight-details/flight-details-body/baggage-details/mobile-baggage-details/mobile-baggage-details.component';
+import { MobileFareRulesComponent } from './components/flights/flight-details/flight-details-body/fare-rules/mobile-fare-rules/mobile-fare-rules.component';
+import { MobileFlightPathComponent } from './components/flights/flight-details/flight-details-body/itinerary/flight-path/mobile-flight-path/mobile-flight-path.component';
+import { MobileItineraryComponent } from './components/flights/flight-details/flight-details-body/itinerary/mobile-itinerary/mobile-itinerary.component';
+import { MobileFlightDetailsHeaderComponent } from './components/flights/flight-details/flight-details-header/mobile-flight-details-header/mobile-flight-details-header.component';
+import { FlightDetailsMobileComponent } from './components/flights/flight-details/flight-details-mobile/flight-details-mobile.component';
+import { FlightDetailsSwitchComponent } from './components/flights/flight-details/flight-details.switch';
+import { MobileFlightSummaryComponent } from './components/flights/flight-summary/mobile-flight-summary/mobile-flight-summary.component';
+import { FooterMobileComponent } from './components/footer/footer-mobile/footer-mobile.component';
+import { MobileHotelCountryInputComponent } from './components/hotels/hotel-search-box/country-input/mobile-hotel-country-input/mobile-hotel-country-input.component';
+import { MobileHotelGuestRoomSelectorComponent } from './components/hotels/hotel-search-box/guest-room-selector/mobile-hotel-guest-room-selector/mobile-hotel-guest-room-selector.component';
+import { MobileHotelDateInputComponent } from './components/hotels/hotel-search-box/hotel-date-input/mobile-hotel-date-input/mobile-hotel-date-input.component';
+import { MobileHotelSearchBoxComponent } from './components/hotels/hotel-search-box/mobile-hotel-search-box/mobile-hotel-search-box.component';
+import { MobileHotelLocationInputComponent } from './components/hotels/hotel-search-box/location-input/mobile-hotel-location-input/mobile-hotel-location-input.component';
+import { MobileMainButtonComponent } from './components/main-button/mobile-main-button/mobile-main-button.component';
+import { MobileDropDownComponent } from './components/navbar/drop-down/mobile-drop-down/mobile-drop-down.component';
+import { NavbarMobileComponent } from './components/navbar/navbar-mobile/navbar-mobile.component';
+import { NavbarSwitchComponent } from './components/navbar/navbar.switch';
+import { LoginMobileComponent } from './components/user-management/login/login-mobile/login-mobile.component';
+import { OtpMobileComponent } from './components/user-management/otp/otp-mobile/otp-mobile.component';
+import { RegisterMobileComponent } from './components/user-management/register/register-mobile/register-mobile.component';
+import { ResetPasswordMobileComponent } from './components/user-management/reset-password/reset-password-mobile/reset-password-mobile.component';
 
 export const MatrialComponents = [
   MatButtonModule,
@@ -155,35 +186,42 @@ export const ImportedModules = [
 ];
 
 export const SharedComponents = [
+  MobileSearchBoxComponent,
+  MobileSearchBoxHeaderComponent,
+  MobileFlightSearchBoxComponent,
+  MobileFlightSearchInputsComponent,
+  MobileCabinClassComponent,
+  MobileFlightDateInputComponent,
+  MobileDestInputComponent,
   FlightSearchInputsComponent,
   FlightSearchBoxComponent,
-  MainButtonComponent,
+  MainButtonComponent, MobileMainButtonComponent,
   SecondaryButtonComponent,
   CabinClassComponent,
   SearchBoxHeaderComponent,
   SearchBoxComponent,
-  FlightDetailsComponent,
-  FlightDetailsHeaderComponent,
+  FlightDetailsComponent, FlightDetailsMobileComponent, FlightDetailsSwitchComponent,
+  FlightDetailsHeaderComponent, MobileFlightDetailsHeaderComponent,
   FlightDetailsBodyComponent,
   ExpansionPanelComponent,
-  NavbarComponent,
-  DropDownComponent,
+  NavbarComponent, NavbarMobileComponent, NavbarSwitchComponent,
+  DropDownComponent, MobileDropDownComponent,
   SignOutAlertModalComponent,
-  FooterComponent,
+  FooterComponent, FooterMobileComponent,
   SessionTimeoutComponent,
   SkeletonLoaderComponent,
   WhatsAppButtonComponent,
   PaginatorComponent,
-  ItineraryComponent,
-  FareRulesComponent,
-  BaggageDetailsComponent,
+  ItineraryComponent, MobileItineraryComponent,
+  FareRulesComponent, MobileFareRulesComponent,
+  BaggageDetailsComponent, MobileBaggageDetailsComponent,
   SpinnerLoaderComponent,
   ErrorSheetComponent,
-  LoginComponent,
-  RegisterComponent,
-  OtpComponent,
+  LoginComponent, LoginMobileComponent,
+  RegisterComponent, RegisterMobileComponent,
+  OtpComponent, OtpMobileComponent,
   ForgetPasswordComponent,
-  ResetPasswordComponent,
+  ResetPasswordComponent, ResetPasswordMobileComponent,
   InputHeaderComponent,
   MobileViewDestInputComponent,
   MobileViewDateInputComponent,
@@ -191,7 +229,7 @@ export const SharedComponents = [
   MobileDateInputComponent,
   PaymentSummaryComponent,
   PaymentViewComponent,
-  FlightSummaryComponent,
+  FlightSummaryComponent, MobileFlightSummaryComponent,
   HotelSummaryComponent,
   HotelCheckoutStepsComponent,
   CheckoutStepsComponent
@@ -207,9 +245,9 @@ export const SharedDirectives = [
   RestrictArabicDirective,
 ];
 @NgModule({
-  declarations: [SharedComponents, SharedDirectives, FlightPathComponent, DestInputComponent, DateInputComponent, MobileViewCabinClassComponent, CustomDateRangePipe, TimeFormatPipe, ArabicNumberPipe, CurrencyLabelPipe, AirlineNamePipe, FlightDetailsAppComponent, FlightDetailsHeaderAppComponent, FlightDetailsBodyAppComponent, InputHeaderAppComponent, ItineraryAppComponent,FlightPathAppComponent, BaggageDetailsAppComponent, FlexFareAppComponent, FlexFareCardAppComponent, FlexFareComponent, FlexFareCardComponent, HotelSearchBoxComponent, LocationInputComponent, CountryInputComponent, MobileCountryInputComponent, HotelDateInputComponent, MobileLocationInputComponent, MobileDateInputComponent, GuestRoomSelectorComponent, MobileGuestRoomSelectorComponent, HotelSummaryComponent, HotelCheckoutStepsComponent],
+  declarations: [SharedComponents, SharedDirectives, FlightPathComponent, MobileFlightPathComponent, DestInputComponent, DateInputComponent, MobileViewCabinClassComponent, CustomDateRangePipe, TimeFormatPipe, ArabicNumberPipe, CurrencyLabelPipe, AirlineNamePipe, FlightDetailsAppComponent, FlightDetailsHeaderAppComponent, FlightDetailsBodyAppComponent, InputHeaderAppComponent, ItineraryAppComponent,FlightPathAppComponent, BaggageDetailsAppComponent, FlexFareAppComponent, FlexFareCardAppComponent, FlexFareComponent, MobileFlexFareComponent, FlexFareCardComponent, MobileFlexFareCardComponent, HotelSearchBoxComponent, MobileHotelSearchBoxComponent, LocationInputComponent, MobileHotelLocationInputComponent, CountryInputComponent, MobileHotelCountryInputComponent, MobileCountryInputComponent, HotelDateInputComponent, MobileHotelDateInputComponent, MobileLocationInputComponent, MobileDateInputComponent, GuestRoomSelectorComponent, MobileHotelGuestRoomSelectorComponent, MobileGuestRoomSelectorComponent, HotelSummaryComponent, HotelCheckoutStepsComponent],
   imports: [MatrialComponents, ImportedModules, CommonModule],
-  exports: [MatrialComponents, ImportedModules, SharedComponents, SharedDirectives, CustomDateRangePipe, TimeFormatPipe, ArabicNumberPipe, CurrencyLabelPipe, AirlineNamePipe, FlexFareComponent, FlexFareCardComponent],
+  exports: [MatrialComponents, ImportedModules, SharedComponents, SharedDirectives, CustomDateRangePipe, TimeFormatPipe, ArabicNumberPipe, CurrencyLabelPipe, AirlineNamePipe, FlexFareComponent, MobileFlexFareComponent, FlexFareCardComponent, MobileFlexFareCardComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 
 })

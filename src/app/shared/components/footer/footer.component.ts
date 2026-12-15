@@ -1,5 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { SharedService } from '../../shared.service';
+import { Component } from '@angular/core';
+import { FooterBase } from './footer.base';
 
 @Component({
   standalone: false,
@@ -7,13 +7,4 @@ import { SharedService } from '../../shared.service';
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
 })
-export class FooterComponent {
-  sharedService = inject(SharedService);
-
-  onNavigate() {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  }
-}
+export class FooterComponent extends FooterBase {}

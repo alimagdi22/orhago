@@ -18,16 +18,28 @@
 
   <div class="checkout-page">
     <div class="checkout-main">
-    <app-flight-info [itinerary]="shownItineraries[0]" />
+    @if (sharedService.screenWidth < 769) {
+      <app-mobile-flight-info [itinerary]="shownItineraries[0]" />
+    } @else {
+      <app-flight-info [itinerary]="shownItineraries[0]" />
+    }
     @if (sharedService.checkoutSteps === 0 && flightCardItineraries.length) {
-      <app-flight-card [airItineraries]="shownItineraries" [selectable]="false" />
+      @if (sharedService.screenWidth < 1001) {
+        <app-mobile-flight-card [airItineraries]="shownItineraries" [selectable]="false" />
+      } @else {
+        <app-flight-card [airItineraries]="shownItineraries" [selectable]="false" />
+      }
     }
     @if (wegoClickId && !sharedService.wegoBrandSelected && flightResultService.currentSelectedBrands.length) {
       <div id="checkout-branded-fares" class="checkout-branded-fares">
         @if (sharedService.wegoBrandRequiredError) {
           <p class="brand-required-error">{{ 'checkout.selectBrandRequired' | translate }}</p>
         }
-        <app-flex-fare />
+        @if (sharedService.screenWidth < 992) {
+          <app-mobile-flex-fare />
+        } @else {
+          <app-flex-fare />
+        }
       </div>
     }
     <!-- <app-checkout-steps [id]="0" /> -->

@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import bootstrap from './main.server';
 import { SERVER_RESPONSE } from './app/core/tokens/server-response.token';
+import { SERVER_USER_AGENT } from './app/core/tokens/server-user-agent.token';
 
 const serverDistFolder = dirname(fileURLToPath(import.meta.url));
 const browserDistFolder = resolve(serverDistFolder, '../browser');
@@ -31,6 +32,9 @@ app.get(
 app.get('**', (req, res, next) => {
   const { protocol, originalUrl, baseUrl, headers } = req;
 
+  // the HTML differs between phones and desktops, so a cache must not mix them
+  res.vary('User-Agent');
+
   commonEngine
     .render({
       bootstrap,
@@ -41,6 +45,8 @@ app.get('**', (req, res, next) => {
         { provide: APP_BASE_HREF, useValue: baseUrl },
         // lets pages set the HTTP status (e.g. NotFoundComponent -> 404)
         { provide: SERVER_RESPONSE, useValue: res },
+        // phones get the mobile components in the server HTML (see guessScreenWidth)
+        { provide: SERVER_USER_AGENT, useValue: headers['user-agent'] || '' },
       ],
     })
     .then((html) => res.send(html))

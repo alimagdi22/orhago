@@ -96,46 +96,6 @@
   <div class="white-space"></div>
 </div>
 
-<div class="mobile-nav-wrapper">
-  <section class="top-nav">
-    <a class="brand" routerLink="/" (click)="sharedService.scrollToTop()">
-      <span class="brand__logo brand__logo--mobile">
-        <img src="assets/images/home/logo-mark.svg" [alt]="'alt.logo' | translate" width="21" height="16" />
-        <img src="assets/images/home/logo-word.svg" alt="Orhas" width="36" height="10" />
-      </span>
-    </a>
-
-    <div class="mobile-tools">
-      <button
-        type="button"
-        class="theme-btn"
-        (click)="theme.toggle()"
-        [attr.aria-label]="'navbar.theme' | translate"
-      >
-        @if (theme.isDark()) {
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
-            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-          </svg>
-        } @else {
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M16.8 14.6A6.6 6.6 0 0 1 9.2 6.4 6.7 6.7 0 1 0 16.8 14.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-          </svg>
-        }
-      </button>
-      @if (homePageService.selectedCurrency) {
-        <button class="tool-btn" type="button" (click)="openRegionalPopup()">
-          {{ homePageService.selectedCurrency['Currency_Code'] | currencyLabel }}
-        </button>
-      }
-      <button type="button" class="burger-btn" (click)="toggleSidebar()" aria-label="Toggle Menu">
-        <span class="burger-bar"></span>
-        <span class="burger-bar"></span>
-        <span class="burger-bar"></span>
-      </button>
-    </div>
-  </section>
-</div>
 
   <!-- Mobile Sidebar Drawer -->
   @if (isSidebarOpen) {

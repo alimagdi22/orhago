@@ -143,53 +143,6 @@
   }
 }
 
-@media (max-width: 768px) {
-  .flight-path {
-    gap: 8px;
-
-    &__left {
-      width: 75px;
-
-      &__time,
-      &__timee {
-        font-size: 17px;
-        font-weight: 600;
-        white-space: nowrap;
-      }
-
-      &__timee {
-        margin-bottom: 10px !important;
-      }
-
-      &__duration {
-        font-size: 13px;
-      }
-    }
-
-    &__middle {
-      &__circle {
-        &:first-child {
-          margin-top: 5px;
-        }
-        &:last-child {
-          margin-bottom: 10px;
-        }
-      }
-    }
-
-    &__right {
-      &__city {
-        &__name {
-          font-size: 16px;
-        }
-        &__airport {
-          font-size: 13px;
-        }
-      }
-    }
-  }
-}
-
 .terminal-style {
   color: gray;
   font-style: italic;

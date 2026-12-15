@@ -1,0 +1,13 @@
+<div class="cabin" (click)="openPicker()">
+  <p class="cabin__placeholder">{{ 'home.search.passenger' | translate }}</p>
+  <p class="cabin__guests">
+    @if ((flightSearchService.searchFlight.get('passengers.child')?.value || 0) + (flightSearchService.searchFlight.get('passengers.infant')?.value || 0) === 0) {
+      {{ (flightSearchService.searchFlight.get('passengers.adults')?.value) | arabicNumber }} {{ (flightSearchService.searchFlight.get('passengers.adults')?.value === 1 ? 'home.search.adult' : 'home.search.adults') | translate }}
+    } @else {
+      {{ totalPassengers | arabicNumber }} {{ 'home.search.guest' | translate }}
+    }
+  </p>
+  <p class="cabin__type">
+    {{ 'home.search.' + flightSearchService.searchFlight.get('class')?.value | translate }}
+  </p>
+</div>

@@ -175,10 +175,18 @@
       </span>
     </div>
 
-    <app-main-button
-      [mainButtonInfo]="selectButton"
-      [title]="'results.card.select' | translate"
-      (clickMainButton)="onClickSelect()"
-    />
+    @if (sharedService.screenWidth < 769) {
+      <app-mobile-main-button
+        [mainButtonInfo]="selectButton"
+        [title]="'results.card.select' | translate"
+        (clickMainButton)="onClickSelect()"
+      />
+    } @else {
+      <app-main-button
+        [mainButtonInfo]="selectButton"
+        [title]="'results.card.select' | translate"
+        (clickMainButton)="onClickSelect()"
+      />
+    }
   </div>
 </div>

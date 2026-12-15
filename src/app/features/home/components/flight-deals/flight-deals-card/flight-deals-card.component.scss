@@ -91,43 +91,6 @@
   }
 }
 
-@media (max-width: 1100px) {
-  .fare-card {
-    border-radius: 14px;
-    box-shadow: none;
-
-    &__img {
-      height: 90px;
-    }
-
-    &__body {
-      gap: 2px;
-      padding: 10px 12px 12px;
-    }
-
-    &__title {
-      font-size: 15px;
-      line-height: 1.2;
-    }
-
-    &__meta {
-      display: none;
-    }
-
-    &__price {
-      margin-top: 0;
-
-      strong {
-        color: #646081;
-        font-size: 13px;
-        font-weight: 400;
-        letter-spacing: 0;
-        line-height: 1.5;
-      }
-    }
-  }
-}
-
 :host-context(html.dark) .fare-card {
   background: #1e1a4f;
   border-color: #423b80;

@@ -53,12 +53,6 @@
   line-height: 1.5;
 }
 
-@media (max-width: 1000px) {
-  .airline__equip {
-    display: none;
-  }
-}
-
 :host-context(html.dark) {
   .airline__name {
     color: #1a191e;
@@ -66,17 +60,5 @@
 
   .airline__meta {
     color: #646081;
-  }
-}
-
-@media (max-width: 1000px) {
-  :host-context(html.dark) {
-    .airline__name {
-      color: #f4f2ff;
-    }
-
-    .airline__meta {
-      color: #9c96be;
-    }
   }
 }

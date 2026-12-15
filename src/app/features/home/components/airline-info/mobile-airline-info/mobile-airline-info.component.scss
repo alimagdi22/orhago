@@ -1,0 +1,217 @@
+.hero-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  padding-top: 60px;
+  padding-bottom: 40px;
+  overflow: hidden;
+  background: #15113f;
+  isolation: isolate;
+
+  // background layers mirror .hero__media in home.component.scss
+  &__bg {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &__photo,
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__photo {
+    object-fit: cover;
+  }
+
+  &__scrim {
+    background: linear-gradient(
+      90deg,
+      rgba(21, 17, 63, 0.93) 0%,
+      rgba(21, 17, 63, 0.78) 34%,
+      rgba(21, 17, 63, 0.34) 60%,
+      rgba(21, 17, 63, 0.06) 85%,
+      rgba(21, 17, 63, 0) 100%
+    );
+  }
+
+  &__content {
+    position: relative;
+  }
+}
+
+.hero-wrapper {
+  background: linear-gradient(129deg, rgba(34, 21, 102, 0.8) 2%, rgba(21, 17, 63, 0.9) 38%)
+}
+
+:host-context(html.dark) .hero-wrapper {
+  background: #15113f;
+
+  &__bg::before,
+  &__bg::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  &__bg::before {
+    left: 140px;
+    top: -120px;
+    width: 420px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(109, 79, 248, 0.5) 0%, transparent 68%);
+  }
+
+  &__bg::after {
+    left: 190px;
+    top: 40px;
+    width: 300px;
+    height: 230px;
+    background: radial-gradient(circle, rgba(80, 41, 244, 0.28) 0%, transparent 70%);
+  }
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 600;
+
+  span {
+    text-transform: uppercase;
+  }
+}
+
+table {
+  width: 100%;
+
+  th,
+  td {
+    border: 1px solid #808080;
+    padding: 10px;
+    text-align: left;
+  }
+
+  th {
+    width: 220px;
+  }
+}
+
+.info-container {
+  margin-top: 50px;
+
+  .main-title {
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  .sub-title {
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  a {
+    cursor: pointer;
+  }
+}
+
+.custom-border {
+  border: 1px solid #808080;
+  border-radius: 10px;
+}
+
+.airline-card {
+  cursor: pointer;
+  padding: 10px 15px;
+  border-radius: 12px;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  transition: all 0.2s ease-in-out;
+  height: 80px;
+  min-width: 220px;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+mat-expansion-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: end;
+  height: auto;
+  padding: 8px 14px;
+}
+
+mat-expansion-panel-body {
+  margin-top: 20px;
+  padding: 0 14px !important;
+}
+/* Dark mode: all text white */
+:host-context(html.dark) {
+  .container {
+    color: #ffffff;
+  }
+
+  .title,
+  .main-title,
+  .sub-title,
+  h1,
+  h2,
+  h3,
+  p,
+  // section content comes from the CMS and can carry its own inline colours
+  ::ng-deep .info-container *:not(a) {
+    color: #ffffff !important;
+  }
+
+  .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #ffffff;
+    --bs-table-border-color: #423b80;
+    color: #ffffff;
+
+    th,
+    td {
+      background-color: transparent;
+      color: #ffffff;
+      border-color: #423b80;
+    }
+
+    th {
+      background-color: #1e1a4f;
+    }
+  }
+
+  .info-container a {
+    color: #b8a9ff !important;
+  }
+
+  .custom-border {
+    border-color: #423b80;
+  }
+
+  mat-expansion-panel {
+    --mat-expansion-container-background-color: #1e1a4f;
+    --mat-expansion-container-text-color: #ffffff;
+    --mat-expansion-header-text-color: #ffffff;
+    --mat-expansion-header-indicator-color: #ffffff;
+    background-color: #1e1a4f;
+    color: #ffffff;
+
+    hr {
+      border-color: #423b80;
+      opacity: 1;
+    }
+  }
+
+  ::ng-deep mat-expansion-panel .mat-expansion-panel-header-title,
+  ::ng-deep mat-expansion-panel .mat-expansion-indicator::after {
+    color: #ffffff !important;
+  }
+}

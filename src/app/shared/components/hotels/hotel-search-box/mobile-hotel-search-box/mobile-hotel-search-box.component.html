@@ -1,0 +1,74 @@
+<p class="head">{{'searchBox.hotelHead' | translate}}</p>
+<div class="hotel-search-container" [formGroup]="searchForm">
+  <div class="search-field">
+    @if (sharedService.screenWidth < 768) {
+      <app-mobile-hotel-location-input/>
+    } @else {
+      <app-location-input/>
+    }
+    <p *ngIf="locationError" class="error-message">{{ locationError }}</p>
+  </div>
+
+  <div class="search-field">
+    @if (sharedService.screenWidth < 768) {
+      <app-mobile-hotel-country-input/>
+    } @else {
+      <app-country-input/>
+    }
+    <p *ngIf="countryError" class="error-message">{{ countryError }}</p>
+  </div>
+  
+  <div class="search-field">
+    @if (sharedService.screenWidth < 768) {
+      <app-mobile-hotel-date-input/>
+    } @else {
+      <app-hotel-date-input/>
+    }
+    <p *ngIf="dateError" class="error-message">{{ dateError }}</p>
+  </div>
+
+  <div class="search-field">
+    @if (sharedService.screenWidth < 768) {
+      <app-mobile-hotel-guest-room-selector/>
+    } @else {
+      <app-guest-room-selector/>
+    }
+    <p *ngIf="guestError" class="error-message">{{ guestError }}</p>
+  </div>
+
+
+  <!-- Search Button -->
+  <div class="form-group submit-group">
+    @if (sharedService.screenWidth < 769) {
+      <app-mobile-main-button
+        [title]="'searchBox.searchHotels' | translate"
+        [mainButtonInfo]="{
+          height: '74px',
+          borderRadius: '12px',
+          fontSize: '15px',
+          padding: '0 28px',
+          width: '100%',
+          backgroundColor: '#5029f4',
+          color: 'white'
+        }"
+
+        (clickMainButton)="onSubmit()"
+      ></app-mobile-main-button>
+    } @else {
+      <app-main-button
+        [title]="'searchBox.searchHotels' | translate"
+        [mainButtonInfo]="{
+          height: '74px',
+          borderRadius: '12px',
+          fontSize: '15px',
+          padding: '0 28px',
+          width: '100%',
+          backgroundColor: '#5029f4',
+          color: 'white'
+        }"
+
+        (clickMainButton)="onSubmit()"
+      ></app-main-button>
+    }
+  </div>
+</div>

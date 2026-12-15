@@ -62,29 +62,6 @@ header {
   display: flex;
 }
 
-@media (max-width:768px){
-  header{
-    justify-content: flex-start;
-    .price {
-      flex-direction: row !important;
-      gap: 5px;
-      &__text {
-        font-size: 17px;
-        white-space: nowrap;
-      }
-      &__caption{
-        white-space: nowrap;
-      }
-      .price-details{
-        flex-direction: row !important;
-        .d-sm-none{
-          display: none !important;
-        }
-      }
-    }
-  }
-}
-
 :host-context(html.dark) {
   header {
     color: #f4f2ff;

@@ -272,41 +272,6 @@
   }
 }
 
-@media (max-width: 900px) {
-  .shot {
-    height: auto;
-
-    &__hero {
-      height: 220px;
-    }
-
-    &__all {
-      top: auto;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    &__thumbs {
-      display: none;
-    }
-  }
-
-  .hotel-head {
-    flex-direction: column;
-    align-items: stretch;
-
-    h1 {
-      font-size: 20px;
-    }
-  }
-
-  .price-col {
-    align-items: flex-start;
-    text-align: start;
-  }
-}
-
 ::ng-deep .cdk-global-overlay-wrapper {
   display: flex !important;
 }

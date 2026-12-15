@@ -7,12 +7,6 @@
   padding: 18px 20px 20px;
   box-shadow: 0 4px 10px -2px rgba(21, 17, 63, 0.04), 0 22px 52px -10px rgba(21, 17, 63, 0.12);
   font-family: 'Satoshi', 'Onest', sans-serif;
-
-  @media (max-width: 1100px) {
-    border-radius: 20px;
-    padding: 16px;
-    box-shadow: 0 4px 10px -2px rgba(21, 17, 63, 0.04), 0 22px 52px -10px rgba(21, 17, 63, 0.12);
-  }
 }
 
 // dark mode at every width: the panel surface themes with the fields inside it
@@ -21,10 +15,6 @@
   border-color: #423b80;
   color: #f4f2ff;
   box-shadow: 0 22px 52px -10px rgba(0, 0, 0, 0.45);
-
-  @media (max-width: 1100px) {
-    box-shadow: none;
-  }
 }
 
 .search-placeholder {
@@ -50,22 +40,8 @@
     object-fit: contain;
     object-position: right center;
   }
-
-  // mobile: no room in the corner, so it sits centred above the tabs
-  @media (max-width: 768px) {
-    position: static;
-    margin: 0 auto 10px;
-
-    img {
-      object-position: center;
-    }
-  }
 }
 
 :host-context([dir='rtl']) .airline-logo img {
   object-position: left center;
-
-  @media (max-width: 768px) {
-    object-position: center;
-  }
 }

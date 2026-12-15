@@ -1,0 +1,88 @@
+<div class="baggage-info" [dir]="translate.currentLang === 'ar' ? 'rtl' : 'ltr'">
+  <section class="inculded-sec">
+    <div class="inculded-sec__header">
+      <img [alt]="'alt.check' | translate" src="assets/icons/checked-icon.svg" title="Checked Icon" />
+      <span>{{ 'flightDetails.baggage.included' | translate }}</span>
+    </div>
+
+    <div *ngFor="let item of sharedService.selectedFlightItinerary.allJourney.flights; let legIndex = index">
+      @if (flightResultService.response?.searchCriteria?.adultNum || searchCriteria?.adultNum || flightCheckoutService.selectedFlight?.searchCriteria?.adultNum) {
+        <div class="baggage-line">
+          <div class="baggage-type">{{ 'flightDetails.baggage.adultItems' | translate }}</div>
+          <div class="baggage-route">
+            {{ item.flightDTO[0].departureTerminalAirport.cityName }} - {{ item.flightDTO[item.flightDTO.length - 1].arrivalTerminalAirport.cityName }}
+          </div>
+
+          <div class="baggage-entry" [dir]="translate.currentLang === 'ar' ? 'rtl' : 'ltr'" >
+            <img src="assets/icons/travel-bag-icon.svg" [alt]="'alt.cabinBag' | translate" />
+            {{ getBaggageCountOnlyOrRaw(legBaggage(legIndex).baggage) | arabicNumber }} {{ 'flightDetails.baggage.cabin' | translate }}
+          </div>
+
+          @if (legBaggage(legIndex).cabinBaggage !== '') {
+            <div class="hand-baggage" [dir]="translate.currentLang === 'ar' ? 'rtl' : 'ltr'">
+              <div class="hand-baggage-top">
+                <img src="assets/icons/hand-bag-icon.svg" [alt]="'alt.handBag' | translate" />
+                <span>{{ 1 | arabicNumber }} x {{ 'flightDetails.baggage.hand' | translate }}</span>
+              </div>
+              <div class="hand-baggage-details">{{ cabinDetails(legBaggage(legIndex)) | arabicNumber }}</div>
+            </div>
+          }
+        </div>
+      }
+
+      @if (legBaggage(legIndex).childBaggage != null) {
+        @if (flightResultService.response?.searchCriteria?.childNum || searchCriteria?.childNum || flightCheckoutService.selectedFlight?.searchCriteria?.childNum) {
+          <div class="baggage-line">
+            <div class="baggage-type">{{ 'flightDetails.baggage.childItems' | translate }}</div>
+            <div class="baggage-route">
+              {{ item.flightDTO[0].departureTerminalAirport.cityName }} - {{ item.flightDTO[item.flightDTO.length - 1].arrivalTerminalAirport.cityName }}
+            </div>
+
+            <div class="baggage-entry" [dir]="translate.currentLang === 'ar' ? 'rtl' : 'ltr'">
+              <img src="assets/icons/travel-bag-icon.svg" [alt]="'alt.cabinBag' | translate" />
+              {{ getBaggageCountOnlyOrRaw(legBaggage(legIndex).childBaggage) | arabicNumber }} x Checked Baggage
+            </div>
+
+            <div class="hand-baggage" [dir]="translate.currentLang === 'ar' ? 'rtl' : 'ltr'">
+              <div class="hand-baggage-top">
+                <img src="assets/icons/hand-bag-icon.svg" [alt]="'alt.handBag' | translate" />
+                <span>{{ 1 | arabicNumber }} x Cabin Baggage</span>
+              </div>
+              <div class="hand-baggage-details">{{ cabinDetails(legBaggage(legIndex)) | arabicNumber }}</div>
+            </div>
+          </div>
+        }
+      }
+
+      @if (legBaggage(legIndex).infantBaggage != null) {
+        @if (flightResultService.response?.searchCriteria?.infantNum || searchCriteria?.infantNum || flightCheckoutService.selectedFlight?.searchCriteria?.infantNum) {
+          <div class="baggage-line">
+            <div class="baggage-type">{{ 'flightDetails.baggage.infantItems' | translate }}</div>
+            <div class="baggage-route">
+              {{ item.flightDTO[0].departureTerminalAirport.cityName }} - {{ item.flightDTO[item.flightDTO.length - 1].arrivalTerminalAirport.cityName }}
+            </div>
+
+            <div class="baggage-entry" [dir]="translate.currentLang === 'ar' ? 'rtl' : 'ltr'">
+              <img src="assets/icons/travel-bag-icon.svg" [alt]="'alt.cabinBag' | translate" />
+              {{ getBaggageCountOnlyOrRaw(legBaggage(legIndex).infantBaggage) | arabicNumber }} x Checked Baggage
+            </div>
+
+            <div class="hand-baggage" [dir]="translate.currentLang === 'ar' ? 'rtl' : 'ltr'">
+              <div class="hand-baggage-top">
+                <img src="assets/icons/hand-bag-icon.svg" [alt]="'alt.handBag' | translate" />
+                <span>{{ 1 | arabicNumber }} x Cabin Baggage</span>
+              </div>
+              <div class="hand-baggage-details">{{ cabinDetails(legBaggage(legIndex)) | arabicNumber }}</div>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </section>
+
+  <hr class="desktop-only-hr" />
+
+  <p class="baggage-note">
+    {{ 'flightDetails.baggage.note' | translate }}
+  </p>
+</div>

@@ -94,16 +94,14 @@
               <app-cabin-class [openMenu]="openCabinMenu" />
             </section>
 
-            @if(sharedService.screenWidth >= 1200) {
-              <section class="button">
-                <app-main-button
-                  [title]="'home.search.searchTicket' | translate"
-                  [mainButtonInfo]="searchButton"
-                  [isLoading]="isSelectButtonLoading"
-                  (clickMainButton)="onSubmit()"
-                />
-              </section>
-            }
+            <section class="button">
+              <app-main-button
+                [title]="'home.search.searchTicket' | translate"
+                [mainButtonInfo]="searchButton"
+                [isLoading]="isSelectButtonLoading"
+                (clickMainButton)="onSubmit()"
+              />
+            </section>
           } @else if (i > 0) {
             <div class="remove-icon">
               <img [alt]="'alt.removeFlight' | translate" src="assets/icons/exit-icon.svg" title="Remove Icon" (click)="removeFlight(i)" />
@@ -126,38 +124,23 @@
           }
           @if (flightType === 'multi-city') {
             <div class="multi-city-footer">
-              @if(sharedService.screenWidth <= 1200) {
-              <hr>
-              }
               <section class="cabin multi-city-cabin">
                 <app-cabin-class [openMenu]="openCabinMenu" />
               </section>
     
-              @if(sharedService.screenWidth >= 1200) {
-                <section class="button multi-city-button">
-                  <app-main-button
-                    [title]="'home.search.searchTicket' | translate"
-                    [mainButtonInfo]="multiCitySearchButton"
-                    [isLoading]="isSelectButtonLoading"
-                    (clickMainButton)="onSubmit()"
-                  />
-                </section>
-              }
+              <section class="button multi-city-button">
+                <app-main-button
+                  [title]="'home.search.searchTicket' | translate"
+                  [mainButtonInfo]="multiCitySearchButton"
+                  [isLoading]="isSelectButtonLoading"
+                  (clickMainButton)="onSubmit()"
+                />
+              </section>
             </div>
           }
         </div>
       }
     </ng-container>
 
-    @if(sharedService.screenWidth < 1200) {
-      <section class="button col-12 col-xl-1">
-        <app-main-button
-          [title]="'home.search.searchTicket' | translate"
-          [mainButtonInfo]="searchButton"
-          [isLoading]="isSelectButtonLoading"
-          (clickMainButton)="onSubmit()"
-        />
-      </section>
-    }
   </div>
 </div>

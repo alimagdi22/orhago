@@ -120,16 +120,4 @@
   }
 }
 
-
-@media (max-width:768px){
-  .login {
-    width: 300px;
-    min-width: auto;
-    margin: 0;
-  }
-  footer{
-    margin-top: 10px;
-  }
-}
-
 @include auth-sheet('.login');

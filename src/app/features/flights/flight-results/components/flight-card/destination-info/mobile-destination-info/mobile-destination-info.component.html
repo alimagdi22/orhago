@@ -1,0 +1,9 @@
+<section class="dest" [class.dest--land]="dest === 'land'">
+  <p class="dest__time">
+    {{ (date | date: 'HH:mm' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}
+    @if (dayOffset > 0) {
+      <sup class="dest__day-offset" [attr.aria-label]="'+' + dayOffset">+{{ dayOffset | arabicNumber }}</sup>
+    }
+  </p>
+  <p class="dest__code">{{ airportCode }}</p>
+</section>

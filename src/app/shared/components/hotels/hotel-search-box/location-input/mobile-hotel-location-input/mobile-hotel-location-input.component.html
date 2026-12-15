@@ -1,0 +1,51 @@
+<div class="form-group location-group"
+     [formGroup]="searchForm"
+     [class.invalid]="locationInvalid"
+     (click)="isMobile() ? openLocationDialog() : null"
+     [class.mobile-clickable]="isMobile()">
+
+  @if(searchForm.get('location')?.value) {
+    <button type="button" class="btn-close"
+            [attr.aria-label]="'searchBox.close' | translate"
+            (click)="clearInput($event)">
+      <span>&times;</span>
+    </button>
+  }
+
+  <label for="location">
+    {{ 'searchBox.Destination' | translate }}
+  </label>
+
+  <mat-form-field appearance="outline" class="location-input">
+    <input
+      #locationInput
+      type="text"
+      id="location"
+      matInput
+      formControlName="location"
+      [placeholder]="'searchBox.Entercity' | translate"
+      [matAutocomplete]="auto"
+      [readonly]="isMobile()"
+      autocomplete="off"
+      (input)="onLocationChange($event)"
+      (blur)="showValidationErrors = true"
+      [value]="displayCity(searchForm.get('location')?.value)"
+      #autocompleteTrigger="matAutocompleteTrigger"
+    >
+
+    <mat-autocomplete #auto="matAutocomplete"
+                     (optionSelected)="onCitySelected($event)"
+                     [displayWith]="displayCity">
+        <!-- no placeholder option: mat-autocomplete keeps its panel closed while there are no options -->
+        @for (city of homePageService.selectAllcities || []; track $index) {
+          <mat-option [value]="city">
+            {{ city.City }}
+          </mat-option>
+        }
+    </mat-autocomplete>
+
+    <mat-icon matSuffix *ngIf="homePageService.cityLoader">
+        <mat-spinner diameter="20"></mat-spinner>
+    </mat-icon>
+  </mat-form-field>
+</div>

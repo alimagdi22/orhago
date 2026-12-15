@@ -1,0 +1,16 @@
+<section class="airline">
+  <span class="airline__mark airline__code">
+    <img class="w-100 h-100" [src]="flight.flightAirline.airlineLogo" [alt]="flight.flightAirline.airlineName" />
+  </span>
+  <span class="airline__copy">
+    <span class="airline__name">{{ flight.flightAirline.airlineName | airlineName }}</span>
+    @if (flightNo) {
+      <span class="airline__meta">
+        <!-- identifiers stay Latin/Western and isolated from RTL reordering -->
+        <bdi>{{ flightNo }}</bdi>
+        @if (equipment) {
+        }
+      </span>
+    }
+  </span>
+</section>

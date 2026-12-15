@@ -1,0 +1,211 @@
+<ng-template #brandMark>
+  <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+    <path
+      d="M17.2 5.2c5.4.4 9.2 4.2 9.1 9.2-.1 4.6-3.2 7.2-6.4 10.1-1.7 1.5-2.4 3-2.4 4.7"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+    />
+    <path
+      d="M8.4 16.6c1.2-4.6 4.6-7.6 9.2-8"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+    />
+    <circle cx="8.2" cy="18.2" r="2.1" fill="currentColor" />
+  </svg>
+</ng-template>
+
+
+<div class="mobile-nav-wrapper">
+  <section class="top-nav">
+    <a class="brand" routerLink="/" (click)="sharedService.scrollToTop()">
+      <span class="brand__logo brand__logo--mobile">
+        <img src="assets/images/home/logo-mark.svg" [alt]="'alt.logo' | translate" width="21" height="16" />
+        <img src="assets/images/home/logo-word.svg" alt="Orhas" width="36" height="10" />
+      </span>
+    </a>
+
+    <div class="mobile-tools">
+      <button
+        type="button"
+        class="theme-btn"
+        (click)="theme.toggle()"
+        [attr.aria-label]="'navbar.theme' | translate"
+      >
+        @if (theme.isDark()) {
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16.8 14.6A6.6 6.6 0 0 1 9.2 6.4 6.7 6.7 0 1 0 16.8 14.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          </svg>
+        }
+      </button>
+      @if (homePageService.selectedCurrency) {
+        <button class="tool-btn" type="button" (click)="openRegionalPopup()">
+          {{ homePageService.selectedCurrency['Currency_Code'] | currencyLabel }}
+        </button>
+      }
+      <button type="button" class="burger-btn" (click)="toggleSidebar()" aria-label="Toggle Menu">
+        <span class="burger-bar"></span>
+        <span class="burger-bar"></span>
+        <span class="burger-bar"></span>
+      </button>
+    </div>
+  </section>
+</div>
+
+  <!-- Mobile Sidebar Drawer -->
+  @if (isSidebarOpen) {
+    <div class="sidebar-backdrop" (click)="closeSidebar()"></div>
+    <aside class="sidebar-drawer">
+      <div class="sidebar-header">
+        <a class="brand" routerLink="/" (click)="closeSidebar()" aria-label="Orhas">
+          <span class="brand__logo brand__logo--mobile">
+            <img src="assets/images/home/logo-mark.svg" [alt]="'alt.logo' | translate" width="21" height="16" />
+            <img src="assets/images/home/logo-word.svg" alt="Orhas" width="36" height="10" />
+          </span>
+        </a>
+        <button type="button" class="close-btn" (click)="closeSidebar()">&times;</button>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li routerLink="/" (click)="closeSidebar()">
+          <div class="menu-item-content">
+            <span class="menu-label">{{ 'navbar.flights' | translate }}</span>
+          </div>
+        </li>
+        <li routerLink="/hotels" (click)="closeSidebar()">
+          <div class="menu-item-content">
+            <span class="menu-label">{{ 'navbar.hotels' | translate }}</span>
+          </div>
+        </li>
+        <!-- Cars, Transfers and Deals are hidden until those sections exist (QA F06) -->
+        <li (click)="onManageBookingMobile()">
+          <div class="menu-item-content">
+            <span class="menu-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h4"/></svg></span>
+            <span class="menu-label">{{ 'navbar.manageBooking' | translate }}</span>
+          </div>
+          <span class="arrow-icon">›</span>
+        </li>
+
+        <li class="lang-menu-item">
+          <div class="menu-item-content">
+            <span class="menu-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span>
+            <span class="menu-label">{{ translate.currentLang === 'en' ? 'Language' : 'اللغة' }}</span>
+          </div>
+          <div class="lang-switch" role="group" [attr.aria-label]="translate.currentLang === 'en' ? 'Language' : 'اللغة'">
+            <button type="button" [class.active]="translate.currentLang === 'en'" (click)="selectLang('en')">EN</button>
+            <button type="button" [class.active]="translate.currentLang === 'ar'" (click)="selectLang('ar')">عربي</button>
+          </div>
+        </li>
+
+        <li (click)="openCurrencyPopup()">
+          <div class="menu-item-content">
+            @if (homePageService.selectedCurrency) {
+              <img
+                class="flag-icon"
+                width="22"
+                height="16"
+                [src]="this.homePageService.selectedCurrency['Image_Url']"
+                [alt]="homePageService.selectedCurrency['Currency_Code'] || ''"
+              />
+            }
+            <span class="menu-label">{{ translate.currentLang === 'en' ? 'Currency' : 'العملة' }}</span>
+          </div>
+          <div class="menu-item-value">
+            {{ this.homePageService.selectedCurrency?.['Currency_Code'] | currencyLabel }}
+            <span class="arrow-icon">›</span>
+          </div>
+        </li>
+
+        @if (isAuthenticated) {
+          <li class="user-profile-item" routerLink="/user-management" (click)="closeSidebar()">
+            <div class="menu-item-content">
+              <span class="menu-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+              <span class="menu-label">{{ userName || ('navbar.userProfile' | translate) }}</span>
+            </div>
+            <span class="arrow-icon">›</span>
+          </li>
+        } @else {
+          <li (click)="onClickSignInMobile()">
+            <div class="menu-item-content">
+              <span class="menu-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+              <span class="menu-label">{{ 'navbar.signIn' | translate }}</span>
+            </div>
+            <span class="arrow-icon">›</span>
+          </li>
+        }
+      </ul>
+    </aside>
+  }
+
+<!-- Desktop Mat-Menus (Kept for backward safety) -->
+<mat-menu #currencyMenu="matMenu">
+  <button mat-menu-item *ngFor="let currency of this.homePageService.allCurrency" (click)="updateCurrency(currency)">
+    <img width="25" height="25" [src]="currency.Image_Url" [alt]="currency['Currency_Code'] || ''" />
+    {{ currency['Currency_Code'] | currencyLabel }}
+  </button>
+</mat-menu>
+
+<mat-menu #langMenu="matMenu">
+  <button mat-menu-item (click)="updateLang('en')">EN</button>
+  <button mat-menu-item (click)="updateLang('ar')">AR</button>
+</mat-menu>
+
+@if (isRegionalPopupOpen) {
+  <div class="popup-backdrop" (click)="closeRegionalPopup()">
+    <div class="popup-card regional-modal" (click)="$event.stopPropagation()">
+      <div class="popup-header">
+        <div class="header-title">
+          <h3>{{ translate.currentLang === 'en' ? 'Currency' : 'العملة' }}</h3>
+        </div>
+        <button type="button" class="popup-close-btn" (click)="closeRegionalPopup()">&times;</button>
+      </div>
+
+      <div class="popup-body">
+          <div class="tab-content">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input
+                type="text"
+                [(ngModel)]="currencySearchQuery"
+                [placeholder]="translate.currentLang === 'en' ? 'Search currency...' : 'ابحث عن عملة...'"
+                class="search-input"
+              />
+              @if (currencySearchQuery) {
+                <button type="button" class="clear-search-btn" (click)="currencySearchQuery = ''">&times;</button>
+              }
+            </div>
+
+            <div class="currency-list">
+              @for (currency of filteredCurrencies; track currency.Currency_Code) {
+                <div
+                  class="popup-option"
+                  [class.selected]="homePageService.selectedCurrency?.Currency_Code === currency.Currency_Code"
+                  (click)="selectCurrency(currency)"
+                >
+                  <div class="currency-info">
+                    <img width="26" height="19" [src]="currency.Image_Url" [alt]="currency.Currency_Code" class="flag-img" />
+                    <span class="currency-code">{{ currency.Currency_Code | currencyLabel }}</span>
+                  </div>
+                  @if (homePageService.selectedCurrency?.Currency_Code === currency.Currency_Code) {
+                    <span class="check-mark">✓</span>
+                  }
+                </div>
+              } @empty {
+                <div class="empty-search">
+                  <p>{{ translate.currentLang === 'en' ? 'No currencies found' : 'لم يتم العثور على عملات' }}</p>
+                </div>
+              }
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+}

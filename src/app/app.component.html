@@ -4,16 +4,24 @@
   </div>
 }
 
-<app-navbar />
+<app-navbar-switch />
 
 <router-outlet />
 
-<app-footer />
+@if (sharedService.screenWidth < 993) {
+  <app-footer-mobile />
+} @else {
+  <app-footer />
+}
 
 @if (sharedService.isFlightDetailsShowed) {
   <div class="overlay">
     <div class="custom_modal flight-details-modal" appClickOutside (clickOutside)="closeModal()">
-      <app-flight-details />
+      @if (sharedService.screenWidth < 1200) {
+        <app-flight-details-mobile />
+      } @else {
+        <app-flight-details />
+      }
     </div>
   </div>
 }
@@ -33,7 +41,11 @@
       appClickOutside
       (clickOutside)="sharedService.isLogInSheetShowed = false"
     >
-      <app-login />
+      @if (sharedService.screenWidth < 769) {
+        <app-login-mobile />
+      } @else {
+        <app-login />
+      }
     </div>
   </div>
 }
@@ -45,7 +57,11 @@
       appClickOutside
       (clickOutside)="sharedService.isRegisterSheetShowed = false"
     >
-      <app-register />
+      @if (sharedService.screenWidth < 769) {
+        <app-register-mobile />
+      } @else {
+        <app-register />
+      }
     </div>
   </div>
 }
@@ -53,7 +69,11 @@
 @if (sharedService.isOTPShowed) {
   <div class="overlay">
     <div class="custom_modal user-management-sheet" appClickOutside (clickOutside)="sharedService.isOTPShowed = false">
-      <app-otp />
+      @if (sharedService.screenWidth < 769) {
+        <app-otp-mobile />
+      } @else {
+        <app-otp />
+      }
     </div>
   </div>
 }
@@ -65,7 +85,11 @@
       appClickOutside
       (clickOutside)="sharedService.isResetPasswordSheetShowed = false"
     >
-      <app-reset-password />
+      @if (sharedService.screenWidth < 769) {
+        <app-reset-password-mobile />
+      } @else {
+        <app-reset-password />
+      }
     </div>
   </div>
 }

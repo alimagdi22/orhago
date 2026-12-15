@@ -41,17 +41,6 @@
   line-height: 1.5;
 }
 
-@media (max-width: 1000px) {
-  .dest__city {
-    display: none;
-  }
-
-  :host.col-land .dest {
-    align-items: flex-end;
-    text-align: end;
-  }
-}
-
 :host-context(html.dark) {
   .dest__time {
     color: #1a191e;
@@ -63,22 +52,6 @@
 
   .dest__city {
     color: #646081;
-  }
-}
-
-@media (max-width: 1000px) {
-  :host-context(html.dark) {
-    .dest__time {
-      color: #f4f2ff;
-    }
-
-    .dest__code {
-      color: #c9c4e4;
-    }
-
-    .dest__city {
-      color: #9c96be;
-    }
   }
 }
 

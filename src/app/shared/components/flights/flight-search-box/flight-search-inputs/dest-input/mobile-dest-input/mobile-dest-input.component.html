@@ -1,0 +1,71 @@
+<ng-container [formGroup]="flightSearchService.searchFlight">
+  <ng-container formArrayName="Flights">
+    <ng-container [formGroupName]="index">
+      <div class="dest" (click)="onClickDestBox()">
+        <div class="dest__placeholder">
+          <span>{{ (destination === 'departing' ? 'home.search.from' : 'home.search.to') | translate }}</span>
+          @if (hasValue()) {
+            <div (click)="clearInput(destination === 'departing' ? 'departingCity' : 'landingCity', index); $event.stopPropagation()" class="dest__placeholder__clear" role="button" [attr.aria-label]="'searchBox.close' | translate">&times;</div>
+          }
+        </div>
+
+        @if (sharedService.selectedDestions[index][destination === 'departing' ? 'departingCity' : 'landingCity']?.cityName && !isFocused) {
+          <!-- City selected & not focused: show original city name bold + airport identifier below -->
+          <p class="dest__country" [title]="sharedService.selectedDestions[index][destination === 'departing' ? 'departingCity' : 'landingCity']?.cityName">
+            {{ sharedService.selectedDestions[index][destination === 'departing' ? 'departingCity' : 'landingCity']?.cityName }}
+          </p>
+          <p class="dest__airport-id">
+            @if (isCitySelected()) {
+              {{ sharedService.selectedDestions[index][destination === 'departing' ? 'departingCity' : 'landingCity']?.airportCode }}
+              · {{ 'searchBox.allAirports' | translate }}
+            } @else {
+              {{ sharedService.selectedDestions[index][destination === 'departing' ? 'departingCity' : 'landingCity']?.airportCode }}
+              · {{ sharedService.selectedDestions[index][destination === 'departing' ? 'departingCity' : 'landingCity']?.airportName }}
+            }
+          </p>
+          <input
+            #destinationInput
+            [formControlName]="destination"
+            class="custom-input sr-only-input"
+            type="text"
+            [attr.aria-label]="(destination === 'departing' ? 'home.search.from' : 'home.search.to') | translate"
+            [attr.aria-invalid]="isDestNotValid(index) || samePlaceError"
+            [attr.aria-describedby]="isDestNotValid(index) || samePlaceError ? destination + '-error-' + index : null"
+            matInput
+            [placeholder]="(destination === 'departing' ? 'home.search.leavingFrom' : 'home.search.goingTo') | translate"
+            (focus)="onInputFocus()"
+          />
+        } @else {
+          <!-- Focused or no city selected: show the text input for active typing -->
+          <div class="input-wrapper d-flex align-items-center position-relative w-100">
+            <input
+              #destinationInput
+              [formControlName]="destination"
+              readonly
+              class="custom-input w-100"
+              type="text"
+              [attr.aria-label]="(destination === 'departing' ? 'home.search.from' : 'home.search.to') | translate"
+            [attr.aria-invalid]="isDestNotValid(index) || samePlaceError"
+            [attr.aria-describedby]="isDestNotValid(index) || samePlaceError ? destination + '-error-' + index : null"
+              matInput
+              [placeholder]="(destination === 'departing' ? 'home.search.leavingFrom' : 'home.search.goingTo') | translate"
+              (focus)="onInputFocus()"
+              (blur)="onInputBlur()"
+            />
+          </div>
+        }
+
+        @if(isDestNotValid(index) && !samePlaceError) {
+          <p class="error-message" role="alert" [id]="destination + '-error-' + index">
+            {{ 'home.search.enterDestination' | translate }}
+          </p>
+        }
+        @if (samePlaceError) {
+          <p class="error-message" role="alert" [id]="destination + '-error-' + index">
+            {{ 'home.search.sameDestination' | translate }}
+          </p>
+        }
+      </div>
+    </ng-container>
+  </ng-container>
+</ng-container>

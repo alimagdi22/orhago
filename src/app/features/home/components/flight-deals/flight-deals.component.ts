@@ -1,5 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { MostSearchedFlightsService } from './most-searched-flights.service';
+import { Component } from '@angular/core';
+import { FlightDealsBase } from './flight-deals.base';
 
 @Component({
   standalone: false,
@@ -7,10 +7,4 @@ import { MostSearchedFlightsService } from './most-searched-flights.service';
   templateUrl: './flight-deals.component.html',
   styleUrl: './flight-deals.component.scss',
 })
-export class FlightDealsComponent {
-  private mostSearchedFlightsService = inject(MostSearchedFlightsService);
-
-  get flights() {
-    return this.mostSearchedFlightsService.featuredFlights;
-  }
-}
+export class FlightDealsComponent extends FlightDealsBase {}

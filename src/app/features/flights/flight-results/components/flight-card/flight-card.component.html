@@ -48,7 +48,6 @@
       <app-baggage-panal [baggageInfo]="itinerary.baggageInformation[0]" />
 
       @if (selectable && isCheapest(itinerary)) {
-        <span class="deal-chip">{{ 'results.sort.Cheapest' | translate }}</span>
       }
 
       @if (flightResultService.isBrandedFaresLoading) {

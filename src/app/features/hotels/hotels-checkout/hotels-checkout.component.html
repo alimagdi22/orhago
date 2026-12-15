@@ -25,10 +25,18 @@
         </header>
 
         @if (hotel) {
-          <app-hotel-checkout-preview [nights]="nights" @slideUpDown />
+          @if (sharedService.screenWidth < 769) {
+            <app-mobile-hotel-checkout-preview [nights]="nights" @slideUpDown />
+          } @else {
+            <app-hotel-checkout-preview [nights]="nights" @slideUpDown />
+          }
         }
 
-        <app-hotel-checkout-form @slideUpDown />
+        @if (sharedService.screenWidth < 769) {
+          <app-mobile-hotel-checkout-form @slideUpDown />
+        } @else {
+          <app-hotel-checkout-form @slideUpDown />
+        }
       }
 
       @if (mySafeUrl) {

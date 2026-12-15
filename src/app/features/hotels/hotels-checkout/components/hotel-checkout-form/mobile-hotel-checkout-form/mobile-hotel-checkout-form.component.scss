@@ -1,0 +1,206 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: Satoshi, 'Onest', sans-serif;
+}
+
+.contact-card,
+.passenger-card {
+  padding: 20px 24px 24px;
+  background: #fff;
+  border: 1px solid #e0deec;
+  border-radius: 16px;
+}
+
+.section-title,
+.passenger-card__head h3 {
+  margin: 0 0 16px;
+  color: #1a191e;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.32;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.fields__full {
+  grid-column: 1 / -1;
+}
+
+label:not(.radio-btn) {
+  display: block;
+  margin-bottom: 6px;
+  color: #4e4b66;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12px;
+  line-height: 1.2;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.radio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 12px 16px;
+  border: 1px solid #8d89a3;
+  border-radius: 10px;
+  background: #fff;
+  color: #1a191e;
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.radio-btn input {
+  display: none;
+}
+
+.radio-btn:has(input:checked) {
+  background: #5029f4;
+  border-color: #5029f4;
+  color: #fff;
+}
+
+.custom-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid #8d89a3;
+  border-radius: 10px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.custom-input-container--area {
+  align-items: flex-start;
+  min-height: 96px;
+}
+
+.custom-input-container.is-invalid {
+  border-color: #c0392b;
+}
+
+.custom-input-container input,
+.custom-input-container textarea {
+  flex: 1;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1a191e;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.custom-input-container textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.custom-input-container input::placeholder,
+.custom-input-container textarea::placeholder {
+  color: #8d89a3;
+  font-size: 14px;
+}
+
+.input-icon {
+  display: flex;
+  align-items: center;
+  margin-inline-end: 8px;
+}
+
+.input-icon img {
+  width: 18px;
+  height: 18px;
+}
+
+::ng-deep #checkout-contact-group .iti,
+::ng-deep #checkout-contact-group .custom-phone-container,
+::ng-deep #checkout-contact-group ngx-intl-tel-input input {
+  width: 100%;
+  background: #fff;
+  border-color: #8d89a3;
+  border-radius: 10px;
+  font-family: Satoshi, 'Onest', sans-serif;
+}
+
+.fields {
+  grid-template-columns: 1fr;
+}
+
+.contact-card,
+.passenger-card {
+  padding: 16px;
+}
+
+:host-context(html.dark) {
+  .contact-card,
+  .passenger-card {
+    background: #1e1a4f;
+    border-color: #423b80;
+  }
+
+  .section-title,
+  .passenger-card__head h3 {
+    color: #f4f2ff;
+  }
+
+  label:not(.radio-btn) {
+    color: #9c96be;
+  }
+
+  .radio-btn {
+    background: #0e0b2b;
+    border-color: #524a78;
+    color: #f4f2ff;
+  }
+
+  .radio-btn:has(input:checked) {
+    background: #6d4ff8;
+    border-color: #6d4ff8;
+    color: #fff;
+  }
+
+  .custom-input-container {
+    background: #0e0b2b;
+    border-color: #524a78;
+  }
+
+  .custom-input-container input,
+  .custom-input-container textarea {
+    color: #f4f2ff;
+  }
+
+  .custom-input-container input::placeholder,
+  .custom-input-container textarea::placeholder {
+    color: #9c96be;
+  }
+
+  ::ng-deep #checkout-contact-group {
+    .iti,
+    .custom-phone-container,
+    input {
+      background: #0e0b2b !important;
+      border-color: #524a78 !important;
+      color: #f4f2ff !important;
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { SharedService } from '../../shared/shared.service';
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { HomePageApiService } from 'rp-travel-ui';
@@ -14,6 +15,7 @@ import { SharedModule } from '../../shared/shared.module';
   styleUrl: './contact-us.component.scss',
 })
 export class ContactUsComponent implements OnInit, OnDestroy {
+  sharedService = inject(SharedService);
   private subscription = new Subscription();
   private translate = inject(TranslateService);
   private homePageApiService = inject(HomePageApiService);

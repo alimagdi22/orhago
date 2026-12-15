@@ -1,0 +1,704 @@
+@import '../../../../../../../sass/variables';
+@import '../../../../../../../sass/colors';
+
+@mixin cityInput($width: 100%) {
+  @include inputStyle();
+  width: $width;
+}
+
+@mixin inputStyle {
+  &:focus {
+    border: 1px solid var(--three-color);
+  }
+}
+
+.container-fluid {
+  padding: 0;
+}
+
+.inputs-container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 10px;
+}
+
+.inputs-container > section {
+  min-width: 0;
+}
+
+.same-destination-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #c0392b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dest,
+.calander,
+.cabin {
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #8d89a3;
+  background: #fbfaff;
+  border-radius: 14px;
+  height: 100%;
+}
+
+.dest__devider {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #e0deec;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #4e4b66;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.calander__devider {
+  display: none;
+}
+
+.inputs-container--trip {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+
+  > .dest,
+  > .calander {
+    display: contents;
+  }
+
+  app-mobile-dest-input,
+  app-mobile-flight-date-input,
+  .calander__to {
+    flex: 1 1 0;
+    width: auto !important;
+    max-width: none;
+    padding: 0 !important;
+    min-width: 0;
+    height: auto;
+    min-height: 74px;
+    display: flex;
+    border: 1px solid #8d89a3;
+    border-radius: 14px;
+    background: #fbfaff;
+  }
+
+  .cabin,
+  .button {
+    flex: 0 0 auto;
+    height: auto;
+    align-self: stretch;
+    grid-column: auto;
+  }
+
+  .dest__devider {
+    align-self: center;
+  }
+
+  .cabin {
+    width: 170px;
+  }
+
+  .button {
+    display: flex;
+    align-items: stretch;
+    width: auto;
+    flex: 0 0 auto;
+  }
+
+  .button app-main-button,
+  .button app-mobile-main-button {
+    display: flex;
+    flex: 1 1 auto;
+    height: auto;
+  }
+
+  .button ::ng-deep .gradient-button {
+    flex: 1 1 auto;
+    align-self: stretch;
+    height: auto !important;
+    min-height: 74px;
+    width: auto !important;
+    min-width: 148px;
+    padding: 0 28px !important;
+    border-radius: 12px !important;
+    background-color: #5029f4 !important;
+    color: #ffffff !important;
+    font-family: 'Satoshi', 'Onest', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .button ::ng-deep .gradient-button span {
+    height: auto !important;
+    min-width: 0;
+    padding: 0 !important;
+    font-family: 'Satoshi', 'Onest', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+  }
+
+  > .is-invalid app-mobile-flight-date-input,
+  > .is-invalid .calander__to {
+    border-color: #e5484d;
+  }
+}
+
+.inputs-container:not(.inputs-container--trip) > .dest {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+
+  app-mobile-dest-input {
+    flex: 1 1 0;
+    width: auto !important;
+    max-width: none;
+    min-width: 0;
+    padding: 0 !important;
+    min-height: 74px;
+    display: flex;
+    border: 1px solid #8d89a3;
+    border-radius: 14px;
+    background: #fbfaff;
+  }
+
+  .dest__devider {
+    align-self: center;
+  }
+}
+
+app-mobile-dest-input.is-invalid {
+  border-color: #e5484d !important;
+}
+
+.inputs-container:not(.inputs-container--trip) > .dest {
+  flex-direction: column;
+  align-items: stretch;
+
+  .dest__devider {
+    display: none;
+  }
+
+  app-mobile-dest-input {
+    width: 100% !important;
+  }
+}
+
+.inputs-container--trip {
+  flex-direction: column;
+  align-items: stretch;
+
+  > .dest,
+  > .calander {
+    display: flex;
+    width: 100%;
+    height: auto;
+    border: 0;
+    background: transparent;
+    gap: 10px;
+  }
+
+  > .dest {
+    flex-direction: column;
+  }
+
+  .dest__devider {
+    display: none;
+  }
+
+  app-mobile-dest-input,
+  app-mobile-flight-date-input,
+  .calander__to,
+  .cabin,
+  .button {
+    width: 100% !important;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 74px;
+  }
+
+  .button {
+    min-height: 0;
+  }
+
+  .button ::ng-deep .gradient-button {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    flex: 1 1 auto;
+  }
+}
+
+:host-context(html.dark) {
+  .dest app-mobile-dest-input,
+  .calander app-mobile-flight-date-input,
+  .calander__to,
+  .cabin,
+  .dest__devider {
+    background: #0e0b2b;
+    border-color: #524a78;
+    color: #f4f2ff;
+  }
+
+  // multi-city (desktop): the date box is the .calander itself and the dest inputs are styled by a
+  // more specific light rule above, so match those selectors here
+  .inputs-container:not(.inputs-container--trip) > .calander,
+  .inputs-container:not(.inputs-container--trip) > .dest app-mobile-dest-input {
+    background: #0e0b2b;
+    border-color: #524a78;
+    color: #f4f2ff;
+  }
+
+  .inputs-container:not(.inputs-container--trip) > .calander.is-invalid,
+  .inputs-container:not(.inputs-container--trip) > .dest app-mobile-dest-input.is-invalid {
+    border-color: #e5484d !important;
+  }
+
+  .multi-city-action .add-flight-info {
+    color: #c9c4e4;
+  }
+
+  .remove-icon img {
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
+  }
+
+  .button ::ng-deep .gradient-button {
+    background-color: #6d4ff8 !important;
+    color: #ffffff !important;
+  }
+}
+
+.cabin,
+.button {
+  grid-column: span 2;
+}
+
+.cabin app-mobile-cabin-class {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.add-flight-button {
+  grid-column: span 2;
+}
+.dest__from:hover {
+  .dest__from__placeholder__clear {
+    visibility: visible;
+  }
+}
+
+.dest__to:hover {
+  .dest__to__placeholder__clear {
+    visibility: visible;
+  }
+}
+
+.dest,
+.calander {
+  &__from,
+  &__to {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 10px;
+    padding: 10px;
+    font-size: 14px;
+    padding-right: 10px;
+
+    cursor: pointer;
+    &__country,
+    &__date {
+      font-weight: 600;
+      overflow: hidden; // Ensures content is hidden when it overflows
+      text-overflow: ellipsis; // Displays ellipsis for overflowing text
+      white-space: nowrap; // Prevents text wrapping to the next line
+      max-width: 100%; // Restricts the width to its container
+    }
+
+    &__placeholder {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0 !important;
+
+      &__clear {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        font-size: 18px;
+        visibility: hidden;
+        color: map-get($map: $colors, $key: 'secondary');
+        transition: all 0.1s;
+
+        &:hover {
+          transform: scale(1.4);
+        }
+      }
+    }
+  }
+}
+
+.input {
+  position: absolute;
+  top: 20px;
+}
+
+.custom-input {
+  border: none; /* Remove border */
+  outline: none; /* Remove outline on focus */
+  padding: 0;
+  font-size: 13px; /* Set font size */
+  color: #1a191e; /* Optional: Set font color */
+  background: transparent; /* Optional: Set background to transparent */
+  width: 100%; /* Optional: Adjust width */
+}
+
+.custom-input:focus {
+  box-shadow: none; /* Ensure no box shadow appears */
+}
+
+.firstInput {
+  position: relative;
+  padding-inline-end: 0;
+  .input_wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 0.5rem 0;
+    img {
+      width: 10%;
+      height: 4vh;
+    }
+    .searchIcon,
+    .seatIcon {
+      width: 25%;
+    }
+  }
+  .searchboxInput {
+    @include cityInput;
+    margin-top: 1rem;
+    .calenderInputFormat {
+      color: var(--ten-color);
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-wrap: nowrap;
+      direction: ltr;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      span {
+        align-self: center;
+        margin: auto 2px;
+      }
+      .dateMonth {
+        margin-inline-start: 3px;
+      }
+      .mobilePlaceholder {
+        color: gray;
+        font-size: 1rem;
+      }
+      .dateDay {
+        font-size: 1.3rem !important;
+        font-weight: 600 !important;
+        margin-inline-end: 0.2rem;
+      }
+    }
+    .inputIcon {
+      margin: 0 0.2rem;
+    }
+  }
+  .addLandDate {
+    background-color: #fff;
+    border: 1px solid #000;
+    border-radius: 10px;
+    padding: 0.96rem 0;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    justify-content: flex-start;
+    img {
+      width: 25px;
+      margin-inline-start: 0.4rem;
+    }
+  }
+}
+
+.button {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center; /* Centers horizontally */
+  align-items: center; /* Centers vertically */
+
+  app-main-button,
+  app-mobile-main-button {
+    display: block; /* Ensures the button respects width constraints */
+    width: 100%; /* Sets the button's width */
+  }
+}
+
+.dropdown-list {
+  &__item {
+    padding: 8px 16px;
+    box-sizing: border-box; /* Includes padding in width calculation */
+
+    &__wrapper {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    &__text {
+      white-space: nowrap; /* Prevents text wrapping */
+    }
+  }
+}
+
+hr {
+  grid-column: span 12;
+}
+
+.popular-dest {
+  border-radius: 6px;
+  &__title {
+    width: 17rem;
+    font-weight: 700;
+    margin: 7px;
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+
+    &__item {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+
+      padding-block: 5px;
+      gap: 8px;
+      font-size: 12px;
+
+      transition: all 0.2s;
+
+      &__icon {
+        margin-left: 15px;
+      }
+
+      &:hover {
+        color: map-get($map: $colors, $key: 'main');
+      }
+    }
+  }
+}
+
+.dest.multi-city-sub-dest {
+  grid-column: span 5;
+
+  grid-column: span 12;
+}
+
+.calander.multi-city-sub-calander {
+  grid-column: span 6;
+
+  grid-column: span 10;
+}
+
+.remove-icon {
+  grid-column: span 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  img {
+    width: 30px;
+    cursor: pointer;
+    transition: transform 0.2s;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+
+  grid-column: span 2;
+}
+
+.multi-city-footer {
+  grid-column: span 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.cabin.multi-city-cabin {
+  flex: 0 0 auto;
+  width: max-content;
+  min-width: 320px;
+  height: 64px;
+
+  ::ng-deep .cabin {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 28px;
+    height: 100%;
+    padding: 0 20px;
+  }
+}
+
+.button.multi-city-button {
+  flex: 0 0 240px;
+  width: 240px;
+  height: 64px;
+}
+
+.multi-city-action {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  grid-column: span 12;
+  margin-top: 10px;
+
+  &--full .multi-city-footer {
+    grid-column: 6 / span 6;
+  }
+
+  .add-flight-info {
+    font-size: 12px;
+    color: #393c43;
+    margin-bottom: 0;
+    grid-column: span 3;
+  }
+}
+
+app-mobile-flight-date-input,
+app-mobile-cabin-class {
+  flex-grow: 1;
+}
+
+.multi-city-footer {
+  display: block;
+}
+
+.cabin.multi-city-cabin {
+  width: 100%;
+  min-width: 0;
+  height: $inputs-height;
+
+  ::ng-deep .cabin {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-evenly;
+    gap: 0;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dest,
+  .calander,
+  .cabin,
+  .button {
+    grid-column: span 12 !important;
+  }
+
+  .dest {
+    flex-direction: column;
+    height: auto;
+    align-items: stretch;
+  }
+
+  .calander {
+    flex-direction: row;
+    height: auto;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .dest__devider {
+    display: none;
+  }
+
+  .calander:has(+ .remove-icon) {
+    grid-column: span 10 !important;
+  }
+
+  .remove-icon {
+    display: flex;
+    grid-column: span 2 !important;
+    height: $inputs-height;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .multi-city-action {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'passenger passenger'
+      'add note';
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 15px;
+    margin-top: 0;
+  }
+
+  .multi-city-action .multi-city-footer {
+    grid-area: passenger;
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .multi-city-action .add-flight-button {
+    grid-area: add;
+    grid-column: auto;
+    width: auto;
+  }
+
+  .multi-city-action .add-flight-info {
+    grid-area: note;
+    grid-column: auto;
+    min-width: 0;
+    line-height: 1.35;
+  }
+
+  .multi-city-action--full {
+    grid-template-areas: 'passenger passenger';
+  }
+}

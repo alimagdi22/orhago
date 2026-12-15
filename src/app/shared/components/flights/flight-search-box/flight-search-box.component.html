@@ -16,15 +16,16 @@
     @switch (flightSearchService.searchFlight.get('flightType')?.value) {
       @case ('OneWay') {
         <app-flight-search-inputs
+          #searchInputs
           [flightType]="'one-way'"
           (addReturnClicked)="roundTripRadio.checked = true; onAddReturnClicked()"
         />
       }
       @case ('RoundTrip') {
-        <app-flight-search-inputs [flightType]="'round-trip'" />
+        <app-flight-search-inputs #searchInputs [flightType]="'round-trip'" />
       }
       @case ('MultiCity') {
-        <app-flight-search-inputs [flightType]="'multi-city'" />
+        <app-flight-search-inputs #searchInputs [flightType]="'multi-city'" />
       }
       @default {
         <span>None</span>

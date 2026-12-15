@@ -1,24 +1,15 @@
-import { Component, ElementRef, inject, Input, OnChanges, OnInit, output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, OnChanges, OnInit, output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbCalendar, NgbDate, NgbDatepicker } from '@ng-bootstrap/ng-bootstrap';
-import { FlightSearchService } from 'rp-travel-ui';
-import { SharedService } from '../../../../../shared.service';
-import { AbstractControl } from '@angular/forms';
-import { MobileViewDateInputComponent } from './mobile-view-date-input/mobile-view-date-input.component';
-import { MatDialog } from '@angular/material/dialog';
-import { TranslateService } from '@ngx-translate/core';
+import { DateInputBase } from './date-input.base';
 
+/** Desktop: the field opens a two-month calendar menu. */
 @Component({
   standalone: false,
   selector: 'app-date-input',
   templateUrl: './date-input.component.html',
   styleUrl: './date-input.component.scss'
 })
-export class DateInputComponent implements OnChanges, OnInit {
-  @Input({required: true}) flightType = '';
-  @Input({required: true}) index = -1;
-  @Input({required: true}) isReturnDateSelected = false;
-  @Input() openCalendar = 0;
-
+export class DateInputComponent extends DateInputBase implements OnChanges, OnInit {
   openRoundTripCalendar = output<void>();
   openCabinMenu = output<void>();
 
@@ -26,9 +17,6 @@ export class DateInputComponent implements OnChanges, OnInit {
   @ViewChild('datePicker') datePicker?: NgbDatepicker;
 
   calendar = inject(NgbCalendar);
-  flightSearchService = inject(FlightSearchService);
-  sharedService = inject(SharedService);
-  translate = inject(TranslateService);
   
   minDate = this.calendar.getToday();
   maxDate = new NgbDate(this.minDate.year + 1, this.minDate.month, this.minDate.day);
@@ -39,8 +27,6 @@ export class DateInputComponent implements OnChanges, OnInit {
   endDateValue: Date = new Date(2023, 9, 30);
   hoveredDate: NgbDate | null = null;
 
-  constructor(private dialog: MatDialog) {}
-  
   ngOnInit(): void {
     this.refreshCalendarBounds();
   }
@@ -247,23 +233,4 @@ export class DateInputComponent implements OnChanges, OnInit {
 
       return date.equals(returnDate);
     }
-
-      onClickInput(index: number) {
-        if(this.sharedService.screenWidth >= 1200) {
-          return
-        }
-        
-        this.dialog.open(MobileViewDateInputComponent, {
-          data: {
-            dismiss: () => this.dialog.closeAll(),
-            isReturnDate: this.isReturnDateSelected,
-            flightType: this.flightType,
-            index
-          },
-          width: '100vw',
-          height: '100vh',
-          maxWidth: '100vw',
-          hasBackdrop: true
-        });
-      }
 }

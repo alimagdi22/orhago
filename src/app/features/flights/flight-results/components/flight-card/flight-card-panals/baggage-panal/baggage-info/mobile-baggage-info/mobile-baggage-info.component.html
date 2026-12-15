@@ -1,0 +1,103 @@
+<img [alt]="'alt.info' | translate"
+  src="assets/icons/exclamation-icon.svg"
+  title="Baggage Policy"
+  class="exclamation"
+  #icon
+  [matMenuTriggerFor]="baggageInfoMenu"
+  #baggageInfoTrigger="matMenuTrigger"
+  (mouseenter)="onIconMouseEnter()"
+  (mouseleave)="onIconMouseLeave()"
+  (click)="openBaggageInfo(); $event.stopPropagation()"
+/>
+
+<mat-menu #baggageInfoMenu="matMenu" [hasBackdrop]="false" class="baggage-info-popover-menu">
+  <div
+    class="baggage-popover-content"
+    [dir]="translate.currentLang === 'ar' ? 'rtl' : 'ltr'"
+    [ngClass]="translate.currentLang === 'ar' ? 'ar' : 'en'"
+    (mouseenter)="onContentMouseEnter()"
+    (mouseleave)="onContentMouseLeave()"
+  >
+    <!-- Header -->
+    <div class="popover-header">
+      <h3 class="popover-title">{{ 'flightDetails.baggage.title' | translate }}</h3>
+      <span class="popover-subtitle">{{ 'flightDetails.baggage.perPerson' | translate }}</span>
+    </div>
+
+    <!-- Section 1: Included -->
+    <div class="popover-section">
+      <div class="section-title-row">
+        <img src="assets/icons/checked-icon.svg" class="status-icon" alt="Included" />
+        <span class="section-title text-included">{{ 'flightDetails.baggage.included' | translate }}</span>
+      </div>
+
+      <div class="items-list">
+
+        <!-- Cabin Baggage -->
+        <div class="baggage-item-row has-subtitle">
+          <div class="item-main-line">
+            <div class="baggage-row d-flex">
+              <span class="item-qty">{{ normalBaggage() | arabicNumber }}</span>
+              <img src="assets/icons/travel-bag-icon.svg" class="item-icon" alt="Cabin baggage" />
+            </div>
+            <span class="item-text">X {{ 'flightDetails.baggage.checkedBaggage' | translate }}</span>
+          </div>
+        </div>
+
+        <!-- Personal Item -->
+        <div class="baggage-item-row">
+          <div class="baggage-row d-flex">
+            <span class="item-qty">{{ '1' | arabicNumber }}</span>
+            <img src="assets/icons/hand-bag-icon.svg" class="item-icon" alt="Personal item" />
+          </div>
+          <span class="item-text">X {{ 'flightDetails.baggage.personalItem' | translate }}</span>
+        </div>
+
+        @if (brandCabinBag !== '') {
+          <!-- Cabin Baggage -->
+          <div class="baggage-item-row has-subtitle">
+            <div class="item-main-line">
+              <div class="baggage-row d-flex">
+                <span class="item-qty">{{ '1' | arabicNumber }}</span>
+                <img src="assets/icons/travel-bag-icon.svg" class="item-icon" alt="Cabin baggage" />
+              </div>
+              <span class="item-text"> X {{ 'flightDetails.baggage.cabinBaggage' | translate }}</span>
+            </div>
+            <div class="item-sub-text">{{ (brandCabinBag || '(45 x 38 x 23) · 7 kg') | arabicNumber }}</div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="popover-divider"></div>
+
+    <!-- Section 2: Not possible to add with us -->
+    <div class="popover-section">
+      <div class="section-title-row">
+        <div class="cancel-circle">&times;</div>
+        <span class="section-title text-not-possible">{{ 'flightDetails.baggage.notPossibleAdd' | translate }}</span>
+      </div>
+
+      <!-- <div class="items-list"> -->
+        <!-- Checked Baggage -->
+        <!-- <div class="baggage-item-row">
+          <img src="assets/icons/bag-icon.svg" class="item-icon" alt="Checked baggage" />
+          <span class="item-text text-dark-bold">{{ 'flightDetails.baggage.checkedBaggage' | translate }}</span>
+        </div>
+      </div> -->
+
+      <!-- Info Alert Box -->
+      <div class="info-alert-box">
+        <img src="assets/icons/exclamation-icon.svg" class="alert-info-icon" alt="Info" />
+        <p class="alert-message">{{ 'flightDetails.baggage.message' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="popover-divider"></div>
+
+    <!-- Footer Note -->
+    <p class="popover-footer-note">
+      {{ 'flightDetails.baggage.note' | translate }}
+    </p>
+  </div>
+</mat-menu>

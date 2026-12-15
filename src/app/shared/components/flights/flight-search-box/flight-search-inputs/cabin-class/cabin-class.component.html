@@ -1,4 +1,4 @@
-<div class="cabin" #cabinClassTrigger="matMenuTrigger" [matMenuTriggerFor]="sharedService.screenWidth >= 1200 ? cabinClass : null" (click)="onClickInput()">
+<div class="cabin" #cabinClassTrigger="matMenuTrigger" [matMenuTriggerFor]="cabinClass">
   <p class="cabin__placeholder">{{ 'home.search.passenger' | translate }}</p>
   <p class="cabin__guests">
     @if ((flightSearchService.searchFlight.get('passengers.child')?.value || 0) + (flightSearchService.searchFlight.get('passengers.infant')?.value || 0) === 0) {

@@ -15,20 +15,27 @@ import { FlightDealsCardComponent } from './components/flight-deals/flight-deals
 import { HotelDealsCardComponent } from './components/hotel-deals/hotel-deals-card/hotel-deals-card.component';
 import { CalcDiscountPipe } from './components/flight-deals/calc-discount.pipe';
 import { AirlineInfoComponent } from './components/airline-info/airline-info.component';
+import { MobileAirlineInfoComponent } from './components/airline-info/mobile-airline-info/mobile-airline-info.component';
+import { AirlineInfoSwitchComponent } from './components/airline-info/airline-info.switch';
+import { MobileFlightDealsCardComponent } from './components/flight-deals/flight-deals-card/mobile-flight-deals-card/mobile-flight-deals-card.component';
+import { MobileFlightDealsComponent } from './components/flight-deals/mobile-flight-deals/mobile-flight-deals.component';
+import { MobilePopularAirlinesComponent } from './components/popular-airlines/mobile-popular-airlines/mobile-popular-airlines.component';
+import { MobileHomeComponent } from './mobile-home/mobile-home.component';
+import { HomeSwitchComponent } from './home.switch';
 
 @NgModule({
   declarations: [
-    HomeComponent,
-    FlightDealsComponent,
+    HomeComponent, MobileHomeComponent, HomeSwitchComponent,
+    FlightDealsComponent, MobileFlightDealsComponent,
     HotelDealsComponent,
     AppAdComponent,
     PopularCitiesComponent,
-    PopularAirlinesComponent,
+    PopularAirlinesComponent, MobilePopularAirlinesComponent,
     SiteAdvantagesComponent,
-    FlightDealsCardComponent,
+    FlightDealsCardComponent, MobileFlightDealsCardComponent,
     HotelDealsCardComponent,
     CalcDiscountPipe,
-    AirlineInfoComponent,
+    AirlineInfoComponent, MobileAirlineInfoComponent, AirlineInfoSwitchComponent,
   ],
   imports: [CommonModule, HomeRoutingModule, SharedModule, MatExpansionModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

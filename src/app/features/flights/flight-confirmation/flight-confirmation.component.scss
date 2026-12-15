@@ -434,52 +434,6 @@ h2 {
   gap: 16px;
 }
 
-@media (max-width: 900px) {
-  .success-hero h1 {
-    font-size: 32px;
-  }
-
-  .success-hero__email {
-    font-size: 15px;
-  }
-
-  .card,
-  .booked-body {
-    width: min(1180px, calc(100% - 32px));
-  }
-
-  .ticket__main,
-  .journey {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-  }
-
-  .airline,
-  .place,
-  .status,
-  .journey {
-    width: auto;
-    flex-basis: auto;
-  }
-
-  .status {
-    text-align: start;
-  }
-
-  .place {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 10px;
-    align-items: baseline;
-  }
-
-  .success-hero__ref {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-}
-
 :host-context(html.dark) {
   background: #15113f;
   color: #f4f2ff;

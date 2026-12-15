@@ -111,16 +111,6 @@
       color: #2d3748;
     }
 
-    .mobile-price-delta {
-      font-size: 15px;
-      font-weight: 700;
-      color: #1a202c;
-      gap: 4px;
-      &.is-checkout{
-        display: none;
-      }
-    }
-
     .feature-row {
       display: flex;
       align-items: center;
@@ -194,57 +184,4 @@
 /* Responsiveness & Mobile layout adjustments (Image 1) */
 .desktop-only {
   display: flex !important;
-}
-
-.mobile-only {
-  display: none !important;
-}
-
-@media (max-width: 991px) {
-  .desktop-only {
-    display: none !important;
-  }
-
-  .mobile-only {
-    display: flex !important;
-    &.is-checkout{
-      display: none !important;
-    }
-  }
-
-  .fare-card-wrapper {
-    min-height: auto;
-    border-top: 1px solid #e2e8f0 !important;
-
-    /* Mobile Left border accent (Image 1) */
-    &.accent-blue {
-      border-left: 4px solid #007bff !important;
-    }
-    &.accent-green {
-      border-left: 4px solid #daedfe !important;
-    }
-    &.accent-red {
-      border-left: 4px solid #dc3545 !important;
-    }
-
-    [dir='rtl'] & {
-      &.accent-blue {
-        border-left: none !important;
-        border-right: 4px solid #007bff !important;
-      }
-      &.accent-green {
-        border-left: none !important;
-        border-right: 4px solid #28a745 !important;
-      }
-      &.accent-red {
-        border-left: none !important;
-        border-right: 4px solid #dc3545 !important;
-      }
-    }
-
-    .brand-title {
-      font-size: 15px !important;
-      text-transform: none !important;
-    }
-  }
 }

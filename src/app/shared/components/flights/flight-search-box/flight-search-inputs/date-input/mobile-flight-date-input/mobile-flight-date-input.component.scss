@@ -1,0 +1,88 @@
+@import '../../../../../../../../sass/variables';
+@import '../../../../../../../../sass/colors';
+
+:host {
+  display: flex;
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.calander {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+  height: 100%;
+  box-sizing: border-box;
+
+  padding: 12px 16px;
+  gap: 3px;
+  font-family: 'Satoshi', 'Onest', sans-serif;
+  font-size: 15px;
+  justify-content: center;
+
+  cursor: pointer;
+
+  &__placeholder {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Satoshi', 'Onest', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.88px;
+    text-transform: uppercase;
+    color: #646081;
+    margin-bottom: 0 !important;
+  }
+
+  &__date {
+    font-family: 'Satoshi', 'Onest', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.2;
+    color: #1a191e;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+    margin: 0;
+    color: #111;
+  }
+
+  &__day {
+    display: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: #777;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+:host-context(html.dark) {
+  .calander__date,
+  .custom-input {
+    color: #f4f2ff;
+  }
+
+  .calander__placeholder,
+  .calander__day {
+    color: #9c96be;
+  }
+}

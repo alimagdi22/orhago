@@ -1,0 +1,130 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.trip-bar {
+  background: #f4f2ff;
+  border-bottom: 1px solid #e0deec;
+  font-family: 'Satoshi', 'Onest', sans-serif;
+  color: #1a191e;
+}
+
+.trip-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  width: 100%;
+  max-width: none;
+  min-height: 89px;
+  padding: 20px 48px;
+}
+
+.trip-bar__copy {
+  min-width: 0;
+}
+
+.trip-bar__route,
+.trip-bar__meta {
+  margin: 0;
+}
+
+.trip-bar__route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
+.trip-bar__arrow {
+  font-weight: 500;
+}
+
+.trip-bar__meta {
+  margin-top: 3px;
+  color: #646081;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.trip-bar__back,
+.trip-bar__edit {
+  display: none;
+}
+
+:host-context([dir='rtl']) .trip-bar__arrow,
+:host-context([dir='rtl']) .trip-bar__back svg {
+  transform: scaleX(-1);
+}
+
+:host-context(html.dark) .trip-bar {
+  background: #1e1a4f;
+  color: #f4f2ff;
+
+  .trip-bar__meta {
+    color: #c9c4e4;
+  }
+}
+
+.trip-bar {
+  background: transparent;
+}
+
+.trip-bar__inner {
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 16px 20px;
+  background: #f4f2ff;
+}
+
+.trip-bar__back,
+.trip-bar__edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.trip-bar__back {
+  color: #1a191e;
+}
+
+.trip-bar__edit {
+  color: #5029f4;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.trip-bar__route {
+  font-size: 15px;
+}
+
+.trip-bar__meta {
+  font-size: 12px;
+  white-space: normal;
+}
+
+:host-context(html.dark) .trip-bar__inner {
+  background: #1e1a4f;
+}
+
+:host-context(html.dark) .trip-bar__back {
+  color: #f4f2ff;
+}
+
+:host-context(html.dark) .trip-bar__edit {
+  color: #8e7aff;
+}

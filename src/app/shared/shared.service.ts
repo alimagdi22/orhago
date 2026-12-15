@@ -10,10 +10,12 @@ import { IDestinationCard } from './models/flights/destinationCard.model';
 import { ISelectedDest } from './models/flights/selectedDest.model';
 import { initialRecommendedAirports } from '../core/constants/recommendedAirports';
 import { TranslateService } from '@ngx-translate/core';
+import { guessScreenWidth, SERVER_USER_AGENT } from '../core/tokens/server-user-agent.token';
 import { FormArray, FormGroup } from '@angular/forms';
 import { HotelCheckoutService } from 'rp-hotels-ui';
 import { FlightDetailsAppComponent } from './components/flights/flight-details-app/flight-details-app.component';
 import { fareFlightFromItinerary, fareFlightStorageKey } from '../features/flights/fare-selection/fare-flight';
+import { FlightDetailsSwitchComponent } from './components/flights/flight-details/flight-details.switch';
 
 @Injectable({
   providedIn: 'root',
@@ -111,7 +113,10 @@ export class SharedService {
 
   initialRecommendedAirports = initialRecommendedAirports;
 
-  screenWidth = typeof window !== 'undefined' ? window.innerWidth : 1200;
+  screenWidth =
+    typeof window !== 'undefined'
+      ? window.innerWidth
+      : guessScreenWidth(inject(SERVER_USER_AGENT, { optional: true }));
 
   constructor(public dialog: MatDialog) {}
 
@@ -123,7 +128,7 @@ export class SharedService {
     if (this.screenWidth >= 1200) {
       this.isFlightDetailsShowed = true;
     } else {
-      this.dialog.open(FlightDetailsComponent, {
+      this.dialog.open(FlightDetailsSwitchComponent, {
         data: {
           dismiss: () => this.dialog.closeAll(),
         },

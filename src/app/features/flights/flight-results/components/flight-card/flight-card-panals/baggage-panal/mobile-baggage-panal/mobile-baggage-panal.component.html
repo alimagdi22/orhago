@@ -1,0 +1,16 @@
+<span class="bag-chip bag-chip--label">
+  @if (sharedService.screenWidth < 768) {
+    <app-mobile-baggage-info [baggageInfo]="baggageInfo" />
+  } @else {
+    <app-baggage-info [baggageInfo]="baggageInfo" />
+  }
+  @if (isCabinOnly) {
+    {{ 'results.card.cabinBagOnly' | translate | arabicNumber }}
+  } @else if (checkedKg) {
+    {{ 'results.card.checked' | translate: { weight: checkedKg } | arabicNumber }}
+  } @else if (pieceCount) {
+    {{ (pieceCount === '1' ? 'results.card.onePiece' : 'results.card.pieces') | translate: { count: pieceCount } | arabicNumber }}
+  } @else {
+    {{ baggageInfo?.baggage | arabicNumber }}
+  }
+</span>

@@ -10,10 +10,18 @@
 
   <div class="session-timeout-dialog__btns">
     <app-secondary-button [title]="'Back to Home Page'" [secondaryButtonInfo]="backToHomeButton" [routerLink]="'/'" />
-    <app-main-button
-      [title]="'Update search'"
-      [mainButtonInfo]="updateSeachButton"
-      (clickMainButton)="onClickUpdateSearchButton()"
-    />
+    @if (sharedService.screenWidth < 769) {
+      <app-mobile-main-button
+        [title]="'Update search'"
+        [mainButtonInfo]="updateSeachButton"
+        (clickMainButton)="onClickUpdateSearchButton()"
+      />
+    } @else {
+      <app-main-button
+        [title]="'Update search'"
+        [mainButtonInfo]="updateSeachButton"
+        (clickMainButton)="onClickUpdateSearchButton()"
+      />
+    }
   </div>
 </div>

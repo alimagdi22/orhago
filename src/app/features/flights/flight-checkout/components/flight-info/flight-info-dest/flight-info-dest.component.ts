@@ -1,7 +1,5 @@
-import { Component, inject, Input } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
-import { IFlightDTO } from 'rp-travel-ui';
-import { SharedService } from '../../../../../../shared/shared.service';
+import { Component } from '@angular/core';
+import { FlightInfoDestBase } from './flight-info-dest.base';
 
 @Component({
   standalone: false,
@@ -9,9 +7,4 @@ import { SharedService } from '../../../../../../shared/shared.service';
   templateUrl: './flight-info-dest.component.html',
   styleUrl: './flight-info-dest.component.scss',
 })
-export class FlightInfoDestComponent {
-  @Input() flightSegment: IFlightDTO | null = null;
-  @Input() isDepart = false;
-  sharedService = inject(SharedService);
-  translate = inject(TranslateService);
-}
+export class FlightInfoDestComponent extends FlightInfoDestBase {}

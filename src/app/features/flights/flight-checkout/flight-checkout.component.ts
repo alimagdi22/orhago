@@ -327,7 +327,7 @@ export class FlightCheckoutComponent implements OnInit, AfterViewChecked, OnDest
 
         this.scrolledToPayment = true;
         const alignPayment = (behavior: ScrollBehavior) => {
-          const headerHeight = Array.from(document.querySelectorAll('app-navbar .wrapper, app-navbar .top-nav'))
+          const headerHeight = Array.from(document.querySelectorAll('app-navbar .wrapper, app-navbar-mobile .top-nav'))
             .filter((element) => {
               const style = getComputedStyle(element);
               return style.display !== 'none' && style.position === 'fixed' && element.getBoundingClientRect().height > 0;

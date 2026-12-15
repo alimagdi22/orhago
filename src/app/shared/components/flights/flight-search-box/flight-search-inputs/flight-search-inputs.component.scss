@@ -196,67 +196,6 @@ app-dest-input.is-invalid {
   border-color: #e5484d !important;
 }
 
-@media (max-width: 1199px) {
-  .inputs-container:not(.inputs-container--trip) > .dest {
-    flex-direction: column;
-    align-items: stretch;
-
-    .dest__devider {
-      display: none;
-    }
-
-    app-dest-input {
-      width: 100% !important;
-    }
-  }
-
-  .inputs-container--trip {
-    flex-direction: column;
-    align-items: stretch;
-
-    > .dest,
-    > .calander {
-      display: flex;
-      width: 100%;
-      height: auto;
-      border: 0;
-      background: transparent;
-      gap: 10px;
-    }
-
-    > .dest {
-      flex-direction: column;
-    }
-
-    .dest__devider {
-      display: none;
-    }
-
-    app-dest-input,
-    app-date-input,
-    .calander__to,
-    .cabin,
-    .button {
-      width: 100% !important;
-      flex: 1 1 auto;
-      height: auto;
-      min-height: 74px;
-    }
-
-    .button {
-      min-height: 0;
-    }
-
-    .button ::ng-deep .gradient-button {
-      width: 100% !important;
-      min-width: 0 !important;
-      height: 56px !important;
-      min-height: 56px !important;
-      flex: 1 1 auto;
-    }
-  }
-}
-
 :host-context(html.dark) {
   .dest app-dest-input,
   .calander app-date-input,
@@ -528,18 +467,10 @@ hr{
 
 .dest.multi-city-sub-dest {
   grid-column: span 5;
-
-  @media (max-width: 1200px) {
-    grid-column: span 12;
-  }
 }
 
 .calander.multi-city-sub-calander {
   grid-column: span 6;
-
-  @media (max-width: 1200px) {
-    grid-column: span 10;
-  }
 }
 
 .remove-icon {
@@ -556,10 +487,6 @@ hr{
     &:hover {
       transform: scale(1.1);
     }
-  }
-
-  @media (max-width: 1200px) {
-    grid-column: span 2;
   }
 }
 
@@ -617,97 +544,4 @@ hr{
 app-date-input,
 app-cabin-class {
   flex-grow: 1;
-}
-
-
-@media (max-width: 1200px) {
-  .multi-city-footer {
-    display: block;
-  }
-
-  .cabin.multi-city-cabin {
-    width: 100%;
-    min-width: 0;
-    height: $inputs-height;
-
-    ::ng-deep .cabin {
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: space-evenly;
-      gap: 0;
-      padding: 8px 12px;
-    }
-  }
-}
-
-@media (max-width:768px){
-  .dest,
-  .calander,
-  .cabin,
-  .button {
-    grid-column: span 12 !important;
-  }
-
-  .dest {
-    flex-direction: column;
-    height: auto;
-    align-items: stretch;
-  }
-
-  .calander {
-    flex-direction: row;
-    height: auto;
-    align-items: stretch;
-    gap: 10px;
-  }
-
-  .dest__devider {
-    display: none;
-  }
-
-  .calander:has(+ .remove-icon) {
-    grid-column: span 10 !important;
-  }
-
-  .remove-icon {
-    display: flex;
-    grid-column: span 2 !important;
-    height: $inputs-height;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .multi-city-action {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      "passenger passenger"
-      "add note";
-    align-items: center;
-    column-gap: 12px;
-    row-gap: 15px;
-    margin-top: 0;
-  }
-
-  .multi-city-action .multi-city-footer {
-    grid-area: passenger;
-    grid-column: 1 / -1;
-    width: 100%;
-  }
-
-  .multi-city-action .add-flight-button {
-    grid-area: add;
-    grid-column: auto;
-    width: auto;
-  }
-
-  .multi-city-action .add-flight-info {
-    grid-area: note;
-    grid-column: auto;
-    min-width: 0;
-    line-height: 1.35;
-  }
-
-  .multi-city-action--full {
-    grid-template-areas: "passenger passenger";
-  }
 }

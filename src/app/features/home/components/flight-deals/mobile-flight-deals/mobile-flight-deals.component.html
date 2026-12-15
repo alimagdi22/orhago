@@ -1,0 +1,18 @@
+<section class="popular">
+  <div class="section-head">
+    <div>
+      <h2>{{ 'home.flightDeals.title' | translate }}</h2>
+      <p>{{ 'home.flightDeals.description' | translate }}</p>
+    </div>
+    <a class="section-head__link" routerLink="/flights">
+      <span class="section-head__link-short">{{ 'home.fareCard.seeAll' | translate }}</span>
+      <span class="dir-chevron" aria-hidden="true"> ›</span>
+    </a>
+  </div>
+
+  <div class="route-grid">
+    @for (flight of flights; track flight.flightKey) {
+      <app-mobile-flight-deals-card [mostSearchedFlight]="flight" />
+    }
+  </div>
+</section>

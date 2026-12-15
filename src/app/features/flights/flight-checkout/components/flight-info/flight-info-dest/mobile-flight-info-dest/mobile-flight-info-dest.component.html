@@ -1,0 +1,18 @@
+@if (flightSegment) {
+  <div class="info">
+    <span class="info__dest">{{ (isDepart ? 'checkout.Depart' : 'checkout.Arrival') | translate }}</span>
+    <div>
+      <p class="info__time">
+        {{ (isDepart ? (flightSegment.departureDate | date: 'shortTime' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') : (flightSegment.arrivalDate | date: 'shortTime' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US')) | arabicNumber }}
+      </p>
+      <p class="info__date">
+        {{ (isDepart
+            ? (flightSegment.departureDate | date: 'dd MMM yyyy' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US')
+            : (flightSegment.arrivalDate | date: 'dd MMM yyyy' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US')) | arabicNumber }}
+      </p>
+    </div>
+    <span class="info__airport">{{
+      sharedService.screenWidth > 768 ? (isDepart ? flightSegment.departureTerminalAirport.airportName : flightSegment.arrivalTerminalAirport.airportName) : (isDepart ? flightSegment.departureTerminalAirport.airportCode : flightSegment.arrivalTerminalAirport.airportCode)
+    }}</span>
+  </div>
+}

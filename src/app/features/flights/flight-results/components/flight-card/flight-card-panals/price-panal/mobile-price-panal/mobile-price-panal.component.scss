@@ -1,0 +1,94 @@
+:host {
+  display: block;
+  font-family: 'Satoshi', 'Onest', sans-serif;
+}
+
+.price-panal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: end;
+}
+
+.price-panal__price {
+  margin: 0;
+  color: #1a191e;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.24px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.price-panal__fare {
+  margin: 6px 0 0;
+  color: #646081;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.select-btn {
+  min-width: 108px;
+  margin-top: 12px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: #5029f4;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+:host-context(html.dark) .price-panal__price {
+  color: #1a191e;
+}
+
+:host-context(html.dark) .price-panal__fare {
+  color: #646081;
+}
+
+.price-panal__copy {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 14px;
+}
+
+.price-panal__price {
+  font-size: 18px;
+}
+
+.price-panal__fare {
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+.select-btn {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-end: 14px;
+  z-index: 2;
+  min-width: 0;
+  margin-top: 0;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+:host-context(html.dark) .price-panal__price {
+  color: #f4f2ff;
+}
+
+:host-context(html.dark) .price-panal__fare {
+  color: #9c96be;
+}
+
+:host-context(html.dark) .select-btn {
+  background: #6d4ff8;
+}

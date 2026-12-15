@@ -1,6 +1,5 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, inject, Renderer2, viewChild } from '@angular/core';
-import { HotelRoomsService, HotelSearchService } from 'rp-hotels-ui';
-import { SharedService } from '../../../../../shared/shared.service';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { DetailsBase } from './details.base';
 
 @Component({
   standalone: false,
@@ -12,25 +11,4 @@ import { SharedService } from '../../../../../shared/shared.service';
   },
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class DetailsComponent {
-  private hotelRoomsService = inject(HotelRoomsService);
-  private hotelSearchService = inject(HotelSearchService);
-  public sharedService = inject(SharedService)
-  public readMore = false;
-
-  get hotelDetails() {
-    return this.hotelRoomsService.roomsData.hotelDescription;
-  }
-
-  get address() {
-    return this.hotelRoomsService.roomsData.Address;
-  }
-
-  get checkInDate() {
-    return this.hotelSearchService.HotelSearchForm.get('checkIn')?.value;
-  }
-
-  get checkOutDate() {
-    return this.hotelSearchService.HotelSearchForm.get('checkOut')?.value;
-  }
-}
+export class DetailsComponent extends DetailsBase {}

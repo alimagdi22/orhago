@@ -9,17 +9,29 @@
   @switch (activeLink.id) {
     @case ('tab1') {
       <div>
-        <app-itinerary />
+        @if (sharedService.screenWidth < 769) {
+          <app-mobile-itinerary />
+        } @else {
+          <app-itinerary />
+        }
       </div>
     }
     @case ('tab2') {
       <div>
-        <app-fare-rules />
+        @if (sharedService.screenWidth < 769) {
+          <app-mobile-fare-rules />
+        } @else {
+          <app-fare-rules />
+        }
       </div>
     }
     @case ('tab3') {
       <div>
-        <app-baggage-details />
+        @if (sharedService.screenWidth < 769) {
+          <app-mobile-baggage-details />
+        } @else {
+          <app-baggage-details />
+        }
       </div>
     }
   }

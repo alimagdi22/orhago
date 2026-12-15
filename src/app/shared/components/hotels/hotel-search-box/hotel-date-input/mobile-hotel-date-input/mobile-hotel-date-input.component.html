@@ -1,0 +1,99 @@
+<div class="date-group" #dateGroupRef>
+  <!-- Check-in Date -->
+  <div class="form-group checkin-group"
+       [class.invalid]="checkInInvalid"
+       (click)="openDatePicker('checkIn', $event)">
+    <label for="checkIn">
+      {{ 'searchBox.checkIn' | translate }}
+    </label>
+
+    <div class="input-group">
+      <div class="date-display">
+        {{ (checkInControl.value | date: 'EEE d MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Check-out Date -->
+  <div class="form-group checkout-group"
+       [class.invalid]="checkOutInvalid"
+       (click)="openDatePicker('checkOut', $event)">
+    <label for="checkOut">
+      {{ 'searchBox.checkOut' | translate }}
+    </label>
+
+    <div class="input-group">
+      <div class="date-display">
+        {{ (checkOutControl.value | date: 'EEE d MMM' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}
+      </div>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="date-menu-trigger"
+    [matMenuTriggerFor]="dateMenu"
+    #dateMenuTrigger="matMenuTrigger"
+    tabindex="-1"
+    aria-hidden="true"
+  ></button>
+</div>
+
+<mat-menu #dateMenu="matMenu" class="calenderMenu" (closed)="onMenuClosed()" (click)="$event.stopPropagation()">
+  <div class="date-summary">
+    <button type="button" class="date-summary__departing" (click)="switchCalendar('checkIn', $event)">
+      <p class="date-summary__departing__title">{{ 'searchBox.checkIn' | translate }}</p>
+      <p class="date-summary__departing__date">
+        {{ (checkInControl.value | date: 'EEE, d MMM y' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}
+      </p>
+    </button>
+
+    <button type="button" class="date-summary__landing" (click)="switchCalendar('checkOut', $event)">
+      <p class="date-summary__landing__title">{{ 'searchBox.checkOut' | translate }}</p>
+      <p class="date-summary__landing__date">
+        {{ (checkOutControl.value | date: 'EEE, d MMM y' : undefined : translate.currentLang === 'ar' ? 'ar-EG' : 'en-US') | arabicNumber }}
+      </p>
+    </button>
+  </div>
+
+  <ngb-datepicker
+    *ngIf="currentCalendar === 'checkIn'"
+    #checkinDatepicker
+    class="searchBoxPicker"
+    [displayMonths]="2"
+    navigation="arrows"
+    outsideDays="hidden"
+    [minDate]="todayNgb"
+    [maxDate]="maxDateNgb"
+    [startDate]="checkInNgb"
+    [dayTemplate]="calendarTemplate"
+    [(ngModel)]="selectedCheckIn"
+    (dateSelect)="onDateSelect('checkIn', $event)"
+  ></ngb-datepicker>
+
+  <ngb-datepicker
+    *ngIf="currentCalendar === 'checkOut'"
+    #checkoutDatepicker
+    class="searchBoxPicker"
+    [displayMonths]="2"
+    navigation="arrows"
+    outsideDays="hidden"
+    [minDate]="minCheckoutDateNgb"
+    [maxDate]="maxDateNgb"
+    [startDate]="checkOutNgb"
+    [dayTemplate]="calendarTemplate"
+    [(ngModel)]="selectedCheckOut"
+    (dateSelect)="onDateSelect('checkOut', $event)"
+  ></ngb-datepicker>
+
+  <ng-template #calendarTemplate let-date let-focused="focused">
+    <span
+      class="custom-day"
+      [class.focused]="isSelectedDate(date)"
+      [class.range]="isInRange(date)"
+      [class.disabled]="isDisabled(date)"
+    >
+      {{ (date.day) | arabicNumber }}
+    </span>
+  </ng-template>
+</mat-menu>

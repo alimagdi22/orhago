@@ -1,0 +1,103 @@
+<main>
+  <section class="hero" #hero>
+    <div class="hero__media">
+      <img class="hero__photo" src="assets/images/home/hero-istanbul.png" srcset="assets/images/home/hero-istanbul-900.webp 900w, assets/images/home/hero-istanbul.webp 2000w" sizes="100vw" [alt]="'alt.hero' | translate" fetchpriority="high" />
+      <div class="hero__scrim"></div>
+      <img class="hero__ribbon" src="assets/images/home/ribbon.svg" [alt]="'alt.ribbon' | translate" />
+      <div class="hero__copy">
+        <p class="hero__eyebrow">{{ 'home.heroEyebrow' | translate }}</p>
+        <h1>{{ 'home.heroTitle' | translate }}</h1>
+        <p class="hero__subtitle">{{ (isHotelsPage ? 'home.heroSubtitleHotels' : 'home.heroSubtitle') | translate }}</p>
+      </div>
+      @if (!isHotelsPage && mostSearchedFlightsService.cheapestFlight; as deal) {
+        <button type="button" class="hero__chip" (click)="mostSearchedFlightsService.goToSearchResults(deal.searchCriteria)">
+          {{ mostSearchedFlightsService.destinationCity(deal) }}
+          · {{ 'home.fareCard.from' | translate }}
+          {{ deal.searchCriteria.currency | exchange: 'code' | currencyLabel }}
+          {{ deal.originalPrice | discount: deal.discountPercentage | exchange: 'value': deal.searchCriteria.currency | number: '1.0-2' | arabicNumber }}
+        </button>
+      }
+    </div>
+
+    @if (sharedService.isCitiesLoading) {
+      <app-skeleton-loader height="200px" />
+    } @else {
+      <app-mobile-search-box class="hero__search" />
+    }
+  </section>
+
+  <div class="container">
+    <section class="home-promises mt-5 mb-5">
+      <ul>
+        <li>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.2 8 13.7 15.5 6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <div>
+            <p class="home-promises__title">{{ 'home.promises.priceMatch' | translate }}</p>
+            <p class="home-promises__text">{{ 'home.promises.priceMatchText' | translate }}</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.2 8 13.7 15.5 6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <div>
+            <p class="home-promises__title">{{ 'home.promises.cancellation' | translate }}</p>
+            <p class="home-promises__text">{{ 'home.promises.cancellationText' | translate }}</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.2 8 13.7 15.5 6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <div>
+            <p class="home-promises__title">{{ 'home.promises.fees' | translate }}</p>
+            <p class="home-promises__text">{{ 'home.promises.feesText' | translate }}</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.2 8 13.7 15.5 6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <div>
+            <p class="home-promises__title">{{ 'home.promises.support' | translate }}</p>
+            <p class="home-promises__text">{{ 'home.promises.supportText' | translate }}</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="home-stats mt-5 mb-5">
+      <ul>
+        <li>
+          <p class="home-stats__value">450+</p>
+          <p class="home-stats__label">{{ 'home.stats.airlines' | translate }}</p>
+        </li>
+        <li>
+          <p class="home-stats__value">1.4M</p>
+          <p class="home-stats__label">{{ 'home.stats.properties' | translate }}</p>
+        </li>
+        <li>
+          <p class="home-stats__value">24/7</p>
+          <p class="home-stats__label">{{ 'home.stats.support' | translate }}</p>
+        </li>
+        <li>
+          <p class="home-stats__value">100%</p>
+          <p class="home-stats__label">{{ 'home.stats.payment' | translate }}</p>
+        </li>
+      </ul>
+    </section>
+
+    @if (
+      !mostSearchedFlightsService.isEmpty && !mostSearchedFlightsService.isError && !mostSearchedFlightsService.isLoading
+    ) {
+      @if (sharedService.screenWidth < 1101) {
+        <app-mobile-flight-deals />
+      } @else {
+        <app-flight-deals />
+      }
+    }
+    <app-site-advantages />
+    <!-- <app-hotel-deals /> -->
+    <section class="explore-section">
+      @if (sharedService.screenWidth < 641) {
+        <app-mobile-popular-airlines />
+      } @else {
+        <app-popular-airlines />
+      }
+    </section>
+  </div>
+</main>

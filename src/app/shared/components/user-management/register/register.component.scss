@@ -128,11 +128,4 @@
   }
 }
 
-@media (max-width:768px){
-  .register{
-    margin: 10px 15px;
-
-  }
-}
-
 @include auth-sheet('.register');

@@ -6,11 +6,19 @@ import { UserManagementComponent } from './user-management.component';
 import { UserProfileComponent } from './components/user-profile/user-profile.component';
 import { FlightBookingComponent } from './components/flight-booking/flight-booking.component';
 import { HotelsBookingComponent } from './components/hotels-booking/hotels-booking.component';
+import { MobileFlightBookingComponent } from './components/flight-booking/mobile-flight-booking/mobile-flight-booking.component';
+import { FlightBookingSwitchComponent } from './components/flight-booking/flight-booking.switch';
+import { MobileHotelsBookingComponent } from './components/hotels-booking/mobile-hotels-booking/mobile-hotels-booking.component';
+import { HotelsBookingSwitchComponent } from './components/hotels-booking/hotels-booking.switch';
+import { MobileUserProfileComponent } from './components/user-profile/mobile-user-profile/mobile-user-profile.component';
+import { UserProfileSwitchComponent } from './components/user-profile/user-profile.switch';
+import { MobileUserManagementComponent } from './mobile-user-management/mobile-user-management.component';
+import { UserManagementSwitchComponent } from './user-management.switch';
 
 const routes: Routes = [
   {
     path: '',
-    component: UserManagementComponent,
+    component: UserManagementSwitchComponent,
     canActivate: [AuthGuard],
     children: [
       {
@@ -20,15 +28,15 @@ const routes: Routes = [
       },
       {
         path: 'user-profile',
-        component: UserProfileComponent,
+        component: UserProfileSwitchComponent,
       },
       {
         path: 'flight-booking',
-        component: FlightBookingComponent,
+        component: FlightBookingSwitchComponent,
       },
       {
         path: 'hotels-booking',
-        component: HotelsBookingComponent,
+        component: HotelsBookingSwitchComponent,
       },
     ],
   },

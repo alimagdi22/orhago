@@ -1,0 +1,134 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fare-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e0deec;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #1a191e;
+  font-family: 'Satoshi', 'Onest', sans-serif;
+  box-shadow:
+    0 1px 3px rgba(21, 17, 63, 0.03),
+    0 4px 14px -3px rgba(21, 17, 63, 0.06);
+  text-align: start;
+  cursor: pointer;
+  appearance: none;
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 156px;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    width: 100%;
+    padding: 14px 16px 16px;
+    background: #ffffff;
+  }
+
+  &__title,
+  &__price {
+    display: block;
+    width: 100%;
+  }
+
+  &__from {
+    display: inline;
+    width: auto;
+  }
+
+  &__title {
+    overflow: hidden;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.32;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 3px;
+    color: #646081;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    white-space: nowrap;
+
+    strong {
+      color: #1a191e;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.09px;
+    }
+  }
+}
+
+.fare-card {
+  border-radius: 14px;
+  box-shadow: none;
+
+  &__img {
+    height: 90px;
+  }
+
+  &__body {
+    gap: 2px;
+    padding: 10px 12px 12px;
+  }
+
+  &__title {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  &__price {
+    margin-top: 0;
+
+    strong {
+      color: #646081;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.5;
+    }
+  }
+}
+
+:host-context(html.dark) .fare-card {
+  background: #1e1a4f;
+  border-color: #423b80;
+
+  .fare-card__body {
+    background: #1e1a4f;
+  }
+
+  .fare-card__title,
+  .fare-card__price strong {
+    color: #f4f2ff;
+  }
+
+  .fare-card__price {
+    color: #9c96be;
+  }
+}

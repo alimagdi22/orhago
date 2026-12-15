@@ -22,22 +22,17 @@
             {{ fareAmount | exchange: 'value': fareCurrency | number: '1.0-2' | arabicNumber }}
           }
         </p>
-        <span class="d-sm-none">
-          -
-        </span>
         <p class="price__caption  mb-0">{{ 'flightDetails.pricePerAdult' | translate }}</p>
       </div>
     </div>
 
-    @if(sharedService.screenWidth >= 1200) {
-      <img [alt]="'alt.close' | translate"
-      src="assets/icons/exit-icon.svg"
-      title="Exit Icon"
-      class="info-action__icon"
-      (click)="onClickExit()"
-      width="40"
-    />
-    }
+    <img [alt]="'alt.close' | translate"
+    src="assets/icons/exit-icon.svg"
+    title="Exit Icon"
+    class="info-action__icon"
+    (click)="onClickExit()"
+    width="40"
+  />
   } @else {
     <div class="price col-4 align-items-center">
       <div class="price-details d-flex flex-row align-items-center justify-content-center gap-2 w-50">
@@ -50,9 +45,6 @@
             {{ sharedService.selectedFlightItinerary.itinTotalFare.amount | exchange: 'value': sharedService.selectedFlightItinerary.itinTotalFare.currencyCode | number: '1.0-2' | arabicNumber }}
           }
         </p>
-        <span class="d-sm-none">
-          -
-        </span>
         <p class="price__caption mb-0">{{ 'flightDetails.pricePerAdult' | translate }}</p>
       </div>
     </div>

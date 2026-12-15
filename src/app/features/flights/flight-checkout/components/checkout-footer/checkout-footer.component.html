@@ -12,13 +12,24 @@
   />
 
   @if(flightCheckoutService.organizedOfllineServices.length) {
-    <app-main-button
-      [mainButtonInfo]="payWithServiceButton"
-      [title]="('checkout.payWithWhatsapp' | translate) + ' ' + ((flightCheckoutService.organizedOfllineServices[2].servicePrice | exchange: 'value': flightCheckoutService.organizedOfllineServices[2].currency |number: '1.0-2' | arabicNumber) + ' ' + (flightCheckoutService.organizedOfllineServices[2].currency | exchange: 'code' | currencyLabel))"
-      (clickMainButton)="onClick(true)"
-      [mobileStyles]="{
-        fontSize:'15px'
-      }"
-    />
+    @if (sharedService.screenWidth < 769) {
+      <app-mobile-main-button
+        [mainButtonInfo]="payWithServiceButton"
+        [title]="('checkout.payWithWhatsapp' | translate) + ' ' + ((flightCheckoutService.organizedOfllineServices[2].servicePrice | exchange: 'value': flightCheckoutService.organizedOfllineServices[2].currency |number: '1.0-2' | arabicNumber) + ' ' + (flightCheckoutService.organizedOfllineServices[2].currency | exchange: 'code' | currencyLabel))"
+        (clickMainButton)="onClick(true)"
+        [mobileStyles]="{
+          fontSize:'15px'
+        }"
+      />
+    } @else {
+      <app-main-button
+        [mainButtonInfo]="payWithServiceButton"
+        [title]="('checkout.payWithWhatsapp' | translate) + ' ' + ((flightCheckoutService.organizedOfllineServices[2].servicePrice | exchange: 'value': flightCheckoutService.organizedOfllineServices[2].currency |number: '1.0-2' | arabicNumber) + ' ' + (flightCheckoutService.organizedOfllineServices[2].currency | exchange: 'code' | currencyLabel))"
+        (clickMainButton)="onClick(true)"
+        [mobileStyles]="{
+          fontSize:'15px'
+        }"
+      />
+    }
   }
 </div>

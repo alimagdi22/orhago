@@ -7,7 +7,11 @@
   </div>
 
   <div class="container hero-wrapper__content py-5">
-    <app-search-box [airlineLogo]="airlineLogo"></app-search-box>
+    @if (sharedService.screenWidth < 1200) {
+      <app-mobile-search-box [airlineLogo]="airlineLogo" />
+    } @else {
+      <app-search-box [airlineLogo]="airlineLogo" />
+    }
   </div>
 </div>
 

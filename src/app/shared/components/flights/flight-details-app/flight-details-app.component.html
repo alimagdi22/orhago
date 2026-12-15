@@ -11,6 +11,10 @@
     </div>
   </div>
 
-  <app-main-button [mainButtonInfo]="selectButton" [title]="translate.currentLang === 'en' ? 'Select' : 'إختر'" (clickMainButton)="onClickSelect()" />
+  @if (sharedService.screenWidth < 769) {
+    <app-mobile-main-button [mainButtonInfo]="selectButton" [title]="translate.currentLang === 'en' ? 'Select' : 'إختر'" (clickMainButton)="onClickSelect()" />
+  } @else {
+    <app-main-button [mainButtonInfo]="selectButton" [title]="translate.currentLang === 'en' ? 'Select' : 'إختر'" (clickMainButton)="onClickSelect()" />
+  }
 
 </div>

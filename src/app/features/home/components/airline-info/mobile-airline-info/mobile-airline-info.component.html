@@ -1,0 +1,150 @@
+<div class="hero-wrapper">
+  <!-- same background layers as the home hero -->
+  <div class="hero-wrapper__bg" aria-hidden="true">
+    <img class="hero-wrapper__photo" src="assets/images/home/hero-istanbul.png" srcset="assets/images/home/hero-istanbul-900.webp 900w, assets/images/home/hero-istanbul.webp 2000w" sizes="100vw" [alt]="'alt.hero' | translate" fetchpriority="high" />
+    <div class="hero-wrapper__scrim"></div>
+  </div>
+
+  <div class="container hero-wrapper__content py-5">
+    <app-mobile-search-box [airlineLogo]="airlineLogo" />
+  </div>
+</div>
+
+@if (isLoading) {
+  <div class="container my-5">
+    <app-skeleton-loader height="250px" borderRadius="12px" />
+    <div class="mt-4">
+      <app-skeleton-loader height="180px" borderRadius="12px" />
+    </div>
+  </div>
+} @else if (airlineInfo) {
+  <div class="container my-5">
+    <!-- About Title -->
+    @if (airlineInfoDto && airlineInfoDto.length) {
+      <h1 class="title mb-4 fw-bold fs-3">
+        <span>{{ 'popularAirlines.about' | translate }} </span>
+        <span class="text-uppercase">{{ airlineInfoDto[langIndex]?.airlineName || airlineInfoDto[0]?.airlineName }}</span>
+      </h1>
+    }
+
+    <!-- Specifications Table -->
+    <table class="table table-bordered mb-5">
+      @if (iataCode) {
+        <tr>
+          <th style="width: 220px;">{{ "popularAirlines.table.iataCode" | translate }}</th>
+          <td>{{ iataCode }}</td>
+        </tr>
+      }
+      @if (icaoCode) {
+        <tr>
+          <th>{{ "popularAirlines.table.icaoCode" | translate }}</th>
+          <td>{{ icaoCode }}</td>
+        </tr>
+      }
+      @if (currentAirlineInfoDetail?.headquarters) {
+        <tr>
+          <th>{{ "popularAirlines.table.headquarters" | translate }}</th>
+          <td>{{ currentAirlineInfoDetail?.headquarters }}</td>
+        </tr>
+      }
+      @if (numberOfDestinations) {
+        <tr>
+          <th>{{ "popularAirlines.table.numberOfDestinations" | translate }}</th>
+          <td>
+            {{ "popularAirlines.table.destinationsWorldwide" | translate }}
+            {{ numberOfDestinations }}
+          </td>
+        </tr>
+      }
+      @if (mostPopularDestinations) {
+        <tr>
+          <th>{{ "popularAirlines.table.mostPopularDestinations" | translate }}</th>
+          <td>{{ mostPopularDestinations }}</td>
+        </tr>
+      }
+      @if (yearOfEstablishment) {
+        <tr>
+          <th>{{ "popularAirlines.table.yearOfEstablishment" | translate }}</th>
+          <td>{{ yearOfEstablishment }}</td>
+        </tr>
+      }
+      @if (currentAirlineInfoDetail?.parentCompany) {
+        <tr>
+          <th>{{ "popularAirlines.table.parentCompany" | translate }}</th>
+          <td>{{ currentAirlineInfoDetail?.parentCompany }}</td>
+        </tr>
+      }
+      @if (currentAirlineInfoDetail?.contactInformation) {
+        <tr>
+          <th>{{ "popularAirlines.table.contactInformation" | translate }}</th>
+          <td>{{ currentAirlineInfoDetail?.contactInformation }}</td>
+        </tr>
+      }
+    </table>
+
+    <!-- Content Sections -->
+    @if (sections && sections.length) {
+      <div class="info-container mb-5">
+        <h2 class="main-title fs-4 fw-bold mb-3">{{ sections[0].category }}</h2>
+        <h3 class="sub-title fs-5 fw-bold mb-2">{{ sections[0].sectionTitle }}</h3>
+        <div [innerHTML]="sections[0].content"></div>
+
+        @if (!isExpanded) {
+          <a (click)="toggleShowMore()" class="text-primary fw-bold cursor-pointer mt-2 d-inline-block">{{ 'popularAirlines.showMore' | translate }}</a>
+        }
+
+        @if (isExpanded) {
+          @for (section of sections.slice(1); track $index) {
+            <div class="mt-4">
+              <h3 class="sub-title fs-5 fw-bold mb-2">{{ section.sectionTitle }}</h3>
+              <div [innerHTML]="section.content"></div>
+            </div>
+          }
+          <a (click)="toggleShowMore()" class="text-primary fw-bold mt-2 d-inline-block cursor-pointer">{{ 'popularAirlines.showLess' | translate }}</a>
+        }
+      </div>
+    }
+
+    <!-- FAQs -->
+    @if (faqs && faqs.length) {
+      <div class="faq-container mb-5">
+        <h2 class="title fs-4 fw-bold mb-4">
+          {{ 'popularAirlines.faq' | translate }}
+        </h2>
+        <div class="d-flex flex-column gap-2">
+          @for (question of faqs; track $index) {
+            <mat-expansion-panel class="custom-border">
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  {{ question.question }}
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              <hr>
+              <p>{{ question.answer }}</p>
+            </mat-expansion-panel>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Similar Airlines -->
+    <!-- @if (allAirlines && allAirlines.length) {
+      <div class="similar-airlines-container mb-5">
+        <h2 class="title fs-4 fw-bold mb-4">
+          {{ 'popularAirlines.similarAirlines' | translate }}
+        </h2>
+        <div class="w-100 d-flex flex-wrap justify-content-center align-items-center gap-4">
+          @for (airline of allAirlines; track $index) {
+            <div
+              class="airline-card d-flex justify-content-center align-items-center gap-2 cursor-pointer"
+              (click)="navigateToAirline(airline.slug)"
+            >
+              <img [src]="airline.airlineLogo" title="airline logo" width="50" />
+              <span>{{ airline.allAirlineInfoDtos?.[langIndex]?.airlineName || airline.allAirlineInfoDtos?.[0]?.airlineName }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    } -->
+  </div>
+}

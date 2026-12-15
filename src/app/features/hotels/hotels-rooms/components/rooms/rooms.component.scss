@@ -195,27 +195,6 @@
   }
 }
 
-@media (max-width: 900px) {
-  .room-row {
-    grid-template-columns: 1fr;
-
-    &__image {
-      height: 180px;
-    }
-
-    &__aside {
-      align-items: stretch;
-      padding: 0;
-      text-align: start;
-    }
-
-    .select {
-      max-width: none;
-      margin-top: 12px;
-    }
-  }
-}
-
 ::ng-deep .amenities-dialog {
   z-index: 1000 !important;
 }

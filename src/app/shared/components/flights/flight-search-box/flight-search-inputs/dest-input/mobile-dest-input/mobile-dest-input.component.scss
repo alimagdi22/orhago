@@ -1,0 +1,309 @@
+@import '../../../../../../../../sass/variables';
+@import '../../../../../../../../sass/colors';
+
+:host {
+  display: flex;
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+}
+
+:host:has(.error-message) {
+  z-index: 4;
+}
+
+.dest:hover {
+  .dest__placeholder__clear {
+    visibility: visible;
+  }
+}
+
+img {
+  max-width: 26px !important;
+}
+
+.dest__to:hover {
+  .dest__to__placeholder__clear {
+    visibility: visible;
+  }
+}
+
+.dest {
+  flex-grow: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: text;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+
+  height: 100%;
+  box-sizing: border-box;
+
+  padding: 12px 28px 12px 16px;
+  gap: 3px;
+  font-family: 'Satoshi', 'Onest', sans-serif;
+  font-size: 15px;
+  justify-content: center;
+
+  &__country,
+  &__date {
+    font-family: 'Satoshi', 'Onest', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.2;
+    color: #1a191e;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  &__placeholder {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    span {
+      font-family: 'Satoshi', 'Onest', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.88px;
+      text-transform: uppercase;
+      color: #646081;
+    }
+
+    &__clear {
+      position: absolute;
+      top: 8px;
+      inset-inline-end: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid #8d89a3;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      font-size: 11px;
+      line-height: 1;
+      background: #ffffff;
+      visibility: visible;
+      color: #4e4b66;
+      cursor: pointer;
+      z-index: 2;
+    }
+  }
+
+  &__airport-id {
+    font-family: 'Satoshi', 'Onest', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #646081;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+    margin: 0;
+  }
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input-spinner-loader {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+:host-context(html.dark) {
+  .dest__country,
+  .custom-input {
+    color: #f4f2ff;
+  }
+
+  .dest__placeholder span,
+  .dest__airport-id {
+    color: #9c96be;
+  }
+}
+
+.sr-only-input {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.input {
+  position: absolute;
+  top: 20px;
+}
+
+.custom-input {
+  border: none;
+  outline: none;
+  padding: 0;
+  font-family: 'Satoshi', 'Onest', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #1a191e;
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:focus {
+    box-shadow: none;
+  }
+}
+
+.dropdown-list {
+  &__item {
+    padding: 8px 16px;
+    box-sizing: border-box;
+
+    &__wrapper {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    &__text {
+      white-space: nowrap;
+    }
+  }
+}
+
+::ng-deep .popular-dest.mat-mdc-menu-panel,
+::ng-deep .popular-dest.mat-menu-panel {
+  max-width: none !important;
+}
+
+.popular-dest {
+  border-radius: 6px;
+  &__title {
+    width: 17rem;
+    font-weight: 700;
+    margin: 7px;
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+
+    &__item {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+
+      padding-block: 5px;
+      gap: 8px;
+      font-size: 16px;
+
+      transition: all 0.2s;
+
+      &__icon {
+        margin-left: 15px;
+      }
+
+      &:hover {
+        color: map-get($map: $colors, $key: 'main');
+      }
+    }
+  }
+}
+
+.remove-icon {
+  flex-grow: 1;
+  display: flex;
+  justify-content: end;
+
+  img {
+    width: 35px;
+    cursor: pointer;
+  }
+}
+
+.multi-city-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+
+  .add-flight-info {
+    font-size: 10px;
+    color: #393c43;
+  }
+}
+
+.dropdown-list__item__text-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.dropdown-list__item__text {
+  display: flex;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+  width: 100%;
+}
+
+.truncate-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 1;
+}
+
+.separator,
+.airport-code {
+  flex-shrink: 0;
+}
+
+.mat-option {
+  max-width: 28rem;
+}
+
+.error-message {
+  // mobile boxes are stacked 10px apart: the message sits inside the box, not in the gap below it
+  position: static;
+  margin: 0;
+  white-space: normal;
+  width: 100%;
+  font-family: 'Satoshi', 'Onest', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #ec1b1b;
+  z-index: 2;
+}
+
+p {
+  margin-bottom: 0 !important;
+}

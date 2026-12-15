@@ -1,0 +1,75 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-left">
+      <a class="brand" routerLink="/" (click)="onNavigate()" aria-label="Orhas">
+        <span class="brand__logo">
+          <img src="assets/images/home/logo-mark.svg" [alt]="'alt.logo' | translate" width="23" height="17" />
+          <img src="assets/images/home/logo-word.svg" alt="Orhas" width="39" height="11" />
+        </span>
+      </a>
+      <p>{{ 'footer.about' | translate }}</p>
+    </div>
+
+    <div class="footer-links footer-links--menu">
+      <ul class="flex-grow-1">
+        <li>
+          <a routerLink="" (click)="onNavigate()">{{ 'footer.links.home' | translate }}</a>
+        </li>
+        <li>
+          <a routerLink="about-us" (click)="onNavigate()">{{ 'footer.links.aboutUs' | translate }}</a>
+        </li>
+        <!-- "Application" removed: it linked to a dead route (/%23). Restore with the real app-store link. -->
+        <li>
+          <a routerLink="contact-us" (click)="onNavigate()">{{ 'footer.links.contactUs' | translate }}</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-links footer-links--menu">
+      <ul>
+        <li>
+          <a routerLink="privacy-policy" (click)="onNavigate()">{{ 'footer.links.privacyPolicy' | translate }}</a>
+        </li>
+        <li>
+          <a routerLink="terms"  (click)="onNavigate()">{{ 'footer.links.terms' | translate }}</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <ul>
+        <li>
+          <a href="mailto:{{ 'footer.contact.email' | translate }}">
+            <img src="assets/icons/email-footer-icon.svg" alt="Email" />
+            {{ 'footer.contact.email' | translate }}
+          </a>
+        </li>
+        <li>
+          <a href="tel:{{ 'footer.contact.phone' | translate }}" class="phone-link">
+            <span class="icon">
+              <img src="assets/icons/phone-footer-icon.svg" alt="Phone" />
+            </span>
+            <span class="number" dir="ltr">
+              {{ 'footer.contact.phone' | translate }}
+            </span>
+          </a>
+
+        </li>
+        <li>
+          <img src="assets/icons/location-footer-icon.svg" alt="Location" />
+          {{ 'footer.contact.address' | translate }}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p [innerHTML]="'footer.copyright' | translate"></p>
+    <div class="social-icons">
+      <!-- Facebook hidden until the Orhas page URL is confirmed (it pointed at facebook.com):
+      <a href="https://www.facebook.com/ORHAS_PAGE" target="_blank" rel="noopener" aria-label="Orhas on Facebook"><img src="assets/icons/facebook-icon.svg" alt="" /></a> -->
+      <a href="https://x.com/orhasInfo" target="_blank" rel="noopener" aria-label="Orhas on X"><img src="assets/icons/x-icon-social.svg" alt="X" /></a>
+      <a href="https://www.instagram.com/orhasinfo/" target="_blank" rel="noopener" aria-label="Orhas on Instagram"><img src="assets/icons/instagram-icon.svg" alt="Instagram" /></a>
+    </div>
+  </div>
+</footer>

@@ -15,7 +15,8 @@
   height: 120px;
 }
 
-app-main-button {
+app-main-button,
+app-mobile-main-button {
   margin-inline-start: 47px;
 }
 
@@ -28,7 +29,8 @@ app-main-button {
   app-secondary-button{
     margin-top: 10px;
   }
-  app-main-button{
+  app-main-button,
+  app-mobile-main-button{
     margin-inline-start: 0;
     margin-top: 5px;
     margin-bottom: 10px;

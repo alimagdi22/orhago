@@ -113,7 +113,11 @@
         </form>
 
         <div class="actions">
-          <app-main-button [mainButtonInfo]="sendButton" [title]="'contact.send' | translate" />
+          @if (sharedService.screenWidth < 769) {
+            <app-mobile-main-button [mainButtonInfo]="sendButton" [title]="'contact.send' | translate" />
+          } @else {
+            <app-main-button [mainButtonInfo]="sendButton" [title]="'contact.send' | translate" />
+          }
         </div>
       </div>
     </section>

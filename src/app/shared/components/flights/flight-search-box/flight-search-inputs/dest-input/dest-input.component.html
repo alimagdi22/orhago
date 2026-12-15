@@ -43,7 +43,6 @@
             <input
               #destinationInput
               [formControlName]="destination"
-              [readonly]="sharedService.screenWidth < 1200"
               class="custom-input w-100"
               type="text"
               [attr.aria-label]="(destination === 'departing' ? 'home.search.from' : 'home.search.to') | translate"

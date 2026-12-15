@@ -1,3 +1,7 @@
 <div class="wrapper">
-  <app-price-panal [airItinerary]="airItinerary" [isRefundable]="airItinerary.isRefundable" [selectable]="selectable" />
+  @if (sharedService.screenWidth < 1001) {
+    <app-mobile-price-panal [airItinerary]="airItinerary" [isRefundable]="airItinerary.isRefundable" [selectable]="selectable" />
+  } @else {
+    <app-price-panal [airItinerary]="airItinerary" [isRefundable]="airItinerary.isRefundable" [selectable]="selectable" />
+  }
 </div>

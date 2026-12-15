@@ -51,11 +51,9 @@ main {
     flex-direction: column;
     gap: 18px;
 
-    @media (min-width: 1101px) {
-      :host-context([dir='rtl']) & {
-        left: auto;
-        right: 130px;
-      }
+    :host-context([dir='rtl']) & {
+      left: auto;
+      right: 130px;
     }
   }
 
@@ -132,109 +130,10 @@ main {
   background: transparent !important;
 }
 
-@media (max-width: 1100px) {
-  :host-context(html.dark) .hero__media {
-    background: #15113f;
-
-    &::before,
-    &::after {
-      content: '';
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    &::before {
-      left: 140px;
-      top: -120px;
-      width: 420px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(109, 79, 248, 0.5) 0%, transparent 68%);
-    }
-
-    &::after {
-      left: 190px;
-      top: 40px;
-      width: 300px;
-      height: 230px;
-      background: radial-gradient(circle, rgba(80, 41, 244, 0.28) 0%, transparent 70%);
-    }
-  }
-
-  .hero {
-    &__media {
-      height: auto;
-      min-height: var(--hero-media-h, 232px);
-      background: linear-gradient(129deg, rgba(34, 21, 102, 0.8) 2%, rgba(21, 17, 63, 0.9) 38%);
-    }
-
-    // photography stays on mobile (small WebP from srcset); ribbon and price chip don't fit
-    &__ribbon,
-    &__chip {
-      display: none;
-    }
-
-    &__photo {
-      object-position: 65% center;
-    }
-
-    &__scrim {
-      background: linear-gradient(90deg, rgba(21, 17, 63, 0.92) 0%, rgba(21, 17, 63, 0.75) 55%, rgba(21, 17, 63, 0.35) 100%);
-    }
-
-    &__subtitle {
-      width: 100%;
-      white-space: normal;
-      overflow-wrap: break-word;
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-
-    // copy is in normal flow on mobile so the image grows with it instead of clipping the text;
-    // bottom padding = search box overlap (56px) + 12px breathing room
-    &__copy {
-      position: relative;
-      left: auto;
-      top: auto;
-      width: calc(100% - 40px);
-      margin: 0 20px;
-      padding: 34px 0 68px;
-      gap: 10px;
-    }
-
-    h1 {
-      font-size: 36px;
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.36px;
-    }
-
-    &__search {
-      width: calc(100% - 40px);
-      margin: -56px auto 20px;
-    }
-  }
-
-  :host-context(html.dark) .hero {
-    background: #15113f;
-  }
-
-  :host-context(html.dark) .hero__media {
-    background: #15113f;
-  }
-}
-
 main > .container {
   width: min(1180px, calc(100% - 260px));
   max-width: none;
   padding-inline: 0;
-}
-
-@media (max-width: 1100px) {
-  main > .container {
-    width: calc(100% - 40px);
-  }
 }
 
 .bannar {
@@ -262,75 +161,61 @@ main > .container {
     text-align: center;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
     margin-bottom: 10px;
-
-    @media (max-width:1200px){
-      font-size: 20px;
-    }
-  }
-  @media (max-width:768px){
-    margin: 0;
-    border-radius: 0;
-    padding: 10px;
-    gap: 0;
   }
 }
 
-@media (min-width: 1200px) {
-  .bannar {
-    position: relative;
-    overflow: hidden;
-    margin: 5%;
-    margin-top: 0;
-    padding: 50px 40px;
-    border-radius: 12px;
-    min-height: 80vh;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
+.bannar {
+  position: relative;
+  overflow: hidden;
+  margin: 5%;
+  margin-top: 0;
+  padding: 50px 40px;
+  border-radius: 12px;
+  min-height: 80vh;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
 
-    &__bg {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      opacity: 0;
-      transition: opacity 1.5s ease-in-out;
-      z-index: 0;
-    }
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    z-index: 0;
+  }
 
-    &__bg.active {
-      opacity: 1;
-    }
+  &__bg.active {
+    opacity: 1;
+  }
 
-    &__text {
-      z-index: 1;
-      font-size: 42px;
-      font-weight: 800;
-      color: white;
-      text-align: center;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
-      margin-bottom: 0;
-    }
+  &__text {
+    z-index: 1;
+    font-size: 42px;
+    font-weight: 800;
+    color: white;
+    text-align: center;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    margin-bottom: 0;
+  }
 
-    .regular-search {
-      z-index: 1;
-      width: 100%;
-    }
+  .regular-search {
+    z-index: 1;
+    width: 100%;
+  }
 
-    &::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.4);
-      z-index: 0;
-    }
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 0;
   }
 }
-
-
 
 .explore-section {
   margin-block: 8px 56px;
@@ -446,27 +331,6 @@ main > .container {
   }
 }
 
-@media (max-width: 1100px) {
-  .home-promises,
-  .home-stats {
-    display: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .home-promises ul,
-  .home-stats ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  .home-promises ul {
-    grid-template-columns: 1fr;
-    padding: 14px 16px;
-  }
-}
-
 // Arabic: the copy sits on the right, so the scrim and the decorative ribbon mirror with it
 :host-context([dir='rtl']) .hero__scrim {
   transform: scaleX(-1);
@@ -476,12 +340,4 @@ main > .container {
   left: auto;
   right: -560px;
   transform: scaleX(-1) rotate(4deg);
-}
-
-@media (max-width: 1100px) {
-  // copy is in flow on mobile: margin: 0 20px already mirrors, just keep offsets neutral
-  :host-context([dir='rtl']) .hero__copy {
-    left: auto;
-    right: auto;
-  }
 }

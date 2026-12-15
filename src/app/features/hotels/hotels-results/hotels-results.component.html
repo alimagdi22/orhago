@@ -25,7 +25,11 @@
             @if (sharedService.isCitiesLoading) {
               <app-skeleton-loader height="200px" />
             } @else {
-              <app-search-box />
+              @if (sharedService.screenWidth < 1200) {
+                <app-mobile-search-box />
+              } @else {
+                <app-search-box />
+              }
             }
           </div>
         </div>
@@ -34,7 +38,11 @@
           @if (sharedService.isCitiesLoading) {
             <app-skeleton-loader height="200px" />
           } @else {
-            <app-search-box class="regular-search" />
+            @if (sharedService.screenWidth < 1200) {
+              <app-mobile-search-box class="regular-search" />
+            } @else {
+              <app-search-box class="regular-search" />
+            }
           }
         </div>
       </div>
@@ -126,7 +134,11 @@
 
           <div class="flight-cards">
             @for (hotelCard of hotelResultsService.splicedFiltiredHotels; track $index) {
-              <app-hotel-card [hotel]="hotelCard" />
+              @if (sharedService.screenWidth < 1001) {
+                <app-mobile-hotel-card [hotel]="hotelCard" />
+              } @else {
+                <app-hotel-card [hotel]="hotelCard" />
+              }
             }
           </div>
 

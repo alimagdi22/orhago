@@ -86,7 +86,6 @@
     border-color: #e5484d;
   }
 
-
   .mat-form-field-appearance-outline .mat-form-field-outline {
     display: none;
   }
@@ -198,7 +197,6 @@
   background-color: transparent;
 }
 
-
 .btn-close {
   position: absolute;
   top: 8px;
@@ -225,12 +223,6 @@
 
 ::ng-deep .cdk-overlay-pane.mat-mdc-dialog-panel {
   max-width: none;
-}
-
-@media (max-width: 599px) {
-  ::ng-deep .cdk-overlay-pane.mat-mdc-dialog-panel {
-    max-width: none;
-  }
 }
 
 @media (max-width: 1199px) {

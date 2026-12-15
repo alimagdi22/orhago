@@ -5,10 +5,18 @@
 } @else if (paymentErrorStatus) {
   <div class="pre-confirmation">
     <h1>{{ 'confirmation.paymentError' | translate }}</h1>
-    <app-main-button
-      [mainButtonInfo]="searchButton"
-      [title]="'confirmation.newSearch' | translate"
-      (clickMainButton)="navigateToHome()"
-    />
+    @if (sharedService.screenWidth < 769) {
+      <app-mobile-main-button
+        [mainButtonInfo]="searchButton"
+        [title]="'confirmation.newSearch' | translate"
+        (clickMainButton)="navigateToHome()"
+      />
+    } @else {
+      <app-main-button
+        [mainButtonInfo]="searchButton"
+        [title]="'confirmation.newSearch' | translate"
+        (clickMainButton)="navigateToHome()"
+      />
+    }
   </div>
 }

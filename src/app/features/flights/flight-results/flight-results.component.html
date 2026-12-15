@@ -1,5 +1,9 @@
 
-<app-flight-summary (toggle)="sharedService.onToggleFlightSearch()" />
+@if (sharedService.screenWidth < 1001) {
+  <app-mobile-flight-summary (toggle)="sharedService.onToggleFlightSearch()" />
+} @else {
+  <app-flight-summary (toggle)="sharedService.onToggleFlightSearch()" />
+}
 
 @if (isSearchVisible) {
   <div class="search-box">
@@ -9,7 +13,11 @@
           @if (sharedService.isCitiesLoading) {
             <app-skeleton-loader height="200px" />
           } @else {
-            <app-search-box />
+            @if (sharedService.screenWidth < 1200) {
+              <app-mobile-search-box />
+            } @else {
+              <app-search-box />
+            }
           }
         </div>
       </div>
@@ -18,7 +26,11 @@
         @if (sharedService.isCitiesLoading) {
           <app-skeleton-loader height="200px" />
         } @else {
-          <app-search-box class="regular-search"/>
+          @if (sharedService.screenWidth < 1200) {
+            <app-mobile-search-box class="regular-search" />
+          } @else {
+            <app-search-box class="regular-search" />
+          }
         }
       </div>
     </div>
@@ -78,7 +90,11 @@
 
           <div class="flight-cards">
             @for (airItineraries of flightResultService.orgnizedResponce; track $index) {
-              <app-flight-card [airItineraries]="airItineraries" />
+              @if (sharedService.screenWidth < 1001) {
+                <app-mobile-flight-card [airItineraries]="airItineraries" />
+              } @else {
+                <app-flight-card [airItineraries]="airItineraries" />
+              }
             }
           </div>
         </section>
@@ -100,7 +116,11 @@
 @if (sharedService.isBrandedFaresShowed) {
   <div class="overlay mobile-bottom-sheet-overlay d-lg-none">
     <div class="custom_modal branded-fares-bottom-sheet" appClickOutside (clickOutside)="sharedService.hideBrandedFares()">
-      <app-flex-fare />
+      @if (sharedService.screenWidth < 992) {
+        <app-mobile-flex-fare />
+      } @else {
+        <app-flex-fare />
+      }
     </div>
   </div>
 }

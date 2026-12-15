@@ -1,0 +1,90 @@
+@import '../../../../../../../sass/variables';
+@import '../../../../../../../sass/colors';
+
+:host {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.date-group {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.date-menu-trigger {
+  position: absolute;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-group {
+  all: unset;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 3px;
+  width: auto !important;
+  min-width: 0;
+  min-height: 74px;
+  height: auto;
+  padding: 12px 16px;
+  border: 1px solid #8d89a3;
+  border-radius: 14px;
+  background: #fbfaff;
+  cursor: pointer;
+  font-family: 'Satoshi', 'Onest', sans-serif;
+  label {
+    margin: 0;
+    font-family: 'Satoshi', 'Onest', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.88px;
+    text-transform: uppercase;
+    color: #646081;
+  }
+
+  .input-group {
+    position: relative;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .date-display {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Satoshi', 'Onest', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #1a191e;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.checkin-group, .checkout-group {
+  position: relative;
+  transition: border-color 0.3s ease;
+
+  &.invalid {
+    border-color: #e5484d;
+  }
+}
+

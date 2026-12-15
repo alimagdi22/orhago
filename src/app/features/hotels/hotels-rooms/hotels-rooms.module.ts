@@ -17,16 +17,19 @@ import { AmenitiesComponent } from './components/rooms/amenities/amenities.compo
 import { AmenitiesDialogComponent } from './components/amenities-mobile/amenities-dialog/amenities-dialog.component';
 import { AmenitiesMobileComponent } from './components/amenities-mobile/amenities-mobile.component';
 import { CancellationPolicyComponent } from './components/cancellation-policy/cancellation-policy.component';
+import { MobileDetailsComponent } from './components/details/mobile-details/mobile-details.component';
+import { MobileGalleryComponent } from './components/gallery/mobile-gallery/mobile-gallery.component';
+import { MobileRoomsComponent } from './components/rooms/mobile-rooms/mobile-rooms.component';
 
 @NgModule({
   declarations: [
     HotelsRoomsComponent,
-    GalleryComponent,
-    RoomsComponent,
+    GalleryComponent, MobileGalleryComponent,
+    RoomsComponent, MobileRoomsComponent,
     GuestRatingComponent,
     ReviewComponent,
     MapComponent,
-    DetailsComponent,
+    DetailsComponent, MobileDetailsComponent,
     AmenitiesComponent,
     AmenitiesDialogComponent,
     AmenitiesMobileComponent,

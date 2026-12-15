@@ -1,0 +1,94 @@
+<!-- Mobile Header (Image 1) -->
+<header class="mobile-header d-lg-none">
+  <div class="mobile-header-top">
+    <h3 class="title fw-bold mt-4">{{'flightResults.FlightPackage'| translate}}</h3>
+    @if (!flightResultService.isBrandedFaresLoading) {
+      <button type="button" class="close-btn" (click)="sharedService.isBrandedFaresShowed = false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    }
+  </div>
+  <p class="subtitle">{{ 'flightResults.selectBrandedFareMsg' | translate }}</p>
+</header>
+
+<!-- Desktop Subtitle Header (Image 2) -->
+
+@if (flightResultService.isBrandedFaresLoading) {
+  <div class="loader-wrapper">
+    <mat-spinner />
+  </div>
+} @else {
+  @if (flightResultService.currentSelectedBrands.length) {
+    <!-- Desktop Horizontal Swiper Layout (Image 2: Swipe Right & Left) -->
+    <div
+      class="desktop-swiper-wrapper d-none d-lg-block"
+      [class.checkout-horizontal]="sharedService.isWegoCheckout"
+    >
+      <div class="fare-swiper">
+        <button
+          type="button"
+          class="fare-nav fare-nav--prev"
+          #prevBtn
+          [attr.aria-label]="'checkout.previous' | translate"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M14.5 6.5L9 12l5.5 5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <swiper-container #swiperEl [dir]="translate.currentLang === 'ar' ? 'rtl' : 'ltr'" init="false">
+          @for (brand of flightResultService.currentSelectedBrands; track $index) {
+            <swiper-slide [class.is-checkout]="sharedService.isWegoCheckout">
+              <app-mobile-flex-fare-card
+                [isActive]="sharedService.isWegoCheckout ? $index === sharedService.selectedBrandedIndex : $index === 0"
+                [brand]="brand"
+                [totalPassengers]="getTotalPassenger"
+                [cardIndex]="$index"
+              />
+            </swiper-slide>
+          }
+        </swiper-container>
+
+        <button
+          type="button"
+          class="fare-nav fare-nav--next"
+          #nextBtn
+          [attr.aria-label]="'checkout.next' | translate"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9.5 6.5L15 12l-5.5 5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- <div class="desktop-actions-row">
+        <button
+          type="button"
+          class="select-continue-btn"
+          (click)="onSelectContinue()"
+        >
+          Select and continue
+        </button>
+      </div> -->
+    </div>
+
+    <!-- Mobile Vertical Stacked Layout (Image 1: Swipe Up & Down) -->
+    <div class="mobile-cards-stack d-lg-none">
+      @for (brand of flightResultService.currentSelectedBrands; track $index) {
+        <div class="mobile-card-item">
+          <app-mobile-flex-fare-card
+            [isActive]="sharedService.isWegoCheckout ? $index === sharedService.selectedBrandedIndex : $index === 0"
+            [brand]="brand"
+            [totalPassengers]="getTotalPassenger"
+            [cardIndex]="$index"
+          />
+        </div>
+      }
+    </div>
+  } @else {
+    <p class="no-fares-msg">{{ 'flightResults.noBrandedFares' | translate }}</p>
+  }
+}

@@ -139,17 +139,6 @@ label:not(.radio-btn) {
   font-family: Satoshi, 'Onest', sans-serif;
 }
 
-@media (max-width: 768px) {
-  .fields {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-card,
-  .passenger-card {
-    padding: 16px;
-  }
-}
-
 :host-context(html.dark) {
   .contact-card,
   .passenger-card {

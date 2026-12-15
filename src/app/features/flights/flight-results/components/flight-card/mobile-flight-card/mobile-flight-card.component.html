@@ -1,0 +1,92 @@
+@for (itinerary of airItineraries | slice: 0 : (showMoreFlights ? airItineraries.length : 1); track $index) {
+  <div class="card" @flightAnimation
+       [class.card--tappable]="isMobile()"
+       [class.card--summary]="!selectable"
+       (click)="onCardClick(itinerary, $event)">
+    <div class="card-main-content">
+      <div class="legs-section">
+        @for (flight of itinerary.allJourney.flights; track $index; let legIdx = $index) {
+          @if (legIdx > 0) {
+            <div class="leg-divider"></div>
+          }
+
+          <div class="leg-row" [class.leg-row__last]="legIdx === itinerary.allJourney.flights.length - 1 ">
+            <app-mobile-flight-main-info
+              [flight]="flight"
+              [totalDuration]="flight.elapsedTime"
+              [isRefundable]="itinerary.isRefundable"
+              class="leg-col col-main"
+            />
+
+            <app-mobile-destination-info
+              [flightDTO]="flight.flightDTO[0]"
+              [dest]="'dept'"
+              class="leg-col col-dept"
+            />
+
+            <app-mobile-stops-info
+              [flight]="flight"
+              class="leg-col col-stops"
+            />
+
+            <app-mobile-destination-info
+              [flightDTO]="flight.flightDTO[flight.flightDTO.length - 1]"
+              [departDate]="flight.flightDTO[0]?.departureDate"
+              [dest]="'land'"
+              class="leg-col col-land"
+            />
+          </div>
+        }
+      </div>
+
+      <div class="price-section">
+        <app-flight-card-panals [airItinerary]="itinerary" [selectable]="selectable" />
+      </div>
+    </div>
+
+    <div class="card-foot">
+      <app-mobile-baggage-panal [baggageInfo]="itinerary.baggageInformation[0]" />
+
+      @if (selectable && isCheapest(itinerary)) {
+        <span class="deal-chip">{{ 'results.sort.Cheapest' | translate }}</span>
+      }
+
+      @if (flightResultService.isBrandedFaresLoading) {
+        <span class="footer-link disabled-link">{{ 'results.card.fareDetails' | translate }} <span class="dir-chevron" aria-hidden="true">›</span></span>
+      } @else {
+        <span class="footer-link" (click)="showFlightDetails(itinerary, $event)">
+          {{ 'results.card.fareDetails' | translate }} <span class="dir-chevron" aria-hidden="true">›</span>
+        </span>
+      }
+    </div>
+
+    <!-- Modern Centered Floating Footer Pill (Always on the first card) -->
+    @if (!$index && airItineraries.length > 1) {
+      <div class="card-footer-bar">
+        @if (!showMoreFlights) {
+          <button type="button" class="footer-pill-btn" (click)="showMoreFlights = true">
+            <span class="pill-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+            <span class="pill-text">
+              +{{ airItineraries.length - 1 }} {{ 'flightResults.moreFlightsSamePrice' | translate }}
+            </span>
+          </button>
+        } @else {
+          <button type="button" class="footer-pill-btn expanded" (click)="showMoreFlights = false">
+            <span class="pill-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </span>
+            <span class="pill-text">
+              {{ 'flightResults.showLessFlights' | translate }}
+            </span>
+          </button>
+        }
+      </div>
+    }
+  </div>
+}

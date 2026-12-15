@@ -1,6 +1,6 @@
 <div
-(click)="prepareCalendar(); onClickInput(index)"
-[matMenuTriggerFor]="sharedService.screenWidth >= 1200 ? calender : null"
+(click)="prepareCalendar()"
+[matMenuTriggerFor]="calender"
 #calenderTrigger
 #value
 class="calander"

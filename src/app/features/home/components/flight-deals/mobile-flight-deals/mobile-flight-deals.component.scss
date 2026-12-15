@@ -1,0 +1,109 @@
+:host {
+  display: block;
+  padding-bottom: 56px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 20px;
+  text-align: start;
+
+  h2 {
+    margin: 0;
+    color: #1a191e;
+    font-family: 'Satoshi', 'Onest', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.14px;
+    line-height: 1.2;
+    text-align: start;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: #646081;
+    font-family: 'Satoshi', 'Onest', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+    white-space: nowrap;
+  }
+
+  &__link {
+    flex: 0 0 auto;
+    color: #5029f4;
+    font-family: 'Satoshi', 'Onest', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  &__link-short {
+    display: none;
+  }
+}
+
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+app-mobile-flight-deals-card {
+  display: block;
+  min-width: 0;
+  height: 100%;
+}
+
+:host-context(html.dark) {
+  .section-head h2 {
+    color: #f4f2ff;
+  }
+
+  .section-head p {
+    color: #9c96be;
+  }
+
+  .section-head__link {
+    color: #8e7aff;
+  }
+}
+
+:host {
+  padding-bottom: 28px;
+}
+
+.section-head {
+  margin-bottom: 14px;
+
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.32;
+  }
+
+  p {
+    display: none;
+  }
+
+  &__link {
+    font-size: 12px;
+    letter-spacing: 0.12px;
+  }
+
+  &__link-short {
+    display: inline;
+  }
+}
+
+.route-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}

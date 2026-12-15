@@ -23,11 +23,6 @@
   flex-direction: row;
   gap: 20px;
   align-items: center;
-
-  @media (max-width: 991px) {
-    flex-direction: column;
-    align-items: stretch;
-  }
 }
 
 .legs-section {
@@ -43,31 +38,6 @@
   align-items: center;
   gap: 8px;
   padding-block: 4px;
-  @media (max-width: 1000px) {
-    &__last{
-      border-bottom: none;
-      background-image: repeating-linear-gradient(
-        to right,
-        #a6a6a6 0,
-        #949494 6px,
-        transparent 6px,
-        transparent 12px
-      );
-      background-position: bottom;
-      background-repeat: repeat-x;
-      background-size: auto 1px;
-
-      :host-context(html.dark) & {
-        background-image: repeating-linear-gradient(
-          to right,
-          #524a78 0,
-          #524a78 6px,
-          transparent 6px,
-          transparent 12px
-        );
-      }
-    }
-  }
 }
 
 .leg-col {
@@ -81,11 +51,6 @@
   height: 1px;
   background-color: #e2e8f0;
   margin-block: 14px;
-
-  // mobile: same gap under the stops pill as the dashed line on the last leg
-  @media (max-width: 1000px) {
-    margin-block: 0 14px;
-  }
 }
 
 .refundability-badge-row {
@@ -112,11 +77,6 @@
   width: 148px;
   min-width: 132px;
   flex: 0 0 auto;
-
-  @media (max-width: 991px) {
-    width: 100%;
-    min-width: 100%;
-  }
 }
 
 .card-foot {
@@ -208,10 +168,6 @@
   white-space: nowrap;
 }
 
-.deal-chip {
-  display: none;
-}
-
 .disabled-link {
   opacity: 0.6;
   cursor: not-allowed;
@@ -284,11 +240,6 @@
   border-color: #5029f4;
 }
 
-:host-context(html.dark) .deal-chip {
-  background: #143024;
-  color: #7dcea0;
-}
-
 @keyframes expandFlexFare {
   from {
     opacity: 0;
@@ -297,131 +248,6 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@media (max-width: 1000px) {
-  .card {
-    padding: 16px 14px 14px;
-    margin-bottom: 28px;
-  }
-
-  .card-footer-bar {
-    bottom: -14px;
-
-    .footer-pill-btn {
-      gap: 6px;
-      padding: 4px 10px;
-      font-family: 'Satoshi', 'Onest', sans-serif;
-      font-size: 11px;
-      box-shadow: none;
-
-      .pill-icon {
-        width: 14px;
-        height: 14px;
-      }
-    }
-  }
-
-  .card-main-content {
-    gap: 14px;
-  }
-
-  .price-section {
-    width: 0;
-    min-width: 0;
-    height: 0;
-    overflow: visible;
-  }
-
-  .leg-row {
-    grid-template-columns: minmax(0, 1fr) minmax(72px, 1.15fr) minmax(0, 1fr);
-    grid-template-areas:
-      "main main main"
-      "dept stops land";
-    gap: 10px 8px;
-  }
-
-  .col-main {
-    grid-area: main;
-    padding-inline-end: 108px;
-  }
-
-  .col-dept { grid-area: dept; }
-  .col-stops { grid-area: stops; }
-  .col-land { grid-area: land; }
-
-  .card-foot {
-    margin-top: 2px;
-    margin-inline: 0;
-    padding-top: 0;
-    padding-inline: 0 96px;
-    border-top: 0;
-    justify-content: flex-start;
-    gap: 8px;
-
-    &::before,
-    &::after {
-      display: none;
-    }
-  }
-
-  :host-context(html.dark) .card-foot {
-    border-top: 0;
-  }
-
-  .footer-link {
-    display: none;
-  }
-
-  .price-section ::ng-deep .price-panal__copy {
-    position: absolute;
-    top: 16px;
-    inset-inline-end: 14px;
-    text-align: end;
-  }
-
-  .price-section ::ng-deep .price-panal__price {
-    font-size: 18px;
-  }
-
-  .price-section ::ng-deep .price-panal__fare {
-    margin-top: 2px;
-    font-size: 12px;
-  }
-
-  .price-section ::ng-deep .select-btn {
-    position: absolute;
-    bottom: 14px;
-    inset-inline-end: 14px;
-    z-index: 2;
-    min-width: 0;
-    margin-top: 0;
-    padding: 8px 16px;
-    font-size: 14px;
-  }
-
-  .deal-chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 10px;
-    border-radius: 999px;
-    background: #e8f8ee;
-    color: #178a45;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  :host-context(html.dark) .card {
-    background: #1e1a4f;
-    border-color: #423b80;
-    color: #f4f2ff;
-  }
-
-  :host-context(html.dark) .deal-chip {
-    background: #27225e;
-    color: #2fbf74;
   }
 }
 
@@ -434,17 +260,6 @@
 @media (min-width: 1101px) and (max-width: 1240px) {
   .card--summary .leg-row {
     grid-template-columns: minmax(120px, 1.15fr) 68px minmax(104px, 1.3fr) 68px;
-  }
-}
-
-// the details link takes the place of the Select button
-@media (max-width: 1000px) {
-  .card--summary .card-foot {
-    padding-inline-end: 0;
-  }
-
-  .card--summary .footer-link {
-    display: inline;
   }
 }
 

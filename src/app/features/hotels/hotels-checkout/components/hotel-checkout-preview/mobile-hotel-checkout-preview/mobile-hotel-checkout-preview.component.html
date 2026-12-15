@@ -1,0 +1,59 @@
+<article class="stay-card">
+  <img
+    class="stay-card__image"
+    [src]="hotelThumb"
+    (error)="$any($event.target).src = 'assets/images/hotels/hotel-replacement.webp'"
+    [alt]="hotel?.hotelName"
+  />
+
+  <div class="stay-card__body">
+    <div class="stay-card__head">
+      <div>
+        <h3>{{ hotel?.hotelName }}</h3>
+        <p class="place">{{ placeLabel }}</p>
+      </div>
+      @if (hotel?.hotelStars) {
+        <div class="stars" [attr.aria-label]="'hotelFlow.starHotel' | translate: { n: hotel.hotelStars }">
+          @for (_ of stars; track $index) {
+            <span>★</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="stay-card__meta">
+      <div>
+        <span class="label">{{ 'hotelCheckout.Check In' | translate }}</span>
+        <strong>{{ (checkInDate | date: 'EEE d MMM y') | arabicNumber }}</strong>
+      </div>
+      <div>
+        <span class="label">{{ 'hotelCheckout.Check Out' | translate }}</span>
+        <strong>{{ (checkOutDate | date: 'EEE d MMM y') | arabicNumber }}</strong>
+      </div>
+      <div>
+        <span class="label">{{ 'hotelCheckout.Stay' | translate }}</span>
+        <strong>{{ nights }}</strong>
+      </div>
+    </div>
+
+    @if (primaryRoom) {
+      <div class="stay-card__room">
+        <h4>{{ roomTitle }}</h4>
+        <p>
+          {{ guestsLabel | arabicNumber }}
+          @if (mealLabel) {
+            <span class="sep">·</span> {{ mealLabel | translate }}
+          }
+          @if (primaryRoom.IsRefundable) {
+            <span class="sep">·</span> {{ 'hotelFlow.freeCancellation' | translate }}
+          }
+        </p>
+        @if (cancellationRules.length) {
+          <button type="button" class="policy" (click)="openCancellationModal()">
+            {{ 'hotelRooms.Cancellation Policy' | translate }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+</article>

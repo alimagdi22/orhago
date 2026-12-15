@@ -1,0 +1,74 @@
+:host {
+  display: block;
+  font-family: 'Satoshi', 'Onest', sans-serif;
+}
+
+.airline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.airline__mark {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12px;
+}
+
+.airline__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.airline__name,
+.airline__meta {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.airline__name {
+  color: #1a191e;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.airline__meta {
+  color: #646081;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+:host-context(html.dark) {
+  .airline__name {
+    color: #1a191e;
+  }
+
+  .airline__meta {
+    color: #646081;
+  }
+}
+
+:host-context(html.dark) {
+  .airline__name {
+    color: #f4f2ff;
+  }
+
+  .airline__meta {
+    color: #9c96be;
+  }
+}

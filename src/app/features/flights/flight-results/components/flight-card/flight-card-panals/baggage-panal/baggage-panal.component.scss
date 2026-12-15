@@ -21,24 +21,8 @@
   display: none;
 }
 
-@media (max-width: 1000px) {
-  .bag-chip {
-    border: 1px solid #e6e3f0;
-    background: #ffffff;
-    color: #1a191e;
-  }
-}
-
 :host-context(html.dark) .bag-chip {
   background: #1a191e;
   color: #ffffff;
   border-color: transparent;
-}
-
-@media (max-width: 1000px) {
-  :host-context(html.dark) .bag-chip {
-    background: #0e0b2b;
-    border-color: #423b80;
-    color: #f4f2ff;
-  }
 }

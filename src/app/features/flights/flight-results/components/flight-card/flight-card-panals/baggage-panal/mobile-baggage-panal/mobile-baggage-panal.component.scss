@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+.bag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f7f6fc;
+  color: #38364b;
+  font-family: 'Satoshi', 'Onest', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12px;
+  line-height: 1.2;
+}
+
+:host ::ng-deep .exclamation {
+  display: none;
+}
+
+.bag-chip {
+  border: 1px solid #e6e3f0;
+  background: #ffffff;
+  color: #1a191e;
+}
+
+:host-context(html.dark) .bag-chip {
+  background: #1a191e;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+:host-context(html.dark) .bag-chip {
+  background: #0e0b2b;
+  border-color: #423b80;
+  color: #f4f2ff;
+}

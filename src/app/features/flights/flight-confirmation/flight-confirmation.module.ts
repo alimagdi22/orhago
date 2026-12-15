@@ -16,10 +16,12 @@ import { FlightPathComponent } from './components/confirmation-flight-details/fl
 import { FlightInfoComponent } from './components/confirmation-flight-details/flight-info/flight-info.component';
 import { FlightInfoDestComponent } from './components/confirmation-flight-details/flight-info/flight-info-dest/flight-info-dest.component';
 import { FlightInfoStopsComponent } from './components/confirmation-flight-details/flight-info/flight-info-stops/flight-info-stops.component';
+import { MobileFlightConfirmationComponent } from './mobile-flight-confirmation/mobile-flight-confirmation.component';
+import { FlightConfirmationSwitchComponent } from './flight-confirmation.switch';
 
 @NgModule({
   declarations: [
-    FlightConfirmationComponent,
+    FlightConfirmationComponent, MobileFlightConfirmationComponent, FlightConfirmationSwitchComponent,
     PreConfirmationComponent,
     ConfirmationHeaderComponent,
     BookingInfoComponent,

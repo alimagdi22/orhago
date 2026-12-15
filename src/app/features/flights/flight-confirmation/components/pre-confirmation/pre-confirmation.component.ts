@@ -1,3 +1,4 @@
+import { SharedService } from '../../../../../shared/shared.service';
 import { isPlatformBrowser } from '@angular/common';
 import { Component, inject, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -12,6 +13,7 @@ import { IMainButton } from '../../../../../shared/models/flights/mainButton.mod
   styleUrl: './pre-confirmation.component.scss',
 })
 export class PreConfirmationComponent implements OnInit, OnDestroy {
+  sharedService = inject(SharedService);
   loading = true;
   paymentErrorStatus = false;
   searchId = '';

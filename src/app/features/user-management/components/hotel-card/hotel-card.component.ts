@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-import { ICardModel } from 'rp-travel-ui';
+import { Component } from '@angular/core';
+import { HotelCardBase } from './hotel-card.base';
 
 @Component({
   standalone: false,
@@ -7,15 +7,4 @@ import { ICardModel } from 'rp-travel-ui';
   templateUrl: './hotel-card.component.html',
   styleUrls: ['./hotel-card.component.scss'],
 })
-export class HotelCardComponent {
-  @Input() trip: ICardModel = {
-    airline: '',
-    bookingRef: '',
-    dates: '',
-    flightType: '',
-    itineraryNumber: '',
-    route: '',
-    ticketNumber: [],
-    cityImage: '',
-  };
-}
+export class HotelCardComponent extends HotelCardBase {}

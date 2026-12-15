@@ -49,7 +49,6 @@
       line-height: 100%;
       letter-spacing: 0%;
 
-
       &:focus {
         outline: none;
         border-color: #0066cc;
@@ -311,7 +310,6 @@
   letter-spacing: 0%;
 }
 
-
 ::ng-deep .mat-mdc-dialog-container {
   position: none !important;
 }
@@ -322,13 +320,6 @@
 ::ng-deep .cdk-overlay-pane.mat-mdc-dialog-panel {
   max-width: none;
 }
-
-@media (max-width: 599px) {
-  ::ng-deep .cdk-overlay-pane.mat-mdc-dialog-panel {
-    max-width: none;
-  }
-}
-
 
 :host-context(html.dark) .hotel-search-container {
   ::ng-deep .location-group,
@@ -350,42 +341,5 @@
   ::ng-deep .selector-summary .summary-text,
   ::ng-deep select {
     color: #f4f2ff !important;
-  }
-}
-
-@media (max-width: 1199px) {
-  .hotel-search-container {
-    flex-direction: column;
-    width: 100%;
-    gap: 10px;
-    padding: 0;
-
-    .search-field,
-    .search-field:nth-child(2) {
-      flex: 1 1 auto;
-      width: 100%;
-    }
-
-    .submit-group {
-      width: 100%;
-      height: auto;
-
-      app-main-button {
-        display: block;
-        width: 100%;
-      }
-
-      ::ng-deep .gradient-button {
-        width: 100% !important;
-        min-width: 0 !important;
-        height: 56px !important;
-        min-height: 56px !important;
-      }
-    }
-
-    .error-message {
-      position: static;
-      margin-top: 4px;
-    }
   }
 }

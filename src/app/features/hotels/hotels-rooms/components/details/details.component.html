@@ -5,31 +5,28 @@
     <br />
     <span class="read-more" (click)="readMore = !readMore">{{ (readMore ? 'hotelRooms.Read Less' : 'hotelRooms.Read More') | translate }}</span>
 </div>
-@if(sharedService.screenWidth>900){
+<div class="info col-lg-3 col-12">
+    <div class="info-item">
+        <img [alt]="'alt.location' | translate" src="assets/icons/hotels/location.svg" class="item-icon" />
+        <p class="item-body">
+            <span>{{ "hotelRooms.Address" | translate }}</span>
+            {{ address }}
+        </p>
+    </div>
 
-  <div class="info col-lg-3 col-12">
-      <div class="info-item">
-          <img [alt]="'alt.location' | translate" src="assets/icons/hotels/location.svg" class="item-icon" />
-          <p class="item-body">
-              <span>{{ "hotelRooms.Address" | translate }}</span>
-              {{ address }}
-          </p>
-      </div>
+    <div class="info-item">
+        <img [alt]="'alt.checkIn' | translate" src="assets/icons/hotels/check-in.svg" class="item-icon" />
+        <p class="item-body">
+            <span>{{ "hotelRooms.Check In" | translate }}</span>
+            {{ checkInDate | date:'hh:mm a' | arabicNumber }}
+        </p>
+    </div>
 
-      <div class="info-item">
-          <img [alt]="'alt.checkIn' | translate" src="assets/icons/hotels/check-in.svg" class="item-icon" />
-          <p class="item-body">
-              <span>{{ "hotelRooms.Check In" | translate }}</span>
-              {{ checkInDate | date:'hh:mm a' | arabicNumber }}
-          </p>
-      </div>
-
-      <div class="info-item">
-          <img [alt]="'alt.checkOut' | translate" src="assets/icons/hotels/check-out.svg" class="item-icon" />
-          <p class="item-body">
-              <span>{{ "hotelRooms.Check Out" | translate }}</span>
-              {{ checkOutDate | date:'hh:mm a' | arabicNumber }}
-          </p>
-      </div>
-  </div>
-}
+    <div class="info-item">
+        <img [alt]="'alt.checkOut' | translate" src="assets/icons/hotels/check-out.svg" class="item-icon" />
+        <p class="item-body">
+            <span>{{ "hotelRooms.Check Out" | translate }}</span>
+            {{ checkOutDate | date:'hh:mm a' | arabicNumber }}
+        </p>
+    </div>
+</div>

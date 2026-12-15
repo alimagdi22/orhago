@@ -16,13 +16,15 @@ import { FormsModule } from '@angular/forms';
 import { CheckoutFooterComponent } from './components/checkout-footer/checkout-footer.component';
 import { PaymentModalComponent } from './components/payment-modal/payment-modal.component';
 import { PaymentMethodComponent } from './components/payment-method/payment-method.component';
+import { MobileFlightInfoDestComponent } from './components/flight-info/flight-info-dest/mobile-flight-info-dest/mobile-flight-info-dest.component';
+import { MobileFlightInfoComponent } from './components/flight-info/mobile-flight-info/mobile-flight-info.component';
 
 @NgModule({
   declarations: [
     FlightCheckoutComponent,
     CheckoutDateLtrDirective,
-    FlightInfoComponent,
-    FlightInfoDestComponent,
+    FlightInfoComponent, MobileFlightInfoComponent,
+    FlightInfoDestComponent, MobileFlightInfoDestComponent,
     FlightInfoPathComponent,
     ContactInfoComponent,
     ContactNumberComponent,
